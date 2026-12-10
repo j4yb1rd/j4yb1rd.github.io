@@ -335,7 +335,7 @@ The value $$1$$ is attained by these 40 compositions:
 
 ### 5a.7 Non-real compositions (36 distinct values)
 
-Principal value $$x\pm iy$$ with $$y>0$$ shown; the sign of the imaginary part depends on the branch-cut convention. These arise where an inverse function is applied outside its real domain (for example `acos∘cosh` $$=\pm i$$, since $$\arccos x=\pm i\operatorname{arcosh}x$$ for $$x>1$$, and `atanh` of a number above 1, where the real part is $$\operatorname{arcoth}x$$ and the imaginary part is $$\pi/2$$ in absolute value).
+Principal value $$x\pm iy$$ with $$y\gt 0$$ shown; the sign of the imaginary part depends on the branch-cut convention. These arise where an inverse function is applied outside its real domain (for example `acos∘cosh` $$=\pm i$$, since $$\arccos x=\pm i\operatorname{arcosh}x$$ for $$x\gt 1$$, and `atanh` of a number above 1, where the real part is $$\operatorname{arcoth}x$$ and the imaginary part is $$\pi/2$$ in absolute value).
 
 | # | Real part | Imaginary part | Absolute value | Compositions |
 |---|-----------|----------------|----------------|--------------|

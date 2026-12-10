@@ -4,7 +4,7 @@ Moved here on 2026-12-09 from section 8 (formerly 8.2 and 8.4), renumbered, and 
 
 **Notation.** For a set $$S$$ of positive integers (or a sequence $$(s_k)$$ with repeats, counted with multiplicity) the generating function of its indicator (or counting) sequence is
 
-$$G_S(z)=\sum_{s\in S}z^{s},\qquad 0<z<1.$$
+$$G_S(z)=\sum_{s\in S}z^{s},\qquad 0\lt z\lt 1.$$
 
 For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z^3+z^5+z^7+z^{11}+\cdots$$, the generating function of OEIS A010051. The earlier drafts of this section used the variable $$x=1/z$$ and the symbol $$\mathcal{Ж}_S(x)=\sum_{s\in S}x^{-s}$$; the two are related by $$\mathcal{Ж}_S(x)=G_S(1/x)$$, so every value below is the same number as before, now indexed by $$z$$.
 
@@ -46,7 +46,7 @@ Sixty digits of $$P(1/2)$$: 0.41468250985111166024810962215430770836577423813791
 
 ### 8.3.1.1 The reciprocal fixed point and the inverse function $$P^{-1}$$
 
-**Setting.** On $$(0,1)$$ the function $$P(z)=\sum_p z^p$$ is strictly increasing and continuous, with $$P(z)\to0$$ as $$z\to0^+$$ (indeed $$P(z)\sim z^2$$) and $$P(z)\to\infty$$ as $$z\to1^-$$ (since $$\sum 1/p$$ diverges, so there are infinitely many terms). So $$P$$ is a bijection from $$(0,1)$$ onto $$(0,\infty)$$, and the inverse $$P^{-1}:(0,\infty)\to(0,1)$$ is defined for every $$y>0$$. It is strictly increasing, with $$P^{-1}(y)\to1$$ as $$y\to\infty$$ and $$P^{-1}(y)\sim\sqrt y$$ as $$y\to0^+$$.
+**Setting.** On $$(0,1)$$ the function $$P(z)=\sum_p z^p$$ is strictly increasing and continuous, with $$P(z)\to0$$ as $$z\to0^+$$ (indeed $$P(z)\sim z^2$$) and $$P(z)\to\infty$$ as $$z\to1^-$$ (since $$\sum 1/p$$ diverges, so there are infinitely many terms). So $$P$$ is a bijection from $$(0,1)$$ onto $$(0,\infty)$$, and the inverse $$P^{-1}:(0,\infty)\to(0,1)$$ is defined for every $$y\gt 0$$. It is strictly increasing, with $$P^{-1}(y)\to1$$ as $$y\to\infty$$ and $$P^{-1}(y)\sim\sqrt y$$ as $$y\to0^+$$.
 
 **Fixed point.** The earlier fixed-point problem $$\mathcal{Ж}(x)=x$$ reads $$P(1/x)=x$$, that is $$zP(z)=1$$ for $$z=1/x$$. The function $$zP(z)$$ is increasing, so there is a unique solution:
 
@@ -73,7 +73,7 @@ Equivalently $$P(z^*)=1/z^*$$, or $$P^{-1}(1/z^*)=z^*$$. This is a different equ
 | 9 | 0.9658080722580752654462040 | 1.035402404187804561748987 |
 | 10 | 0.9700471327280856414564276 | 1.030877744247000893474902 |
 
-The rows for $$y=1$$ and $$y=2$$ solve $$P(z)=1$$ and $$P(z)=2$$. Since $$P^{-1}$$ is increasing and $$P(z^*)=1/z^*=1.3538\ldots$$, only the row $$y=1$$ lies below $$z^*$$; every row with $$y>1.3538\ldots$$ (that is, all the others, starting with $$y=\sqrt2$$) lies above it.
+The rows for $$y=1$$ and $$y=2$$ solve $$P(z)=1$$ and $$P(z)=2$$. Since $$P^{-1}$$ is increasing and $$P(z^*)=1/z^*=1.3538\ldots$$, only the row $$y=1$$ lies below $$z^*$$; every row with $$y\gt 1.3538\ldots$$ (that is, all the others, starting with $$y=\sqrt2$$) lies above it.
 
 **Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run; 4203 is the number of primes below 40000; `inv` and `fix` use 250 steps of bisection on $$(0,1)$$, which is monotone and so safe):
 
@@ -118,7 +118,7 @@ for y in [mpf(1), mpf(2), sqrt(2), (1 + sqrt(5)) / 2, e, mpf(3), pi] + [mpf(k) f
 
 ### 8.3.2 Generating functions over a set: $$G_S(z)=\sum_{s\in S}z^{s}$$ (introduction)
 
-**Definition.** For a set $$S$$ of positive integers and real $$0<z<1$$, $$G_S(z)=\sum_{s\in S}z^s$$. The series converges for every $$z\in(0,1)$$, since it is dominated by the geometric series. This is the ordinary generating function of the indicator sequence $$\chi_S(n)$$. The prime case is $$P=G_{\text{primes}}$$ of 8.3.1, and the plain geometric series is $$S=\mathbb N=\{1,2,3,\dots\}$$. Repeated elements are allowed and are counted with multiplicity, so $$G_S(z)=\sum_k z^{s_k}$$ over a sequence $$(s_k)$$ of positive integers, and the coefficient of $$z^n$$ is then the multiplicity of $$n$$; this is used in 8.3.2.1.1, where the value 1 occurs twice. All facts below hold for sequences with repetition as well.
+**Definition.** For a set $$S$$ of positive integers and real $$0\lt z\lt 1$$, $$G_S(z)=\sum_{s\in S}z^s$$. The series converges for every $$z\in(0,1)$$, since it is dominated by the geometric series. This is the ordinary generating function of the indicator sequence $$\chi_S(n)$$. The prime case is $$P=G_{\text{primes}}$$ of 8.3.1, and the plain geometric series is $$S=\mathbb N=\{1,2,3,\dots\}$$. Repeated elements are allowed and are counted with multiplicity, so $$G_S(z)=\sum_k z^{s_k}$$ over a sequence $$(s_k)$$ of positive integers, and the coefficient of $$z^n$$ is then the multiplicity of $$n$$; this is used in 8.3.2.1.1, where the value 1 occurs twice. All facts below hold for sequences with repetition as well.
 
 **Examples.**
 
@@ -145,9 +145,9 @@ Papers:
 
 - A. J. Kempner, *On transcendental numbers*, Trans. Amer. Math. Soc. 17 (1916), 476–482, doi:10.1090/S0002-9947-1916-1501054-4. The first proof that $$\sum 2^{-2^n}$$ is transcendental.
 - B. Adamczewski, *The many faces of the Kempner number*, arXiv:1303.1685 (2013); survey of five proofs, also cited as J. Integer Sequences 16 (2013), article 13.2.15.
-- K. Mahler, transcendence of $$\sum\alpha^{k^n}$$ for algebraic $$0<|\alpha|<1$$ (as described in RIMS Kôkyûroku 1806; the original paper was not checked).
+- K. Mahler, transcendence of $$\sum\alpha^{k^n}$$ for algebraic $$0\lt |\alpha|\lt 1$$ (as described in RIMS Kôkyûroku 1806; the original paper was not checked).
 - G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*; the source cited by Wikipedia for the irrationality of the prime constant (not checked directly). Whether the prime constant is transcendental: no source found.
-- P. Erdős, *On arithmetical properties of Lambert series*, J. Indian Math. Soc. (N.S.) 12 (1948), 63–66; irrationality of $$\sum d(n)/t^n$$ for integer $$|t|>1$$ (the Erdős–Borwein constant for $$t=2$$).
+- P. Erdős, *On arithmetical properties of Lambert series*, J. Indian Math. Soc. (N.S.) 12 (1948), 63–66; irrationality of $$\sum d(n)/t^n$$ for integer $$|t|\gt 1$$ (the Erdős–Borwein constant for $$t=2$$).
 - K. Pratt, *The irrationality of a prime factor series under a prime tuples conjecture*, arXiv:2409.15185 (2024); $$\sum\omega(n)/2^n$$, which equals $$\sum_p 1/(2^p-1)$$ (OEIS A262153). Conditional on a prime $$k$$-tuples conjecture.
 - H. Wang, *Sparse polynomial-weighted expansions*, arXiv:2606.24972 (June 2026, v4, preprint without journal reference); rationality of $$\sum_{n\in S}p(n)b^{-n}$$ forces positive lower density on $$S$$.
 
@@ -172,7 +172,7 @@ Worked cases of 8.3.2. For each set $$S$$ the same items are given as for the pr
 
 $$G_F(z)=\sum_{k\ge1}z^{F_k}=2z+z^2+z^3+z^5+z^8+z^{13}+\cdots.$$
 
-**OEIS.** At $$z=1/2$$ this is the Fibonacci binary number of OEIS A084119, $$\sum_{k>0}2^{-F(k)}$$, so $$G_F(1/2)=1.4102787972078658917940430\ldots$$ exactly. Related constants on OEIS pages:
+**OEIS.** At $$z=1/2$$ this is the Fibonacci binary number of OEIS A084119, $$\sum_{k\gt 0}2^{-F(k)}$$, so $$G_F(1/2)=1.4102787972078658917940430\ldots$$ exactly. Related constants on OEIS pages:
 
 - A124091, the Fibonacci binary constant $$\sum_{i\ge0}2^{-F(i)}$$ (from $$F(0)=0$$ on), equals $$G_F(1/2)+1=2.4102787972\ldots$$.
 - A010056, the characteristic function of the Fibonacci numbers (offset 0, $$a(0)=1$$), read as a binary number $$\sum_{k\ge0}a(k)/2^k$$, gives $$1.9102787972\ldots=G_F(1/2)+\tfrac12$$.

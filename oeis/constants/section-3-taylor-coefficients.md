@@ -1,6 +1,6 @@
 ## 3. Taylor coefficients of the tower $$T(a)=(1+a)^{(1+a^2)^{(1+a^3)^{\cdots}}}$$
 
-**Definition.** For $$0<a<1$$ and $$j_0=1$$. (With $$j_0=0$$ the outermost base is $$2$$.)
+**Definition.** For $$0\lt a\lt 1$$ and $$j_0=1$$. (With $$j_0=0$$ the outermost base is $$2$$.)
 
 **Exact formal power series** (nested $$\exp\circ\log$$ composition on truncated rational series, checked by hand through $$a^3$$):
 

@@ -14,7 +14,7 @@ $$\tfrac12\to\tfrac25\to\tfrac5{26}\to\tfrac{26}{677}\to\tfrac{677}{458330}\to\t
 
 Each term is $$A_k/A_{k+1}$$ with $$A_{k+1}=A_k^2+1$$, which is the recurrence behind $$0,1,2,5,26,677,458330,210066388901,\dots$$ (OEIS A003095, recalled). Reduction never acts here because $$\gcd(A,A^2+1)=1$$. Starting from $$1/1$$ the unreduced chain is $$1/1\to2/2\to5/5\to26/26\to\cdots$$, which reduces to $$1/1$$ at every step.
 
-**Dichotomy (exact).** For a reduced fraction $$a/b$$ with $$a<b$$, $$f(a/b)<a/b$$ exactly when $$ab>1$$, because the inequality simplifies to $$(b-a)(1-ab)<0$$. The same computation for $$a>b$$ shows the value strictly increases. Hence $$1/1$$ is the only fixed point, no other starting fraction ever reaches $$1$$ (that would need $$a^2=b^2$$), and there are no cycles. Every other positive rational has an orbit that tends to $$0$$ (start below 1) or to $$\infty$$ (start above 1), doubly exponentially.
+**Dichotomy (exact).** For a reduced fraction $$a/b$$ with $$a\lt b$$, $$f(a/b)\lt a/b$$ exactly when $$ab\gt 1$$, because the inequality simplifies to $$(b-a)(1-ab)\lt 0$$. The same computation for $$a\gt b$$ shows the value strictly increases. Hence $$1/1$$ is the only fixed point, no other starting fraction ever reaches $$1$$ (that would need $$a^2=b^2$$), and there are no cycles. Every other positive rational has an orbit that tends to $$0$$ (start below 1) or to $$\infty$$ (start above 1), doubly exponentially.
 
 **Checked starts.** All reduced fractions in $$(0,3)$$ with denominator 1, 2 or 3, plus $$0/1$$ and $$3/1$$:
 
@@ -61,7 +61,7 @@ $$\tfrac14\to\tfrac4{25}\to\tfrac{25}{676}\to\tfrac{676}{458329}\to\cdots,\qquad
 
 The values $$1/4$$ and $$4/1$$ are hubs: $$0/1,1/2,1/3$$ all enter the first orbit, and $$3/1,5/2,5/3,7/3$$ enter the second.
 
-**Dichotomy (exact).** For $$a,b\ge1$$, $$g(a/b)>a/b$$ exactly when $$(a-b)(ab-1)>0$$. So again $$1/1$$ is the only fixed point and every other starting fraction tends to $$0$$ or $$\infty$$. The single exception to monotonic decrease below 1 is $$a=0$$: $$0/1\to1/4$$ moves up, then decreases to $$0$$.
+**Dichotomy (exact).** For $$a,b\ge1$$, $$g(a/b)\gt a/b$$ exactly when $$(a-b)(ab-1)\gt 0$$. So again $$1/1$$ is the only fixed point and every other starting fraction tends to $$0$$ or $$\infty$$. The single exception to monotonic decrease below 1 is $$a=0$$: $$0/1\to1/4$$ moves up, then decreases to $$0$$.
 
 **Symmetry.** $$g(1/x)=1/g(x)$$, as for $$f$$.
 

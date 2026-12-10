@@ -95,7 +95,7 @@ Sixty digits: 2.2964186824792491488567452850529901321274673546037170475861.
 - Heuristic from the recursion: $$G(n)=n+1+1/n+O(1/n^2)$$. Consistent with $$n\,(G(n)-n-1)=0.30,0.46,0.57,0.64,0.69,0.73$$ for $$n=1,\dots,6$$, which rises slowly toward 1.
 - Convergence is faster than geometric. Errors $$|S_k-\mathcal S|$$: $$2.9\times10^{-9}$$ ($$k=8$$), $$1.0\times10^{-20}$$ ($$k=16$$), $$8.6\times10^{-34}$$ ($$k=24$$), $$6.0\times10^{-48}$$ ($$k=32$$). Depth 20 has error about $$4\times10^{-27}$$, enough for the 25 digits kept here.
 - Successive corrections $$S_{k+1}-S_k$$ alternate in sign with decreasing size for $$k=0,\dots,23$$, so even levels up to 24 lie below $$\mathcal S$$ and odd levels above it. The ratio $$(S_{k+1}-S_k)/(S_k-S_{k-1})$$ is $$-0.0746$$ at $$k=5$$, $$-0.0441$$ at $$k=10$$ and $$-0.0208$$ at $$k=23$$, roughly $$-1/(2k)$$ (observed only).
-- Bracket from the document alone: $$S_8<\mathcal S<S_7$$, that is $$2.29641867960<\mathcal S<2.29641873640$$.
+- Bracket from the document alone: $$S_8\lt \mathcal S\lt S_7$$, that is $$2.29641867960\lt \mathcal S\lt 2.29641873640$$.
 
 **Closed form and OEIS.** No closed form found: PSLQ at 40 digits against $$\{1,e,\pi\}$$ and $$\{1,e,1/e\}$$ (coefficients up to 1000) found no relation, which is weak evidence only. A web search on the leading digits found nothing. The OEIS has not been searched directly (its search page cannot be fetched); search manually at oeis.org/search with the terms `2,2,9,6,4,1,8,6,8,2,4,7,9,2,4,9`.
 

@@ -41,7 +41,7 @@ Check: $$\pi/\sqrt{0.940798}=3.2389$$.
 
 ### 2.4 $$a_n$$ constant $$C_1=1.619465$$
 
-**Definition.** $$a_n=a^{(1)}(n)=\min\{k: c_1(n)^{\wedge\wedge}k>e\}$$.
+**Definition.** $$a_n=a^{(1)}(n)=\min\{k: c_1(n)^{\wedge\wedge}k\gt e\}$$.
 
 **Derivation.** This is exactly the crossing point $$k_0$$ of the tan profile, the temporal midpoint of the bottleneck, so $$a_n\sim\tfrac12K^*(n)$$:
 
