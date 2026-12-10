@@ -31,7 +31,7 @@ My current research focuses on machine learning theory, particularly the double 
 
 ## License
 
-Please contact me before redistributing substantial portions of this work.
+Material on this site ranges from finished work to rough working notes. Where Claude (an AI assistant) helped with drafting, computation or code, the page will say so. Anything not marked as a finished or published result should be treated as unverified, and may contain errors. Please contact me before redistributing substantial portions of this work.
 
 ---
 
