@@ -93,7 +93,7 @@ Sixty digits: 2.2964186824792491488567452850529901321274673546037170475861.
 - Let $$G(n)=\lim_k g(n,k)$$. Then $$G(n)=n+G(n+2)/G(n+1)$$ and $$\mathcal S=G(1)$$. Checked: the residual of this relation for $$n=1,2,3$$ is below $$10^{-100}$$ at depth 60.
 - Limit values (truncated): $$G(2)=3.231670966466307270981748$$, $$G(3)=4.189598616552691829717208$$, $$G(4)=5.160206977155357833201694$$.
 - Heuristic from the recursion: $$G(n)=n+1+1/n+O(1/n^2)$$. Consistent with $$n\,(G(n)-n-1)=0.30,0.46,0.57,0.64,0.69,0.73$$ for $$n=1,\dots,6$$, which rises slowly toward 1.
-- Convergence is faster than geometric. Errors $$|S_k-\mathcal S|$$: $$2.9\times10^{-9}$$ ($$k=8$$), $$1.0\times10^{-20}$$ ($$k=16$$), $$8.6\times10^{-34}$$ ($$k=24$$), $$6.0\times10^{-48}$$ ($$k=32$$). Depth 20 has error about $$4\times10^{-27}$$, enough for the 25 digits kept here.
+- Convergence is faster than geometric. Errors $$\vert S_k-\mathcal S\vert $$: $$2.9\times10^{-9}$$ ($$k=8$$), $$1.0\times10^{-20}$$ ($$k=16$$), $$8.6\times10^{-34}$$ ($$k=24$$), $$6.0\times10^{-48}$$ ($$k=32$$). Depth 20 has error about $$4\times10^{-27}$$, enough for the 25 digits kept here.
 - Successive corrections $$S_{k+1}-S_k$$ alternate in sign with decreasing size for $$k=0,\dots,23$$, so even levels up to 24 lie below $$\mathcal S$$ and odd levels above it. The ratio $$(S_{k+1}-S_k)/(S_k-S_{k-1})$$ is $$-0.0746$$ at $$k=5$$, $$-0.0441$$ at $$k=10$$ and $$-0.0208$$ at $$k=23$$, roughly $$-1/(2k)$$ (observed only).
 - Bracket from the document alone: $$S_8\lt \mathcal S\lt S_7$$, that is $$2.29641867960\lt \mathcal S\lt 2.29641873640$$.
 

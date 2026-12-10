@@ -2,7 +2,7 @@
 
 **Statement.** Let $$\tau_n(a)$$ be the tower truncated at height $$n$$ (tail replaced by 1). Then
 
-$$|T(a)-\tau_n(a)|=\Theta\!\big(a^{S(n)}\big),\qquad S(n)=\sum_{k=j_0}^{n+1}k\approx\frac{(n+1)(n+2)}{2}.$$
+$$\vert T(a)-\tau_n(a)\vert =\Theta\!\big(a^{S(n)}\big),\qquad S(n)=\sum_{k=j_0}^{n+1}k\approx\frac{(n+1)(n+2)}{2}.$$
 
 **Derivation sketch.** The tail beyond level $$n$$ deviates from 1 by $$O(a^{n+1})$$. Each outer level damps the error by $$y_k\ln(1+a^k)\approx a^k$$, so the total suppression is $$a^{\sum k}$$. Convergence is doubly exponential in the height, unlike the algebraic convergence at $$a=e^{1/e}$$.
 

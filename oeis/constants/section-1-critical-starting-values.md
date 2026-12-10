@@ -27,7 +27,7 @@ No closed form found.
 
 ### 1.2 $$x_2^*$$: the squaring recursion $$f(x,n)=f(x,n-1)^2-1/n$$
 
-**Definition.** $$f(x,0)=x$$, $$f(x,n)=f(x,n-1)^2-\dfrac1n$$ (from a user-supplied image). There is a threshold $$x_2^*$$ with $$f(x,n)\to0$$ for $$|x|\lt x_2^*$$ and $$f(x,n)\to\infty$$ for $$|x|\gt x_2^*$$. Since $$f(x,1)=x^2-1$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_2^*$$).
+**Definition.** $$f(x,0)=x$$, $$f(x,n)=f(x,n-1)^2-\dfrac1n$$ (from a user-supplied image). There is a threshold $$x_2^*$$ with $$f(x,n)\to0$$ for $$\vert x\vert \lt x_2^*$$ and $$f(x,n)\to\infty$$ for $$\vert x\vert \gt x_2^*$$. Since $$f(x,1)=x^2-1$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_2^*$$).
 
 **Value.**
 
@@ -38,8 +38,8 @@ Eighty digits: 1.521890386864231504980418735699256193743363382857716106243119000
 **How obtained.** Bisection on $$x$$ with mpmath at 300 and 500 digits of working precision, classifying an orbit as escaping (exceeds $$10^{30}$$) or collapsing (goes negative and tends to $$-1/n$$). The two runs agree through the first 65 decimals.
 
 **Structure.**
-- For $$|x|\lt 1$$ the orbit is trivially bounded: $$f(x,1)\in[-1,0)$$, so $$|f|\le1$$ afterwards.
-- For $$|x|\lt x_2^*$$ the orbit settles onto $$f(x,n)\approx-1/n$$ (for example $$-0.0024938$$ at $$n=400$$ for every start tested).
+- For $$\vert x\vert \lt 1$$ the orbit is trivially bounded: $$f(x,1)\in[-1,0)$$, so $$\vert f\vert \le1$$ afterwards.
+- For $$\vert x\vert \lt x_2^*$$ the orbit settles onto $$f(x,n)\approx-1/n$$ (for example $$-0.0024938$$ at $$n=400$$ for every start tested).
 - The boundary orbit tracks the repelling curve $$f_n\approx1+1/n$$ (solving $$f_n=1+a/n$$ in the recursion gives $$a=2a-1$$, so $$a=1$$): $$n(f_n-1)=0.79,\,0.94,\,0.97,\,0.985$$ at $$n=10,\,50,\,100,\,200$$. Unlike 1.1, the critical orbit does not diverge; it approaches 1.
 - Sensitivity: offsets $$10^{-3},10^{-6},10^{-12},10^{-25},10^{-40}$$ above $$x_2^*$$ escape at $$n=14,23,42,85,134$$; the same offsets below collapse at $$n=9,19,38,80,130$$.
 - Orbit samples at the critical value: $$f_1=1.31615$$, $$f_2=1.23225$$, $$f_5=1.13284$$, $$f_{10}=1.07883$$, $$f_{50}=1.01890$$, $$f_{100}=1.00971$$, $$f_{200}=1.00493$$.
@@ -84,7 +84,7 @@ print(nstr(lo, 60))
 
 ### 1.3 $$x_3^*$$: the power-and-divide recursion $$f(x,n)=f(x,n-1)^n/n$$
 
-**Definition.** $$f(x,0)=x$$, $$f(x,n)=\dfrac{f(x,n-1)^n}{n}$$ (from the user). There is a threshold $$x_3^*$$ with $$f(x,n)\to0$$ for $$|x|\lt x_3^*$$ and $$f(x,n)\to\infty$$ for $$|x|\gt x_3^*$$. Since $$f(x,1)=x$$ and $$f(x,2)=x^2/2$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_3^*$$).
+**Definition.** $$f(x,0)=x$$, $$f(x,n)=\dfrac{f(x,n-1)^n}{n}$$ (from the user). There is a threshold $$x_3^*$$ with $$f(x,n)\to0$$ for $$\vert x\vert \lt x_3^*$$ and $$f(x,n)\to\infty$$ for $$\vert x\vert \gt x_3^*$$. Since $$f(x,1)=x$$ and $$f(x,2)=x^2/2$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_3^*$$).
 
 **Value.**
 
@@ -92,10 +92,10 @@ $$x_3^* = 1.829024679563571864389572\ldots$$
 
 First 100 digits: 1.829024679563571864389572357364885849100767633372114116730644124619701825310128603497497255946807475. Two bisection runs agree to about 210 digits; the 100 digits shown are well inside that. No closed form found.
 
-**How obtained.** Bisection on $$x$$ with mpmath at 250 and 400 digits of working precision, classifying an orbit as escaping (exceeds $$10^{30}$$) or collapsing (drops below $$10^{-30}$$ after $$n\gt 3$$). A grid of $$x=0,0.01,\dots,5$$ and of the negatives $$-x$$ was classified at 60 digits, and every point agrees with the threshold (all $$|x|$$ below it collapse, all above it escape).
+**How obtained.** Bisection on $$x$$ with mpmath at 250 and 400 digits of working precision, classifying an orbit as escaping (exceeds $$10^{30}$$) or collapsing (drops below $$10^{-30}$$ after $$n\gt 3$$). A grid of $$x=0,0.01,\dots,5$$ and of the negatives $$-x$$ was classified at 60 digits, and every point agrees with the threshold (all $$\vert x\vert $$ below it collapse, all above it escape).
 
 **Structure.**
-- For $$|x|\lt x_3^*$$ the orbit collapses to 0 superexponentially; for $$|x|\gt x_3^*$$ it escapes doubly exponentially. For $$|x|\le1$$ collapse is immediate, since $$f(x,2)=x^2/2\lt \tfrac12$$ and each later step divides by $$n$$.
+- For $$\vert x\vert \lt x_3^*$$ the orbit collapses to 0 superexponentially; for $$\vert x\vert \gt x_3^*$$ it escapes doubly exponentially. For $$\vert x\vert \le1$$ collapse is immediate, since $$f(x,2)=x^2/2\lt \tfrac12$$ and each later step divides by $$n$$.
 - The boundary orbit tracks the repelling curve $$f_{n-1}=(n\,f_n)^{1/n}\approx1+\dfrac{\ln n}{n}$$ (heuristic, from inverting the step). It tends to 1, so unlike 1.1 the critical orbit does not diverge. Check: $$n(f_n-1)/\ln n=1.17,\,1.10,\,1.045,\,1.026$$ at $$n=10,\,20,\,50,\,100$$, decreasing toward 1.
 - Sensitivity: offsets $$10^{-3},10^{-6},10^{-12},10^{-25},10^{-40}$$ above $$x_3^*$$ escape at $$n=9,12,17,27,37$$; the same offsets below collapse at the same $$n$$.
 - Orbit samples at the critical value: $$f_1=1.82902$$, $$f_2=1.67267$$, $$f_5=1.42185$$, $$f_{10}=1.26925$$, $$f_{50}=1.08179$$, $$f_{100}=1.04723$$. Beyond about $$n=150$$ the computed orbit leaves the critical curve through loss of precision (the boundary is repelling), so no samples are quoted there.
@@ -178,7 +178,7 @@ On a grid $$\alpha=0.25,0.30,\dots,10$$ (step 0.05), checked at 30 digits, $$x^*
 
 Heuristic reason: the step map $$y\mapsto y^{c}/c$$ with $$c=n^\alpha$$ has the repelling fixed point $$y=c^{1/(c-1)}$$, which tends to $$e$$ as $$c\to1$$. The gap $$e-x^*(\alpha)$$ is close to $$\alpha\ln(1/\alpha)$$: the ratio is 0.95 ($$\alpha=0.01$$), 0.96 ($$0.005$$), 0.97 ($$0.002$$), 0.98 ($$0.001$$) (observed only). These small-$$\alpha$$ values need up to $$3\times10^6$$ steps per orbit and were bisected to only about 15 digits.
 
-**No threshold for $$\alpha\le0$$.** For $$\alpha=0$$ the recursion is $$f(x,n)=f(x,n-1)$$, so $$f(x,n)=x$$ for all $$n$$ (degenerate; the dividing line is $$x=1$$). For $$\alpha\lt 0$$ every start tested escapes polynomially: $$f(x,n)/n^{|\alpha|}$$ at $$n=200$$ equals 1.0270 for $$\alpha=-1$$ and 1.2231 for $$\alpha=-1/2$$, identical for $$x=0.01,1,5$$.
+**No threshold for $$\alpha\le0$$.** For $$\alpha=0$$ the recursion is $$f(x,n)=f(x,n-1)$$, so $$f(x,n)=x$$ for all $$n$$ (degenerate; the dividing line is $$x=1$$). For $$\alpha\lt 0$$ every start tested escapes polynomially: $$f(x,n)/n^{\vert \alpha\vert }$$ at $$n=200$$ equals 1.0270 for $$\alpha=-1$$ and 1.2231 for $$\alpha=-1/2$$, identical for $$x=0.01,1,5$$.
 
 **Critical orbit.** As in 1.3, the orbit tracks the repelling curve $$f_{n-1}=(n^\alpha f_n)^{1/n^\alpha}\approx1+\dfrac{\alpha\ln n}{n^\alpha}$$ (heuristic, from inverting the step) and tends to 1, so it does not diverge. Check of $$(f_n-1)\,n^\alpha/(\alpha\ln n)$$:
 - $$\alpha=1/2$$: 4.13, 2.95, 2.30, 1.84, 1.57, 1.36, 1.26 at $$n=2,3,5,10,20,50,100$$ (decreasing toward 1).
