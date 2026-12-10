@@ -2,9 +2,9 @@
 
 Section 5b and 5c are in `constants-section-5-part-2`. Section 6 (repeated application) is in `constants-section-6` (6.1 to 6.7) and `compositions-and-iterations-table-1` to `-table-5` (6.8); see the index `compositions-and-iterations`.
 
-Companion to `constants/index`, where the summary rows for entries 5a, 5b, 5c and 6 stay. Section 5a lists the values $f(g(1))$ of all 576 two-function compositions, and Section 5b the values $f(g(0))$ (with the 24 base values $f(0)$); Section 6 lists the limits of the infinite nests $f(f(f(\cdots)))$ and $f(g(f(g(\cdots))))$ and the real solutions of $x=f(g(x))$. Section numbers match the numbering in `constants/index`. Section 5c compares the real values of 5a and 5b. All decimal numbers are truncated to their first 25 significant digits to save space; the originals were computed at 110 to 140 digits and can be recomputed with the code in 5a.9, 5b.7 and 6.7.
+Companion to `constants/index`, where the summary rows for entries 5a, 5b, 5c and 6 stay. Section 5a lists the values $$f(g(1))$$ of all 576 two-function compositions, and Section 5b the values $$f(g(0))$$ (with the 24 base values $$f(0)$$); Section 6 lists the limits of the infinite nests $$f(f(f(\cdots)))$$ and $$f(g(f(g(\cdots))))$$ and the real solutions of $$x=f(g(x))$$. Section numbers match the numbering in `constants/index`. Section 5c compares the real values of 5a and 5b. All decimal numbers are truncated to their first 25 significant digits to save space; the originals were computed at 110 to 140 digits and can be recomputed with the code in 5a.9, 5b.7 and 6.7.
 
-## 5a. Compositions $f(g(1))$ of the 24 elementary trigonometric and hyperbolic functions
+## 5a. Compositions $$f(g(1))$$ of the 24 elementary trigonometric and hyperbolic functions
 
 **Definition.** Take the 24 functions
 
@@ -13,25 +13,25 @@ Companion to `constants/index`, where the summary rows for entries 5a, 5b, 5c an
 - hyperbolic: `sinh`, `cosh`, `tanh`, `coth`, `sech`, `csch`;
 - inverse hyperbolic: `asinh`, `acosh`, `atanh`, `acoth`, `asech`, `acsch`.
 
-For every ordered pair $(f,g)$, including $f=g$, write `f∘g` for the number $f(g(1))$. That gives $24\times24=576$ compositions. Conventions: radians, principal branches, real inner value $g(1)$. The reading of "two compositions" is a composition of two functions evaluated at the point 1.
+For every ordered pair $$(f,g)$$, including $$f=g$$, write `f∘g` for the number $$f(g(1))$$. That gives $$24\times24=576$$ compositions. Conventions: radians, principal branches, real inner value $$g(1)$$. The reading of "two compositions" is a composition of two functions evaluated at the point 1.
 
-**Statement.** Of the 576 compositions, 412 are real and finite, 80 are non-real (principal value), 36 sit exactly on a pole, and 48 are undefined because the inner function diverges at 1. The 412 real compositions take exactly 221 distinct values. Eleven of these values reduce to named constants ($0,1,\sqrt2,\pi$ and the Gudermannian function); for the other 210 no such reduction was found, and none satisfies a polynomial relation of degree at most 4 with coefficients at most 60 (checked numerically).
+**Statement.** Of the 576 compositions, 412 are real and finite, 80 are non-real (principal value), 36 sit exactly on a pole, and 48 are undefined because the inner function diverges at 1. The 412 real compositions take exactly 221 distinct values. Eleven of these values reduce to named constants ($$0,1,\sqrt2,\pi$$ and the Gudermannian function); for the other 210 no such reduction was found, and none satisfies a polynomial relation of degree at most 4 with coefficients at most 60 (checked numerically).
 
 ### 5a.1 What was done
 
 1. Read this doc (entries 1 to 4) to place the new entry; no overlap with earlier entries.
-2. Fixed the conventions above and the list of 24 functions, then computed all 576 values $f(g(1))$ with mpmath 1.3.0 at 80 and at 120 digits of working precision, catching exceptions as poles.
-3. Compared the two precisions. Four values disagreed: `tan∘asin`, `sec∘asin`, `tan∘acsc`, `sec∘acsc`. These are $\tan(\pi/2)$ and $\sec(\pi/2)$, where mpmath returns a huge precision-dependent number because $\pi/2$ is rounded. Reclassified as poles.
-4. Found that mpmath returns $+\infty$ for `atanh(1)` and `acoth(1)` and then evaluates $f(+\infty)$ anyway. All 48 compositions with inner function `atanh` or `acoth` were reclassified as undefined.
-5. Found four values of size about $5\times10^{-81}$ (`cos∘asin`, `cot∘asin`, `cos∘acsc`, `cot∘acsc`). These are rounding noise on an exact 0, so every value below $10^{-60}$ in absolute value was set to 0.
-6. Separated non-real results (imaginary part above $10^{-75}$): 80 compositions, 36 distinct values. Real and imaginary parts are recorded; the sign of the imaginary part depends on the branch-cut convention, so it is shown as $\pm$.
-7. Cross-checked every one of the 412 real compositions symbolically with sympy 1.14.0 (automatic evaluation plus `simplify`): the symbolic form evaluated at 60 digits agrees with the mpmath value to $10^{-50}$ in 412 of 412 cases.
-8. Grouped equal values at 50 digits: 221 distinct values. Smallest gap between two distinct values: $1.2\times10^{-6}$.
-9. Ran an integer-relation test (`mp.findpoly`, degree at most 4, coefficients at most 60, tolerance $10^{-40}$) on the 210 values outside the eleven named ones. No relation found.
-10. Recognized the six-fold coincidence classes as the Gudermannian function $\mathrm{gd}(x)=2\arctan\tanh(x/2)$ and its inverse $\mathrm{gd}^{-1}(y)=\operatorname{arsinh}\tan y$, and confirmed each class value against these formulas at 50 digits.
+2. Fixed the conventions above and the list of 24 functions, then computed all 576 values $$f(g(1))$$ with mpmath 1.3.0 at 80 and at 120 digits of working precision, catching exceptions as poles.
+3. Compared the two precisions. Four values disagreed: `tan∘asin`, `sec∘asin`, `tan∘acsc`, `sec∘acsc`. These are $$\tan(\pi/2)$$ and $$\sec(\pi/2)$$, where mpmath returns a huge precision-dependent number because $$\pi/2$$ is rounded. Reclassified as poles.
+4. Found that mpmath returns $$+\infty$$ for `atanh(1)` and `acoth(1)` and then evaluates $$f(+\infty)$$ anyway. All 48 compositions with inner function `atanh` or `acoth` were reclassified as undefined.
+5. Found four values of size about $$5\times10^{-81}$$ (`cos∘asin`, `cot∘asin`, `cos∘acsc`, `cot∘acsc`). These are rounding noise on an exact 0, so every value below $$10^{-60}$$ in absolute value was set to 0.
+6. Separated non-real results (imaginary part above $$10^{-75}$$): 80 compositions, 36 distinct values. Real and imaginary parts are recorded; the sign of the imaginary part depends on the branch-cut convention, so it is shown as $$\pm$$.
+7. Cross-checked every one of the 412 real compositions symbolically with sympy 1.14.0 (automatic evaluation plus `simplify`): the symbolic form evaluated at 60 digits agrees with the mpmath value to $$10^{-50}$$ in 412 of 412 cases.
+8. Grouped equal values at 50 digits: 221 distinct values. Smallest gap between two distinct values: $$1.2\times10^{-6}$$.
+9. Ran an integer-relation test (`mp.findpoly`, degree at most 4, coefficients at most 60, tolerance $$10^{-40}$$) on the 210 values outside the eleven named ones. No relation found.
+10. Recognized the six-fold coincidence classes as the Gudermannian function $$\mathrm{gd}(x)=2\arctan\tanh(x/2)$$ and its inverse $$\mathrm{gd}^{-1}(y)=\operatorname{arsinh}\tan y$$, and confirmed each class value against these formulas at 50 digits.
 11. Counted reciprocal symmetry: for 99 of the 221 distinct values, the reciprocal is also in the set.
 12. Wrote the catalog (5a.5), the large classes (5a.6), the non-real values (5a.7), and the undefined cases (5a.8) below.
-13. Recomputed every value at 110-digit accuracy: ran all compositions at 140 and at 180 digits of working precision (mpmath); the two runs agree to within $10^{-137}$, and their printed digits are identical. Re-ran the sympy cross-check on all 412 real compositions at 135 digits: all 412 agree with the mpmath values to $10^{-120}$. Classification (real, non-real, pole, diverges) is unchanged. Everywhere in 5a.3, 5a.5 and 5a.7 the numbers were printed as the first 105 significant digits of the 110-digit value, truncated rather than rounded; they have since been cut to the first 25 significant digits to save space (see the note at the top). Exact integers (0 and 1) are printed as such.
+13. Recomputed every value at 110-digit accuracy: ran all compositions at 140 and at 180 digits of working precision (mpmath); the two runs agree to within $$10^{-137}$$, and their printed digits are identical. Re-ran the sympy cross-check on all 412 real compositions at 135 digits: all 412 agree with the mpmath values to $$10^{-120}$$. Classification (real, non-real, pole, diverges) is unchanged. Everywhere in 5a.3, 5a.5 and 5a.7 the numbers were printed as the first 105 significant digits of the 110-digit value, truncated rather than rounded; they have since been cut to the first 25 significant digits to save space (see the note at the top). Exact integers (0 and 1) are printed as such.
 
 No OEIS A-numbers are assigned here. An OEIS lookup of these constants was not done in this pass.
 
@@ -45,11 +45,11 @@ No OEIS A-numbers are assigned here. An OEIS lookup of these constants was not d
 | Inner function diverges at 1 (`atanh`, `acoth`) | 48 |
 | Total | 576 |
 
-Distinct values: 221 real (including $0$ and $1$) and 36 non-real. Multiplicities of the real values: 144 values occur once, 66 occur twice, six occur 6 times, three occur 8 times, one occurs 36 times (the value $0$), one occurs 40 times (the value $1$).
+Distinct values: 221 real (including $$0$$ and $$1$$) and 36 non-real. Multiplicities of the real values: 144 values occur once, 66 occur twice, six occur 6 times, three occur 8 times, one occurs 36 times (the value $$0$$), one occurs 40 times (the value $$1$$).
 
-### 5a.3 Inner values $g(1)$
+### 5a.3 Inner values $$g(1)$$
 
-| $g$ | $g(1)$ | Closed form |
+| $$g$$ | $$g(1)$$ | Closed form |
 |-----|--------|-------------|
 | `sin` | 0.8414709848078965066525023 |  |
 | `cos` | 0.5403023058681397174009366 |  |
@@ -57,30 +57,30 @@ Distinct values: 221 real (including $0$ and $1$) and 36 non-real. Multiplicitie
 | `cot` | 0.6420926159343307030064199 |  |
 | `sec` | 1.850815717680925617911753 |  |
 | `csc` | 1.188395105778121216261599 |  |
-| `asin` | 1.570796326794896619231321 | $\pi/2$ |
-| `acos` | 0 | $0$ |
-| `atan` | 0.7853981633974483096156608 | $\pi/4$ |
-| `acot` | 0.7853981633974483096156608 | $\pi/4$ |
-| `asec` | 0 | $0$ |
-| `acsc` | 1.570796326794896619231321 | $\pi/2$ |
+| `asin` | 1.570796326794896619231321 | $$\pi/2$$ |
+| `acos` | 0 | $$0$$ |
+| `atan` | 0.7853981633974483096156608 | $$\pi/4$$ |
+| `acot` | 0.7853981633974483096156608 | $$\pi/4$$ |
+| `asec` | 0 | $$0$$ |
+| `acsc` | 1.570796326794896619231321 | $$\pi/2$$ |
 | `sinh` | 1.175201193643801456882381 |  |
 | `cosh` | 1.543080634815243778477905 |  |
 | `tanh` | 0.7615941559557648881194582 |  |
 | `coth` | 1.313035285499331303636161 |  |
 | `sech` | 0.6480542736638853995749773 |  |
 | `csch` | 0.8509181282393215451338427 |  |
-| `asinh` | 0.8813735870195430252326093 | $\ln(1+\sqrt2)$ |
-| `acosh` | 0 | $0$ |
-| `atanh` | diverges | $+\infty$ |
-| `acoth` | diverges | $+\infty$ |
-| `asech` | 0 | $0$ |
-| `acsch` | 0.8813735870195430252326093 | $\ln(1+\sqrt2)$ |
+| `asinh` | 0.8813735870195430252326093 | $$\ln(1+\sqrt2)$$ |
+| `acosh` | 0 | $$0$$ |
+| `atanh` | diverges | $$+\infty$$ |
+| `acoth` | diverges | $$+\infty$$ |
+| `asech` | 0 | $$0$$ |
+| `acsch` | 0.8813735870195430252326093 | $$\ln(1+\sqrt2)$$ |
 
-Ten of the 24 inner values have closed forms ($0$, $\pi/4$, $\pi/2$, $\ln(1+\sqrt2)=\operatorname{arsinh}1$). The 12 forward functions give transcendental inner values. `atanh` and `acoth` diverge at 1.
+Ten of the 24 inner values have closed forms ($$0$$, $$\pi/4$$, $$\pi/2$$, $$\ln(1+\sqrt2)=\operatorname{arsinh}1$$). The 12 forward functions give transcendental inner values. `atanh` and `acoth` diverge at 1.
 
 ### 5a.4 Structure found
 
-**Eleven values that reduce to named constants (closed forms in 5a.5).** Every value here is of course an explicit expression such as $\sin(\cos1)$; "closed form" is used only when it simplifies to one of these constants.
+**Eleven values that reduce to named constants (closed forms in 5a.5).** Every value here is of course an explicit expression such as $$\sin(\cos1)$$; "closed form" is used only when it simplifies to one of these constants.
 
 $$0\ (36\times),\quad 1\ (40\times),\quad \frac{\pi}{2}\ (8\times),\quad \frac{\sqrt2}{2}\ (8\times),\quad \sqrt2\ (8\times),\quad \frac{\pi}{2}-1\ (6\times),$$
 
@@ -89,15 +89,15 @@ and five Gudermannian values, each attained 6 times:
 $$\mathrm{gd}(1)=0.86576948\ldots,\qquad \frac{\pi}{2}-\mathrm{gd}(1)=0.70502684\ldots,\qquad \mathrm{gd}^{-1}(1)=1.22619117\ldots,$$
 $$\mathrm{gd}^{-1}\!\Big(\frac{\pi}{2}-1\Big)=0.60458244\ldots,\qquad \mathrm{gd}^{-1}\!\Big(\frac{\pi}{2}-\mathrm{gd}(1)\Big)=0.77193683\ldots$$
 
-For example $\mathrm{gd}(1)=\arctan\sinh1=\arcsin\tanh1=\arccos\operatorname{sech}1$, and $\mathrm{gd}^{-1}(1)=\operatorname{arsinh}\tan1=\operatorname{artanh}\sin1=\operatorname{arcosh}\sec1$.
+For example $$\mathrm{gd}(1)=\arctan\sinh1=\arcsin\tanh1=\arccos\operatorname{sech}1$$, and $$\mathrm{gd}^{-1}(1)=\operatorname{arsinh}\tan1=\operatorname{artanh}\sin1=\operatorname{arcosh}\sec1$$.
 
-**Why values coincide.** Two mechanisms account for the pairs and sixes. First, several inverse functions take the same value at 1: `acos`, `asec`, `acosh`, `asech` all give 0; `asin`, `acsc` give $\pi/2$; `atan`, `acot` give $\pi/4$; `asinh`, `acsch` give $\ln(1+\sqrt2)$. Second, reciprocal identities such as $\operatorname{arccot}x=\arctan(1/x)$ pair `f∘g` with `f'∘g'` whenever $g'(1)=1/g(1)$. The six-fold classes are the Gudermannian identities.
+**Why values coincide.** Two mechanisms account for the pairs and sixes. First, several inverse functions take the same value at 1: `acos`, `asec`, `acosh`, `asech` all give 0; `asin`, `acsc` give $$\pi/2$$; `atan`, `acot` give $$\pi/4$$; `asinh`, `acsch` give $$\ln(1+\sqrt2)$$. Second, reciprocal identities such as $$\operatorname{arccot}x=\arctan(1/x)$$ pair `f∘g` with `f'∘g'` whenever $$g'(1)=1/g(1)$$. The six-fold classes are the Gudermannian identities.
 
-**Everything else has no closed form found.** Besides the eleven values above, none of the other 210 values satisfies a polynomial relation of degree at most 4 with coefficients at most 60. Typical members: $\sin(\cos1)=0.5143952585\ldots$ and $\cos(\sin1)=0.6663667453\ldots$ (forward inner function), and $f(\pi/2)$, $f(\pi/4)$, $f(\ln(1+\sqrt2))$ for $f$ a forward or inverse function (for instance $\sinh(\pi/2)=2.3012989023\ldots$, $\cosh(\pi/2)=2.5091784786\ldots$).
+**Everything else has no closed form found.** Besides the eleven values above, none of the other 210 values satisfies a polynomial relation of degree at most 4 with coefficients at most 60. Typical members: $$\sin(\cos1)=0.5143952585\ldots$$ and $$\cos(\sin1)=0.6663667453\ldots$$ (forward inner function), and $$f(\pi/2)$$, $$f(\pi/4)$$, $$f(\ln(1+\sqrt2))$$ for $$f$$ a forward or inverse function (for instance $$\sinh(\pi/2)=2.3012989023\ldots$$, $$\cosh(\pi/2)=2.5091784786\ldots$$).
 
 ### 5a.5 Catalog of the 221 distinct real values
 
-Sorted ascending. Values are the first 25 significant digits (truncated). The composition `f∘g` means $f(g(1))$.
+Sorted ascending. Values are the first 25 significant digits (truncated). The composition `f∘g` means $$f(g(1))$$.
 
 | # | Value | Closed form | Compositions |
 |---|-------|-------------|--------------|
@@ -138,7 +138,7 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 | 35 | 0.5669115049410094050828977 |  | `acot∘acsc`, `acot∘asin` |
 | 36 | 0.5669767943827974919735239 |  | `sinh∘cos` |
 | 37 | 0.5703586589307978686014882 |  | `tanh∘sech` |
-| 38 | 0.5707963267948966192313216 | $\pi/2-1$ | `acos∘sin`, `acot∘tan`, `acsc∘sec`, `asec∘csc`, `asin∘cos`, `atan∘cot` |
+| 38 | 0.5707963267948966192313216 | $$\pi/2-1$$ | `acos∘sin`, `acot∘tan`, `acsc∘sec`, `asec∘csc`, `asin∘cos`, `atan∘cot` |
 | 39 | 0.5750061825784118530558118 |  | `acot∘cosh`, `atan∘sech` |
 | 40 | 0.5799727666675130096357018 |  | `csch∘coth` |
 | 41 | 0.5836293809324179490147617 |  | `acosh∘sinh`, `asech∘csch` |
@@ -146,7 +146,7 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 | 43 | 0.5998406268185327864202480 |  | `tan∘cos` |
 | 44 | 0.5999714795178569757923136 |  | `acsch∘acsc`, `acsch∘asin` |
 | 45 | 0.6036362999283936727024281 |  | `sin∘sech` |
-| 46 | 0.6045824459415915543554179 | $\mathrm{gd}^{-1}(\pi/2-1)$ | `acosh∘csc`, `acoth∘sec`, `acsch∘tan`, `asech∘sin`, `asinh∘cot`, `atanh∘cos` |
+| 46 | 0.6045824459415915543554179 | $$\mathrm{gd}^{-1}(\pi/2-1)$$ | `acosh∘csc`, `acoth∘sec`, `acsch∘tan`, `asech∘sin`, `asinh∘cot`, `atanh∘cos` |
 | 47 | 0.6095922067989477799011630 |  | `acsch∘cosh`, `asinh∘sech` |
 | 48 | 0.6360918665423810258156291 |  | `cos∘acsch`, `cos∘asinh` |
 | 49 | 0.6420149920119998161459792 |  | `tanh∘tanh` |
@@ -167,8 +167,8 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 | 64 | 0.6972247958331287101827845 |  | `acsc∘tan`, `asin∘cot` |
 | 65 | 0.6995216443485196521414377 |  | `acot∘csc`, `atan∘sin` |
 | 66 | 0.7023967071298748277842210 |  | `acsch∘coth`, `asinh∘tanh` |
-| 67 | 0.7050268435552379949417198 | $\pi/2-\mathrm{gd}(1)$ | `acos∘tanh`, `acot∘sinh`, `acsc∘cosh`, `asec∘coth`, `asin∘sech`, `atan∘csch` |
-| 68 | 0.7071067811865475244008443 | $\sqrt2/2$ | `cos∘acot`, `cos∘atan`, `sech∘acsch`, `sech∘asinh`, `sin∘acot`, `sin∘atan`, `tanh∘acsch`, `tanh∘asinh` |
+| 67 | 0.7050268435552379949417198 | $$\pi/2-\mathrm{gd}(1)$$ | `acos∘tanh`, `acot∘sinh`, `acsc∘cosh`, `asec∘coth`, `asin∘sech`, `atan∘csch` |
+| 68 | 0.7071067811865475244008443 | $$\sqrt2/2$$ | `cos∘acot`, `cos∘atan`, `sech∘acsch`, `sech∘asinh`, `sin∘acot`, `sin∘atan`, `tanh∘acsch`, `tanh∘asinh` |
 | 69 | 0.7212254887267797948217153 |  | `asinh∘acot`, `asinh∘atan` |
 | 70 | 0.7223297265834968613628756 |  | `sech∘csch` |
 | 71 | 0.7224284372420832287036964 |  | `atan∘acsch`, `atan∘asinh` |
@@ -185,7 +185,7 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 | 82 | 0.7647251540112070963553975 |  | `acsch∘csc`, `asinh∘sin` |
 | 83 | 0.7666920829327976126117212 |  | `sech∘tanh` |
 | 84 | 0.7716133340725973523109418 |  | `sin∘acsch`, `sin∘asinh` |
-| 85 | 0.7719368329053047250706391 | $\mathrm{gd}^{-1}(\pi/2-\mathrm{gd}(1))$ | `acosh∘coth`, `acoth∘cosh`, `acsch∘sinh`, `asech∘tanh`, `asinh∘csch`, `atanh∘sech` |
+| 85 | 0.7719368329053047250706391 | $$\mathrm{gd}^{-1}(\pi/2-\mathrm{gd}(1))$$ | `acosh∘coth`, `acoth∘cosh`, `acsch∘sinh`, `asech∘tanh`, `asinh∘csch`, `atanh∘sech` |
 | 86 | 0.7949577687638786816123046 |  | `asinh∘acsch`, `asinh∘asinh` |
 | 87 | 0.7972598180071276845209150 |  | `cos∘sech` |
 | 88 | 0.8008443018952257811965703 |  | `cos∘cot` |
@@ -198,7 +198,7 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 | 95 | 0.8483678895528133905276252 |  | `acot∘acsch`, `acot∘asinh` |
 | 96 | 0.8575532158463934157441062 |  | `cos∘cos` |
 | 97 | 0.8650414132793197236597942 |  | `tanh∘coth` |
-| 98 | 0.8657694832396586242896018 | $\mathrm{gd}(1)$ | `acos∘sech`, `acot∘csch`, `acsc∘coth`, `asec∘cosh`, `asin∘tanh`, `atan∘sinh` |
+| 98 | 0.8657694832396586242896018 | $$\mathrm{gd}(1)$$ | `acos∘sech`, `acot∘csch`, `acsc∘coth`, `asec∘cosh`, `asin∘tanh`, `atan∘sinh` |
 | 99 | 0.8686709614860096098969241 |  | `sinh∘acot`, `sinh∘atan` |
 | 100 | 0.8699064437415155448584488 |  | `sech∘cos` |
 | 101 | 0.8712746824463769670898839 |  | `acot∘sin`, `atan∘csc` |
@@ -261,7 +261,7 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 | 158 | 1.213321898960763050254143 |  | `cosh∘cot` |
 | 159 | 1.217439929106483488900343 |  | `cosh∘sech` |
 | 160 | 1.218424912585876654280045 |  | `acsch∘sech`, `asinh∘cosh` |
-| 161 | 1.226191170883517070813060 | $\mathrm{gd}^{-1}(1)$ | `acosh∘sec`, `acoth∘csc`, `acsch∘cot`, `asech∘cos`, `asinh∘tan`, `atanh∘sin` |
+| 161 | 1.226191170883517070813060 | $$\mathrm{gd}^{-1}(1)$$ | `acosh∘sec`, `acoth∘csc`, `acsch∘cot`, `asech∘cos`, `asinh∘tan`, `atanh∘sin` |
 | 162 | 1.233403117511217057073108 |  | `asinh∘acsc`, `asinh∘asin` |
 | 163 | 1.248682169097620299733337 |  | `sec∘cot` |
 | 164 | 1.254296249997462899897773 |  | `sec∘sech` |
@@ -278,7 +278,7 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 | 175 | 1.381717693542532066406597 |  | `sec∘tanh` |
 | 176 | 1.381889126128004643668585 |  | `atanh∘acsch`, `atanh∘asinh` |
 | 177 | 1.384409312253890976457360 |  | `cosh∘csch` |
-| 178 | 1.414213562373095048801688 | $\sqrt2$ | `cosh∘acsch`, `cosh∘asinh`, `coth∘acsch`, `coth∘asinh`, `csc∘acot`, `csc∘atan`, `sec∘acot`, `sec∘atan` |
+| 178 | 1.414213562373095048801688 | $$\sqrt2$$ | `cosh∘acsch`, `cosh∘asinh`, `coth∘acsch`, `coth∘asinh`, `csc∘acot`, `csc∘atan`, `sec∘acot`, `sec∘atan` |
 | 179 | 1.440139025803451327667233 |  | `csch∘sech` |
 | 180 | 1.446029514658835861462108 |  | `coth∘csch` |
 | 181 | 1.449115600735961880847949 |  | `csc∘tanh` |
@@ -290,7 +290,7 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 | 187 | 1.516776083324667329823984 |  | `sec∘csch` |
 | 188 | 1.524868618822064024406903 |  | `coth∘acot`, `coth∘atan` |
 | 189 | 1.557596025703569760348912 |  | `coth∘tanh` |
-| 190 | 1.570796326794896619231321 | $\pi/2$ | `acos∘acos`, `acos∘acosh`, `acos∘asec`, `acos∘asech`, `acot∘acos`, `acot∘acosh`, `acot∘asec`, `acot∘asech` |
+| 190 | 1.570796326794896619231321 | $$\pi/2$$ | `acos∘acos`, `acos∘acosh`, `acos∘asec`, `acos∘asech`, `acot∘acos`, `acot∘acosh`, `acot∘asec`, `acot∘asech` |
 | 191 | 1.572099963226573957259906 |  | `sec∘acsch`, `sec∘asinh` |
 | 192 | 1.656626680864992632682807 |  | `csc∘sech` |
 | 193 | 1.667109487571480738402810 |  | `cot∘cos` |
@@ -325,17 +325,17 @@ Sorted ascending. Values are the first 25 significant digits (truncated). The co
 
 ### 5a.6 The two largest coincidence classes
 
-The value $0$ is attained by these 36 compositions:
+The value $$0$$ is attained by these 36 compositions:
 
 `asinh∘acos`, `asinh∘acosh`, `asinh∘asec`, `asinh∘asech`, `asin∘acos`, `asin∘acosh`, `asin∘asec`, `asin∘asech`, `atanh∘acos`, `atanh∘acosh`, `atanh∘asec`, `atanh∘asech`, `atan∘acos`, `atan∘acosh`, `atan∘asec`, `atan∘asech`, `cos∘acsc`, `cos∘asin`, `cot∘acsc`, `cot∘asin`, `sinh∘acos`, `sinh∘acosh`, `sinh∘asec`, `sinh∘asech`, `sin∘acos`, `sin∘acosh`, `sin∘asec`, `sin∘asech`, `tanh∘acos`, `tanh∘acosh`, `tanh∘asec`, `tanh∘asech`, `tan∘acos`, `tan∘acosh`, `tan∘asec`, `tan∘asech`
 
-The value $1$ is attained by these 40 compositions:
+The value $$1$$ is attained by these 40 compositions:
 
 `acosh∘cosh`, `acos∘cos`, `acoth∘coth`, `acot∘cot`, `acsch∘csch`, `acsc∘csc`, `asech∘sech`, `asec∘sec`, `asinh∘sinh`, `asin∘sin`, `atanh∘tanh`, `atan∘tan`, `cosh∘acos`, `cosh∘acosh`, `cosh∘asec`, `cosh∘asech`, `cos∘acos`, `cos∘acosh`, `cos∘asec`, `cos∘asech`, `cot∘acot`, `cot∘atan`, `csch∘acsch`, `csch∘asinh`, `csc∘acsc`, `csc∘asin`, `sech∘acos`, `sech∘acosh`, `sech∘asec`, `sech∘asech`, `sec∘acos`, `sec∘acosh`, `sec∘asec`, `sec∘asech`, `sinh∘acsch`, `sinh∘asinh`, `sin∘acsc`, `sin∘asin`, `tan∘acot`, `tan∘atan`
 
 ### 5a.7 Non-real compositions (36 distinct values)
 
-Principal value $x\pm iy$ with $y>0$ shown; the sign of the imaginary part depends on the branch-cut convention. These arise where an inverse function is applied outside its real domain (for example `acos∘cosh` $=\pm i$, since $\arccos x=\pm i\operatorname{arcosh}x$ for $x>1$, and `atanh` of a number above 1, where the real part is $\operatorname{arcoth}x$ and the imaginary part is $\pi/2$ in absolute value).
+Principal value $$x\pm iy$$ with $$y>0$$ shown; the sign of the imaginary part depends on the branch-cut convention. These arise where an inverse function is applied outside its real domain (for example `acos∘cosh` $$=\pm i$$, since $$\arccos x=\pm i\operatorname{arcosh}x$$ for $$x>1$$, and `atanh` of a number above 1, where the real part is $$\operatorname{arcoth}x$$ and the imaginary part is $$\pi/2$$ in absolute value).
 
 | # | Real part | Imaginary part | Absolute value | Compositions |
 |---|-----------|----------------|----------------|--------------|
@@ -378,9 +378,9 @@ Principal value $x\pm iy$ with $y>0$ shown; the sign of the imaginary part depen
 
 ### 5a.8 Undefined compositions (84)
 
-- **Inner function diverges (48).** `f∘atanh` and `f∘acoth` for all 24 functions $f$, because $\operatorname{artanh}1$ and $\operatorname{arcoth}1$ are $+\infty$. Limits as the argument tends to 1 from the allowed side were not computed.
-- **Pole at 0 (32).** $g\in\{$`acos`, `asec`, `acosh`, `asech`$\}$ give $g(1)=0$, and $f\in\{$`cot`, `csc`, `coth`, `csch`, `asec`, `acsc`, `asech`, `acsch`$\}$ are undefined at 0.
-- **Pole at $\pi/2$ (4).** $g\in\{$`asin`, `acsc`$\}$ give $\pi/2$, and `tan`, `sec` are undefined there.
+- **Inner function diverges (48).** `f∘atanh` and `f∘acoth` for all 24 functions $$f$$, because $$\operatorname{artanh}1$$ and $$\operatorname{arcoth}1$$ are $$+\infty$$. Limits as the argument tends to 1 from the allowed side were not computed.
+- **Pole at 0 (32).** $$g\in\{$$`acos`, `asec`, `acosh`, `asech`$$\}$$ give $$g(1)=0$$, and $$f\in\{$$`cot`, `csc`, `coth`, `csch`, `asec`, `acsc`, `asech`, `acsch`$$\}$$ are undefined at 0.
+- **Pole at $$\pi/2$$ (4).** $$g\in\{$$`asin`, `acsc`$$\}$$ give $$\pi/2$$, and `tan`, `sec` are undefined there.
 
 ### 5a.9 Reproduction
 
