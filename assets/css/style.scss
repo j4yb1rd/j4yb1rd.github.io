@@ -1,0 +1,17 @@
+---
+---
+@import "{{ site.theme }}";
+
+/* Use the full browser width on desktop; the theme's own media queries
+   already stack the header above the content on narrow screens. */
+@media screen and (min-width: 961px) {
+  body { padding: 30px 4vw; }
+  div.wrapper { width: auto; max-width: none; margin: 0; }
+  header, footer { width: 260px; }
+  section { width: calc(100% - 300px); min-width: 0; }
+}
+
+/* Wide tables and display math scroll sideways instead of widening the page. */
+section table { display: block; overflow-x: auto; }
+.MathJax_Display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+section { min-width: 0; }

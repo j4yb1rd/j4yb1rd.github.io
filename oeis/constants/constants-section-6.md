@@ -16,7 +16,7 @@ Write $$h = f\circ g$$. Then $$P_{2k}=h^{k}(x_0)$$ and $$P_{2k+1}=h^{k}(f(x_0))$
 - On a branch cut the sign of the imaginary part follows mpmath, and the conjugate value is the other branch. Complex limits are therefore given as a pair $$x\pm iy$$ when both signs occur.
 - For a complex limit point: real part, imaginary part and absolute value are all printed. When two limit points are complex conjugates they are merged into one item with $$\pm$$ on the imaginary part.
 - A **neutral** limit means a fixed point with multiplier exactly $$1$$, where convergence is only algebraic (like $$1/\sqrt n$$); the limit is still exact. An **attracting** limit has multiplier of modulus below $$1$$ (given). Divergence directions are $$+\infty$$, $$-\infty$$, $$\pm i\infty$$.
-- "Starting point" is reported for real starts $$x_0$$ and for 60 sampled complex starts with $$|z|<4$$.
+- "Starting point" is reported for real starts $$x_0$$ and for 60 sampled complex starts with $$|z|\lt 4$$.
 
 ### 6.1 What was done
 
@@ -29,7 +29,7 @@ Write $$h = f\circ g$$. Then $$P_{2k}=h^{k}(x_0)$$ and $$P_{2k+1}=h^{k}(f(x_0))$
 7. Used a multiplier test and a monotone-approach test to throw out spurious attractors in chaotic maps (`tan`, `cot`, `sec` families), which otherwise showed fake cycles.
 8. Polished every attractor to 140 digits (Newton with a numerical derivative; for neutral and multiple roots a Newton step on $$F/F'$$ at about three times the target precision), then kept the first 25 digits, truncated. 492 of 500 attractors polished. Of the other 8, seven are limits at exactly $$0$$ and need no polishing, and the eighth (`csc∘cos`) turned out not to be a cycle at all (step 11).
 9. Detected the sixteen identity maps (for example `sinh∘asinh`, `sin∘asin`), the idempotent maps and the maps with $$h^{q}=\mathrm{id}$$ for $$q=2,3,4$$ (for example `acos∘cos`), where each real start settles into its own cycle at once. These are reported as start-dependent with a worked example from $$x_0=1$$ (or $$2$$) rather than a single limit, because there is a continuum of limits.
-10. Sampled 60 complex starts with $$|z|<4$$ per map and counted how many land on a limit already found for real starts, how many on a new attracting limit, how many diverge, and how many are aperiodic or unresolved.
+10. Sampled 60 complex starts with $$|z|\lt 4$$ per map and counted how many land on a limit already found for real starts, how many on a new attracting limit, how many diverge, and how many are aperiodic or unresolved.
 11. Fixed errors found during review: the first pass reported a spurious 5-cycle for `csc∘cos` (it is a bounded aperiodic orbit with two bands, one in $$[2.74,3.28]$$ and one in $$[-1.26,-1.19]$$); a grid start of $$-0.01$$ for `sinh` was misfiled as $$+\infty$$ (slow escape, now $$-\infty$$); and the 8 unpolishable limits at $$0$$ were reclassified as exact (below).
 
 12. Added the real solutions of $$x=h(x)$$ for every nest (step list in 6.5), as the **primary contents** of each loop.
@@ -41,7 +41,7 @@ No OEIS A-numbers are assigned here, and no OEIS lookup of these constants was d
 | Outcome | Count |
 |---------|-------|
 | Converges to one value, independent of the start | 155 |
-| Oscillates: a cycle of period $$p>1$$ (93 of period 2, one of period 4), independent of the start | 94 |
+| Oscillates: a cycle of period $$p\gt 1$$ (93 of period 2, one of period 4), independent of the start | 94 |
 | Bounded aperiodic orbit, no limit | 53 |
 | Diverges, independent of the start | 11 |
 | Not determined (chaotic with huge excursions) | 4 |
@@ -68,7 +68,7 @@ Of the 155 single-limit maps, 59 have limit exactly $$0$$. Every one of those is
 | `coth` | start-dependent, $$\pm1.19967864025\ldots$$ |
 | `acsch` | start-dependent, $$\pm0.93202002935\ldots$$ |
 | `asec` | start-dependent, a complex-conjugate pair of fixed points $$0.89811301398\ldots\pm0.62613521601\ldots i$$ |
-| `sinh` | diverges to $$+\infty$$ for $$x_0>0$$ and to $$-\infty$$ for $$x_0<0$$ (start-dependent; $$x_0=0$$ stays at $$0$$) |
+| `sinh` | diverges to $$+\infty$$ for $$x_0\gt 0$$ and to $$-\infty$$ for $$x_0\lt 0$$ (start-dependent; $$x_0=0$$ stays at $$0$$) |
 | `cosh` | diverges to $$+\infty$$ |
 | `csch` | no limit: absolute value alternates between astronomically small and large values, subsequence limits $$0$$ and $$\pm\infty$$ with the sign of $$x_0$$ |
 | `tan`, `cot`, `sec` | bounded aperiodic orbit, no limit |
@@ -95,8 +95,8 @@ Every entry of the list ends with the real solutions of $$x=f(g(x))$$, that is t
 
 1. Evaluated $$h(x)-x$$ on the grid $$x=-200,-199.799,\ldots,200$$ (400001 points) in complex arithmetic with principal branches, and kept the points where $$h(x)$$ is real (imaginary part below $$10^{-11}$$ relative), so that a solution may pass through complex intermediate values such as $$\arcsin 2$$.
 2. Took every sign change of $$\operatorname{Re}h(x)-x$$ between neighboring real points (discarding sign changes across a pole) and every grid point where it is exactly zero as a candidate.
-3. Polished each candidate with Newton's method at 140 digits (the $$F/F'$$ variant at triple precision for multiple roots, with an exact shortcut at $$0$$), then checked $$|h(x)-x|<10^{-100}$$ with real input. The multiplier $$|h'(x)|$$ is reported: below $$1$$ attracting, equal to $$1$$ neutral, above $$1$$ repelling.
-4. Marked a map as an **identity** when $$|h(x)-x|<10^{-9}$$ on a run of at least 500 grid points and the identity held to $$10^{-40}$$ at several test points in 60-digit arithmetic. Four maps (`asinh∘cosh`, `acosh∘sinh`, `asech∘csch`, `acsch∘sech`) approach the identity for large $$x$$ but never reach it (for example $$\operatorname{arsinh}\cosh x>x$$ for all $$x$$), and are listed as having no solution.
+3. Polished each candidate with Newton's method at 140 digits (the $$F/F'$$ variant at triple precision for multiple roots, with an exact shortcut at $$0$$), then checked $$|h(x)-x|\lt 10^{-100}$$ with real input. The multiplier $$|h'(x)|$$ is reported: below $$1$$ attracting, equal to $$1$$ neutral, above $$1$$ repelling.
+4. Marked a map as an **identity** when $$|h(x)-x|\lt 10^{-9}$$ on a run of at least 500 grid points and the identity held to $$10^{-40}$$ at several test points in 60-digit arithmetic. Four maps (`asinh∘cosh`, `acosh∘sinh`, `asech∘csch`, `acsch∘sech`) approach the identity for large $$x$$ but never reach it (for example $$\operatorname{arsinh}\cosh x\gt x$$ for all $$x$$), and are listed as having no solution.
 5. Listed at most 12 solutions per map, the ones of smallest absolute value; the entry says how many were found in $$[-200,200]$$ when there are more.
 
 **Outcome of the 576 equations.**
@@ -113,14 +113,14 @@ At least one attracting real solution exists for 138 maps. Every nonzero real li
 
 ### 6.6 Caveats
 
-- Real starts are a grid of about 127 points per map; complex starts are 60 samples with $$|z|<4$$ per map. "Independent of the start" means independent over those samples, not proved.
+- Real starts are a grid of about 127 points per map; complex starts are 60 samples with $$|z|\lt 4$$ per map. "Independent of the start" means independent over those samples, not proved.
 - Convergence rates for neutral limits are slow; the printed values are the exact fixed points, not partial compositions.
 - Maps that diverge slower than the 5000-iteration scan can resolve (the four slow ones above) were first labeled bounded; they were corrected by analysis. Other slow divergers, if any, would still appear as aperiodic.
 - Aperiodic means no cycle was detected over $$5000$$ iterations from the grid; it is not a proof of chaos.
 - The 4 undetermined maps could not be decided with the tools used.
 - Principal-branch complex values on cuts follow mpmath; with other conventions the signs of imaginary parts may swap.
 - Exceptional starts (poles and fixed points of the inner functions) are listed per entry, but the list is of the grid starts only.
-- The real solutions are found on a grid of spacing $$0.001$$ over $$[-200,200]$$; near poles and near $$0$$ for maps like `sin∘cot` there are solutions closer together than that, which are missed. Solutions with $$|x|>200$$ were not searched. At most 12 solutions are listed per map.
+- The real solutions are found on a grid of spacing $$0.001$$ over $$[-200,200]$$; near poles and near $$0$$ for maps like `sin∘cot` there are solutions closer together than that, which are missed. Solutions with $$|x|\gt 200$$ were not searched. At most 12 solutions are listed per map.
 
 ### 6.7 Reproduction
 
