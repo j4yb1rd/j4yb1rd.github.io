@@ -20,7 +20,7 @@ $$z_{k+1}-z_k\approx A z_k^2+B\delta.$$
 
 **Values.**
 - $$A=\tfrac12 f''(e)=\tfrac12 a^e(\ln a)^2=\dfrac{1}{2e}$$.
-- $$B=\partial_c\,(c^y)\big|_{c=a,\,y=e}=e\,a^{e-1}=\dfrac{e^2}{a}$$.
+- $$B=\partial_c\,(c^y)\big\vert _{c=a,\,y=e}=e\,a^{e-1}=\dfrac{e^2}{a}$$.
 - $$AB=\dfrac{e}{2a}=\tfrac12 e^{1-1/e}\approx0.940798$$.
 
 **Use.** The continuum solution is $$z(k)=\sqrt{B\delta/A}\,\tan(\omega(k-k_0))$$ with $$\omega=\sqrt{AB\delta}$$. This is odd about the crossing point $$k_0$$ where the tower value equals $$e$$.

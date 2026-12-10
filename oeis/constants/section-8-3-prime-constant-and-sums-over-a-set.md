@@ -112,7 +112,7 @@ for y in [mpf(1), mpf(2), sqrt(2), (1 + sqrt(5)) / 2, e, mpf(3), pi] + [mpf(k) f
     print(nstr(y, 8), nstr(z, 30), nstr(1 / z, 30))
 ```
 
-**Confidence.** Numerical: the residual $$|P(z)-y|$$ at each root is below $$10^{-69}$$ with the tail neglected far below that; uniqueness follows from monotonicity. The values were not looked up in the OEIS, so whether any of these constants has an entry is unknown.
+**Confidence.** Numerical: the residual $$\vert P(z)-y\vert $$ at each root is below $$10^{-69}$$ with the tail neglected far below that; uniqueness follows from monotonicity. The values were not looked up in the OEIS, so whether any of these constants has an entry is unknown.
 
 **Date.** 2026-12-09.
 
@@ -136,7 +136,7 @@ for y in [mpf(1), mpf(2), sqrt(2), (1 + sqrt(5)) / 2, e, mpf(3), pi] + [mpf(k) f
 
 - **Digits.** In an integer base $$b\ge2$$ put $$z=1/b$$. The base-$$b$$ digit of $$G_S(1/b)$$ in place $$n$$ is the coefficient of $$z^n$$, which is 1 if $$n\in S$$ and 0 otherwise (for a sequence with repetition it is the multiplicity, which may exceed 1 and then carries). So the digits are the characteristic function of $$S$$ (for the primes, OEIS A010051), and $$G_S(1/b)$$ is rational exactly when $$\chi_S$$ is eventually periodic, that is, exactly when $$G_S$$ is a rational function.
 - **Monotonicity.** $$G_S$$ is strictly increasing on $$(0,1)$$ for $$S$$ nonempty. If $$S\subseteq T$$ then $$G_S\le G_T$$.
-- **Limits.** $$G_S(z)\to|S|$$ as $$z\to1^-$$ (infinite for infinite $$S$$), and $$G_S(z)\sim z^{\min S}$$ as $$z\to0^+$$.
+- **Limits.** $$G_S(z)\to\vert S\vert $$ as $$z\to1^-$$ (infinite for infinite $$S$$), and $$G_S(z)\sim z^{\min S}$$ as $$z\to0^+$$.
 - **Inverse and reciprocal fixed point.** For infinite $$S$$, $$G_S$$ is a bijection from $$(0,1)$$ onto $$(0,\infty)$$, so the inverse $$G_S^{-1}$$ exists on $$(0,\infty)$$. The solution of $$zG_S(z)=1$$ (the fixed point of $$x\mapsto G_S(1/x)$$ studied in 8.3.1.1 for the primes) exists and is unique for every infinite $$S$$ by the same argument, since $$zG_S(z)$$ is increasing from 0 to $$\infty$$.
 
 **References and related sources** (checked on their arXiv, AMS, OEIS, MathWorld or Wikipedia pages on 2026-12-09; no source found that treats the inverse of $$G_S$$ on $$(0,1)$$ or the equation $$zG_S(z)=1$$). The sources below state their results as sums at $$1/b$$ or $$t^{-n}$$; in the notation of this section they are values $$G_S(1/b)$$ or $$G_S(1/t)$$.
@@ -145,9 +145,9 @@ Papers:
 
 - A. J. Kempner, *On transcendental numbers*, Trans. Amer. Math. Soc. 17 (1916), 476–482, doi:10.1090/S0002-9947-1916-1501054-4. The first proof that $$\sum 2^{-2^n}$$ is transcendental.
 - B. Adamczewski, *The many faces of the Kempner number*, arXiv:1303.1685 (2013); survey of five proofs, also cited as J. Integer Sequences 16 (2013), article 13.2.15.
-- K. Mahler, transcendence of $$\sum\alpha^{k^n}$$ for algebraic $$0\lt |\alpha|\lt 1$$ (as described in RIMS Kôkyûroku 1806; the original paper was not checked).
+- K. Mahler, transcendence of $$\sum\alpha^{k^n}$$ for algebraic $$0\lt \vert \alpha\vert \lt 1$$ (as described in RIMS Kôkyûroku 1806; the original paper was not checked).
 - G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*; the source cited by Wikipedia for the irrationality of the prime constant (not checked directly). Whether the prime constant is transcendental: no source found.
-- P. Erdős, *On arithmetical properties of Lambert series*, J. Indian Math. Soc. (N.S.) 12 (1948), 63–66; irrationality of $$\sum d(n)/t^n$$ for integer $$|t|\gt 1$$ (the Erdős–Borwein constant for $$t=2$$).
+- P. Erdős, *On arithmetical properties of Lambert series*, J. Indian Math. Soc. (N.S.) 12 (1948), 63–66; irrationality of $$\sum d(n)/t^n$$ for integer $$\vert t\vert \gt 1$$ (the Erdős–Borwein constant for $$t=2$$).
 - K. Pratt, *The irrationality of a prime factor series under a prime tuples conjecture*, arXiv:2409.15185 (2024); $$\sum\omega(n)/2^n$$, which equals $$\sum_p 1/(2^p-1)$$ (OEIS A262153). Conditional on a prime $$k$$-tuples conjecture.
 - H. Wang, *Sparse polynomial-weighted expansions*, arXiv:2606.24972 (June 2026, v4, preprint without journal reference); rationality of $$\sum_{n\in S}p(n)b^{-n}$$ forces positive lower density on $$S$$.
 
@@ -267,6 +267,6 @@ for n, y in [('1', 1), ('2', 2), ('sqrt2', sqrt(2)), ('phi', phi), ('e', e), ('3
 
 **References.** OEIS A084119 (Fibonacci binary number), A124091 (Fibonacci binary constant), A010056 (characteristic function of the Fibonacci numbers), checked on their OEIS pages on 2026-12-09. Note: in the fetched view of A084119 and A124091 the listed data digits did not match the stated values (they began 5, 1, 6, 1, 2, 3, 3), so the identification rests on the names, the comments and the example line of A124091 ($$2.41027879720786589179404302\ldots$$), not on the data field.
 
-**Confidence.** Numerical at 70 to 90-digit working precision with the tail neglected below $$10^{-85}$$; the residual $$|G_F(z)-y|$$ at each root is below $$10^{-69}$$; uniqueness by monotonicity. $$G_F(1/2)=1.41027879720786589179404302\ldots$$ agrees with the example line of A124091 minus 1 to 25 digits. The other values were not looked up in the OEIS.
+**Confidence.** Numerical at 70 to 90-digit working precision with the tail neglected below $$10^{-85}$$; the residual $$\vert G_F(z)-y\vert $$ at each root is below $$10^{-69}$$; uniqueness by monotonicity. $$G_F(1/2)=1.41027879720786589179404302\ldots$$ agrees with the example line of A124091 minus 1 to 25 digits. The other values were not looked up in the OEIS.
 
 **Date.** 2026-12-09.
