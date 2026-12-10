@@ -1,7 +1,3 @@
----
-title: Jason Bard
----
-
 # Jason Bard
 
 Welcome to my mathematical archive and personal website.
@@ -24,18 +20,18 @@ My current research focuses on machine learning theory, particularly the double 
 
 ## Repository Structure
 
-```
-research/        Research papers and notes
-slides/          Presentation slides
-programs/        Source code
-oeis/            OEIS-related material
-notes/           Expository notes
-misc/            Other projects
-```
+<pre>
+<a href="research/">research/</a>        Research papers and notes
+<a href="slides/">slides/</a>          Presentation slides
+<a href="programs/">programs/</a>        Source code
+<a href="oeis/">oeis/</a>            OEIS-related material
+<a href="notes/">notes/</a>           Expository notes
+<a href="misc/">misc/</a>            Other projects
+</pre>
 
 ## License
 
-Unless otherwise stated, all original material is © Jason Bard. Please contact me before redistributing substantial portions of this work.
+Please contact me before redistributing substantial portions of this work.
 
 ---
 
