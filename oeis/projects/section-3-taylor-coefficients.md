@@ -1,6 +1,6 @@
 ## 3. The perturbed tower $$T(a)=(1+a)^{(1+a^2)^{(1+a^3)^{\cdots}}}$$: Taylor coefficients and convergence exponent
 
-Sections 3 and 4 were merged into this single section 3 on 2026-12-11. The text is unchanged apart from the headings: the former section 3 is now 3.1 and the former section 4 is now 3.2. To avoid renaming files, the merged section stays in this file (`section-3-taylor-coefficients`); `section-4-convergence-exponent` is now only a pointer to 3.2.
+Sections 3 and 4 of the constants write-up were merged into this single section 3 on 2026-12-11, and moved out of `oeis/constants/` into `oeis/projects/` because they are not constants. The text is unchanged apart from the headings: the former section 3 is now 3.1 and the former section 4 is now 3.2. The other section numbers are unchanged, so the constants write-up has no section 4.
 
 ### 3.1 Taylor coefficients of $$T(a)$$
 
