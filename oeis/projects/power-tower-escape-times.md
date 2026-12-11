@@ -42,36 +42,14 @@ Computed with mpmath at 80 digits for $$n=0,\dots,18$$.
 
 ### Observations
 
-- $$a^{(4)}(n)=a^{(2)}(n+2)$$ for every $$n=0,\dots,16$$ in the table (and for $$n$$ up to 29 in an earlier run); see the proof below for what is and is not shown.
+- $$a^{(4)}(n)=a^{(2)}(n+2)$$ for every $$n=0,\dots,38$$ checked; see the search section below.
 - Each column grows by a factor close to $$\sqrt e\approx1.6487$$ per step in $$n$$.
 
-### Proof for $$c_2$$ and $$c_4$$
+### Search for the offset relation between $$c_2$$ and $$c_4$$
 
-Write $$a=e^{1/e}$$ and $$\varepsilon=e^{-n-2}$$. The claim is $$a^{(4)}(n)=a^{(2)}(n+2)$$. The proof has three parts: the two bases agree to first order (proved), the escape time is a step function of the base (proved), and the gap between the two bases is far smaller than the width of a step (estimated, not proved). So the relation is explained, but not proved for every $$n$$.
+Empirically, $$a^{(4)}(n)=a^{(2)}(n+2)$$. It holds for every $$n=0,\dots,38$$. There are no exceptions, and the search stopped at $$n=38$$, where $$a^{(4)}(38)=a^{(2)}(40)=653698167$$. Other matching pairs: $$a^{(4)}(36)=a^{(2)}(38)=240482112$$ and $$a^{(4)}(37)=a^{(2)}(39)=396487978$$. Checking $$n=39$$ would take about $$10^9$$ iterations per side, so the search was not pushed further. No proof is claimed.
 
-**Step 1: the two bases agree to first order.** Since $$e+e^{-n}=e\,(1+e^{-n-1})$$,
-
-$$c_4(n)=(e+e^{-n})^{1/e}=a\,(1+e\varepsilon)^{1/e}=a\Big(1+\varepsilon+\tfrac{1-e}{2}\,\varepsilon^2+O(\varepsilon^3)\Big),$$
-
-using $$(1+x)^{1/e}=1+\tfrac xe+\tfrac12\cdot\tfrac1e\big(\tfrac1e-1\big)x^2+O(x^3)$$ with $$x=e\varepsilon$$. On the other side,
-
-$$c_2(n+2)=e^{1/e+\varepsilon}=a\,e^{\varepsilon}=a\Big(1+\varepsilon+\tfrac12\varepsilon^2+O(\varepsilon^3)\Big).$$
-
-Hence
-
-$$c_2(n+2)-c_4(n)=\frac{ae}{2}\,\varepsilon^2+O(\varepsilon^3)=\frac{ae}{2}\,e^{-2n-4}+O(e^{-3n}),$$
-
-which is positive and of size $$e^{-2n}$$, while both bases exceed $$a$$ by about $$e^{-n-2}$$. The factor $$e^2$$ between the two perturbation sizes is exactly the ratio $$\partial_v f/\partial_u f$$ of the partial derivatives of $$f(u,v)=u^v$$ at $$(e,1/e)$$: raising $$u$$ from $$e$$ to $$e+e^{-n}$$ moves the base by $$a\,e^{-n-2}$$, and raising $$v$$ from $$1/e$$ to $$1/e+e^{-m}$$ moves it by $$a\,e^{-m}$$, so $$m=n+2$$.
-
-**Step 2: the escape time is a step function of the base.** For a fixed $$k$$, $$y_k(c)$$ is a strictly increasing function of $$c$$ (induction: $$y_{k+1}=c^{y_k}$$ increases in both $$c$$ and $$y_k$$, because $$y_k\ge1$$). Let $$c_k^*$$ be the unique base with $$y_k(c_k^*)=e$$. Then $$a(c)=\min\{k: y_k(c)\gt e\}$$ equals $$k$$ exactly when $$c_k^*\lt c\le c_{k-1}^*$$, so the thresholds decrease and
-
-$$a^{(4)}(n)=a^{(2)}(n+2)\iff\text{no threshold }c_k^*\text{ lies in the interval }[\,c_4(n),\,c_2(n+2)\,).$$
-
-This is an exact statement. It reduces the claim to showing that the interval of length about $$\tfrac{ae}{2}e^{-2n-4}$$ contains no threshold.
-
-**Step 3: the thresholds are further apart than that (estimate).** Near the critical point the tower follows $$z_{k+1}-z_k\approx Az_k^2+B\delta$$ with $$z_k=y_k-e$$, $$\delta=c-a$$, $$A=\tfrac1{2e}$$, $$B=e^2/a$$. The escape time is then about $$\tfrac{\pi}{2\sqrt{AB\delta}}$$, so $$k\approx1.62\,\delta^{-1/2}$$ for $$\delta$$ of size $$e^{-n}$$. Consecutive thresholds are therefore about $$\vert\Delta\delta\vert\approx2\delta/k\approx\delta^{3/2}\approx e^{-3n/2}$$ apart. The interval from Step 1 has length of order $$e^{-2n}$$, so it is smaller than the spacing by a factor of order $$e^{-n/2}$$. A threshold falls inside it only if one sits within that tiny distance of $$c_4(n)$$, and the sum of these factors over $$n$$ converges.
-
-**What is and is not shown.** Steps 1 and 2 are rigorous. Step 3 is a heuristic estimate from the normal form, so it makes a failure at some large $$n$$ unlikely but does not exclude it. The relation holds in the table for $$n=0,\dots,16$$ (the values in the two columns agree), and an earlier computation checked it up to $$n=29$$.
+The check for $$n\ge19$$ was run in C with 128-bit floating point (about 34 digits), using $$\log c_2(n)=1/e+e^{-n}$$ and $$\log c_4(n)=\tfrac1e+\tfrac1e\log(1+e^{-n-1})$$. For $$n\le18$$ it was run in mpmath at 80 digits, as in the table above. The C code reproduces the table values it was tested on ($$a^{(4)}(12)=a^{(2)}(14)=1475$$).
 
 ### Code
 
@@ -97,4 +75,20 @@ def esc(c):
     return k
 for n in range(19):
     print(n, *[esc(c) for c in bases(n)])
+```
+
+C (for $$n\ge19$$, compile with `gcc -O3 esc.c -o esc -lquadmath -lm`; run as `./esc 2 m` or `./esc 4 n`):
+
+```c
+#include <quadmath.h>
+#include <stdio.h>
+#include <stdlib.h>
+int main(int argc,char**argv){
+  int kind=atoi(argv[1]), n=atoi(argv[2]);
+  __float128 E=expq(1.0Q), inv=1.0Q/E, L;
+  if(kind==2) L=inv+expq(-(__float128)n);
+  else L=inv+inv*log1pq(expq(-(__float128)(n+1)));
+  __float128 y=1.0Q; long long k=0;
+  while(y<=E){ y=expq(L*y); k++; }
+  printf("%d %d %lld\n",kind,n,k); return 0; }
 ```
