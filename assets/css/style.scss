@@ -15,3 +15,11 @@
 section table { display: block; overflow-x: auto; }
 .MathJax_Display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 section { min-width: 0; }
+
+/* Phones: nothing may be wider than the screen, otherwise iOS Safari zooms
+   out to fit it and then zooms back in while scrolling. Long inline math,
+   digit strings, tables and code scroll inside the content area instead. */
+html, body { max-width: 100%; overflow-x: hidden; }
+section { max-width: 100%; overflow-x: auto; overflow-wrap: break-word; -webkit-overflow-scrolling: touch; }
+section pre, section code { max-width: 100%; }
+section img { max-width: 100%; height: auto; }
