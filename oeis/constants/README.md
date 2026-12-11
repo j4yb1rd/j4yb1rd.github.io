@@ -11,8 +11,8 @@ Start with the [index](index.md), which has the summary table of every constant.
 | index | [index.md](index.md) | Summary table of all constants |
 | 1 | [section-1-critical-starting-values.md](section-1-critical-starting-values.md) | Critical starting values of recursions (1.1 to 1.3, and the family 1.3.1) |
 | 2 | [section-2-critical-tetration-base.md](section-2-critical-tetration-base.md) | The critical tetration base $$e^{1/e}$$ and its bottleneck constants (2.1 to 2.5) |
-| 3 | [section-3-taylor-coefficients.md](section-3-taylor-coefficients.md) | Taylor coefficients of the tower $$T(a)$$ |
-| 4 | [section-4-convergence-exponent.md](section-4-convergence-exponent.md) | Convergence exponent $$S(n)$$ for $$T(a)$$ |
+| 3 | [section-3-taylor-coefficients.md](section-3-taylor-coefficients.md) | The perturbed tower $$T(a)$$: 3.1 Taylor coefficients and 3.2 convergence exponent $$S(n)$$ (former sections 3 and 4, merged) |
+| 4 | [section-4-convergence-exponent.md](section-4-convergence-exponent.md) | Pointer only: section 4 is now 3.2 in the section 3 file (file kept so nothing is renamed) |
 | 5a | [constants-section-5.md](constants-section-5.md) | Values $$f(g(1))$$ of the 24 trigonometric and hyperbolic functions |
 | 5b, 5c | [constants-section-5-part-2.md](constants-section-5-part-2.md) | Values $$f(g(0))$$, and the real values shared with 5a |
 | 6 | [constants-section-6.md](constants-section-6.md) | Limits of repeated application of the 24 functions (6.1 to 6.7) |

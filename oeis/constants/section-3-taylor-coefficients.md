@@ -1,4 +1,8 @@
-## 3. Taylor coefficients of the tower $$T(a)=(1+a)^{(1+a^2)^{(1+a^3)^{\cdots}}}$$
+## 3. The perturbed tower $$T(a)=(1+a)^{(1+a^2)^{(1+a^3)^{\cdots}}}$$: Taylor coefficients and convergence exponent
+
+Sections 3 and 4 were merged into this single section 3 on 2026-12-11. The text is unchanged apart from the headings: the former section 3 is now 3.1 and the former section 4 is now 3.2. To avoid renaming files, the merged section stays in this file (`section-3-taylor-coefficients`); `section-4-convergence-exponent` is now only a pointer to 3.2.
+
+### 3.1 Taylor coefficients of $$T(a)$$
 
 **Definition.** For $$0\lt a\lt 1$$ and $$j_0=1$$. (With $$j_0=0$$ the outermost base is $$2$$.)
 
@@ -13,3 +17,17 @@ OEIS search on 2026-09-10 found nothing, so the pair looks like a candidate for 
 **Why $$1,0,1$$.** The coefficients of $$a^1,a^2,a^3$$ are always $$1,0,1$$ (direct expansion of $$\exp(Y_1\ln(1+a))$$ with $$Y_1=1+O(a^2)$$). For $$a=10^{-k}$$ the first three $$k$$-digit blocks of $$T(a)-1$$ are therefore exactly `001, 000, 001` (for $$k=3$$). The coefficient of $$a^4$$ is $$\tfrac12$$, and by $$a^5$$ it is negative, so the digits then look random. This is the same mechanism as Pickover's "schizophrenic numbers". Example for $$a=10^{-3}$$: blocks `001 000 001 000 499 834 917 116 993 185 ...`.
 
 **Status.** Exact rationals.
+
+### 3.2 Convergence exponent $$S(n)$$ for $$T(a)$$
+
+**Statement.** Let $$\tau_n(a)$$ be the tower truncated at height $$n$$ (tail replaced by 1). Then
+
+$$\vert T(a)-\tau_n(a)\vert =\Theta\!\big(a^{S(n)}\big),\qquad S(n)=\sum_{k=j_0}^{n+1}k\approx\frac{(n+1)(n+2)}{2}.$$
+
+**Derivation sketch.** The tail beyond level $$n$$ deviates from 1 by $$O(a^{n+1})$$. Each outer level damps the error by $$y_k\ln(1+a^k)\approx a^k$$, so the total suppression is $$a^{\sum k}$$. Convergence is doubly exponential in the height, unlike the algebraic convergence at $$a=e^{1/e}$$.
+
+**Confirmation.** Measured digits of agreement over predicted $$\tfrac{(n+1)(n+2)}2\log_{10}(1/a)$$ tends to 1 (ratio 1.29 to 1.05 over $$n=5..40$$ for $$a=1/2$$). For $$a=1/2$$, $$n=88$$ levels give 1000 digits.
+
+**Level count used in code.** $$n(\text{prec})\approx\Big\lceil\sqrt{2(\text{prec}+25)/\log_{10}(1/a)}\Big\rceil+6$$.
+
+**Status.** Derived, numerically confirmed; breaks down as $$a\to1^-$$ (use double $$n$$) and at $$a=1$$.
