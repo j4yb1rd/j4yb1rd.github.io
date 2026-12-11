@@ -1,8 +1,8 @@
-## 2. The critical tetration base $$a=e^{1/e}$$ and its bottleneck constants
+## The critical tetration base $$a=e^{1/e}$$ and its bottleneck constants
 
-All constants in this section come from the saddle-node bottleneck of the power tower $$x^{x^{x^{\cdots}}}$$ at the critical base $$a=e^{1/e}$$ (source doc `power-tower-bottleneck`). They are numbered 2.1 to 2.5.
+All constants in this section come from the saddle-node bottleneck of the power tower $$x^{x^{x^{\cdots}}}$$ at the critical base $$a=e^{1/e}$$.
 
-### 2.1 The critical tetration base $$a=e^{1/e}$$
+### The critical tetration base $$a=e^{1/e}$$
 
 **Value.** $$a=e^{1/e}\approx1.4446678610$$, the right endpoint of convergence of the infinite power tower $$x^{x^{x^{\cdots}}}$$.
 
@@ -12,7 +12,7 @@ So the curve $$y=a^y$$ is tangent to the diagonal at $$(e,e)$$, a parabolic (sad
 
 **Status.** Exact.
 
-### 2.2 Saddle-node normal-form constants $$A$$, $$B$$, $$AB$$
+### Saddle-node normal-form constants $$A$$, $$B$$, $$AB$$
 
 **Setup.** Perturbed base $$c_1(n)=a+e^{-n}$$, finite tower $$y_0=1$$, $$y_{k+1}=c_1(n)^{y_k}$$. Write $$z_k=y_k-e$$ and $$\delta=e^{-n}$$. Expanding $$y_{k+1}=c_1^{\,y_k}$$ to second order near $$(y,\delta)=(e,0)$$:
 
@@ -27,7 +27,7 @@ $$z_{k+1}-z_k\approx A z_k^2+B\delta.$$
 
 **Status.** Exact (a calculus computation).
 
-### 2.3 Bottleneck length constants: $$K^*(n)$$
+### Bottleneck length constants: $$K^*(n)$$
 
 **Definition.** $$K^*(n)$$ is the number of tower iterations before $$c_1(n)^{\wedge\wedge}k$$ leaves the neighborhood of $$e$$ and blows up (measured as the first crossing of $$y=50$$).
 
@@ -37,9 +37,9 @@ $$K^*(n)\sim\frac{\pi}{\sqrt{AB}}\,e^{n/2}=\pi\sqrt2\,e^{(1/e-1)/2}\cdot e^{n/2}
 
 Check: $$\pi/\sqrt{0.940798}=3.2389$$.
 
-**Status.** Asymptotic law, confirmed numerically (see 2.4 and 2.5).
+**Status.** Asymptotic law, confirmed numerically (see the $$a_n$$ and $$\kappa_i$$ sections below).
 
-### 2.4 $$a_n$$ constant $$C_1=1.619465$$
+### $$a_n$$ constant $$C_1=1.619465$$
 
 **Definition.** $$a_n=a^{(1)}(n)=\min\{k: c_1(n)^{\wedge\wedge}k\gt e\}$$.
 
@@ -49,11 +49,33 @@ $$a_n\sim\frac{\pi}{2\sqrt{AB}}\,e^{n/2}=\frac{\pi}{\sqrt2}\,e^{(1/e-1)/2}\,e^{n
 
 **Numerical confirmation.** $$a_n/K^*(n)\to0.5000$$ (0.4969 at $$n=10$$, 0.4999 at $$n=18$$); consecutive ratios $$a_{n+1}/a_n\to\sqrt e\approx1.6487$$.
 
-**Values.** $$a_n$$ for $$n=0,\dots,18$$: 2, 2, 4, 6, 11, 18, 31, 52, 86, 144, 238, 394, 651, 1074, 1773, 2925, 4824, 7956, 13119.
+**Values.** $$a_n$$ for $$n=0,\dots,18$$:
+
+| $$n$$ | $$a_n$$ |
+|---|---|
+| 0 | 2 |
+| 1 | 2 |
+| 2 | 4 |
+| 3 | 6 |
+| 4 | 11 |
+| 5 | 18 |
+| 6 | 31 |
+| 7 | 52 |
+| 8 | 86 |
+| 9 | 144 |
+| 10 | 238 |
+| 11 | 394 |
+| 12 | 651 |
+| 13 | 1074 |
+| 14 | 1773 |
+| 15 | 2925 |
+| 16 | 4824 |
+| 17 | 7956 |
+| 18 | 13119 |
 
 **Status.** Asymptotic law, matches numerics.
 
-### 2.5 The seven perturbation constants $$\kappa_i$$ and $$C_i$$
+### The seven perturbation constants $$\kappa_i$$ and $$C_i$$
 
 **Family.** All seven bases perturb the same critical value $$a=e^{1/e}$$, differing only in where the $$e^{-n}$$ perturbation is injected:
 

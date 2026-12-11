@@ -9,7 +9,6 @@ Each section is its own file in this folder:
 | Section | File | Contents |
 |---------|------|----------|
 | 1 | [`section-1-critical-starting-values`](section-1-critical-starting-values.md) | Critical starting values of recursions: 1.1 $$(1+1/n)$$ tower, 1.2 squaring recursion, 1.3 power-and-divide recursion, 1.3.1 the family with $$n^\alpha$$ |
-| 2 | [`section-2-critical-tetration-base`](section-2-critical-tetration-base.md) | Critical tetration base $$e^{1/e}$$ and its bottleneck constants, 2.1 to 2.5 |
 | 5 | [`constants-section-5`](constants-section-5.md), [`constants-section-5-part-2`](constants-section-5-part-2.md) | Compositions $$f(g(1))$$ and $$f(g(0))$$ of the 24 trigonometric and hyperbolic functions (5a to 5c) |
 | 6 | [`constants-section-6`](constants-section-6.md) | Limits of repeated application of the 24 functions (6.1 to 6.7) |
 | 7 | [`section-7-stacking-constants`](section-7-stacking-constants.md) | Stacking constants 7.1 to 7.3 |
@@ -25,11 +24,6 @@ Each section is its own file in this folder:
 | 1.2 | $$x_2^*$$, critical start of the recursion $$f(x,n)=f(x,n-1)^2-1/n$$ | 1.521890386864231504980418... | numerical, 25 digits shown (about 65 reliable) | [section-1 file](section-1-critical-starting-values.md) |
 | 1.3 | $$x_3^*$$, critical start of the recursion $$f(x,n)=f(x,n-1)^n/n$$ | 1.829024679563571864389572... | numerical, 25 digits shown (about 200 reliable) | [section-1 file](section-1-critical-starting-values.md) |
 | 1.3.1 | $$x^*(\alpha)$$, critical start of $$f(x,n)=f(x,n-1)^{n^\alpha}/n^\alpha$$ (1.3 is $$\alpha=1$$) | $$\alpha=\tfrac12$$: 2.094329946125404505905751...; $$\alpha=2$$: 1.510818761302449143124759...; $$x^*\to1$$ as $$\alpha\to\infty$$, $$\to e$$ as $$\alpha\to0^+$$ | numerical, 25 digits shown (about 57 reliable) | [section-1 file](section-1-critical-starting-values.md) |
-| 2.1 | $$a = e^{1/e}$$, critical tower base | 1.4446678610 | exact | power-tower-bottleneck |
-| 2.2 | $$A = 1/(2e)$$, $$B = e^2/a$$, $$AB = \tfrac12 e^{1-1/e}$$ | $$AB$$ = 0.940798 | exact | power-tower-bottleneck |
-| 2.3 | $$K^*$$ constant $$\pi/\sqrt{AB}$$ | 3.2389 | asymptotic, matches numerics | power-tower-bottleneck |
-| 2.4 | $$a_n$$ constant $$C_1$$ | 1.619465 | asymptotic, matches numerics | power-tower-bottleneck |
-| 2.5 | $$\kappa_1,\dots,\kappa_7$$ and $$C_i$$ | see section 2.5 | exact (closed forms) | power-tower-bottleneck |
 | 5a | Values $$f(g(1))$$ for $$f,g$$ among the 24 trigonometric, inverse trigonometric, hyperbolic and inverse hyperbolic functions | 221 distinct real values, 36 distinct non-real values, 84 undefined | numerical (first 25 digits kept), closed forms exact | [constants-section-5](constants-section-5.md) |
 | 5b | Values $$f(g(0))$$ and the base values $$f(0)$$ for the same 24 functions | 31 distinct real values (5 closed forms), 22 distinct non-real values, 272 undefined | numerical (first 25 digits kept), closed forms exact | [constants-section-5-part-2](constants-section-5-part-2.md) |
 | 5c | Real values common to the lists of 5a and 5b | 17 shared real values (0, 1, π/2 and 14 values $$f(\pi/2)$$) | numerical (first 25 digits kept) | [constants-section-5-part-2](constants-section-5-part-2.md) |
