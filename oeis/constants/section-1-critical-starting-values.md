@@ -27,7 +27,7 @@ No closed form found.
 
 ### 1.2 $$x_2^*$$: the squaring recursion $$f(x,n)=f(x,n-1)^2-1/n$$
 
-**Definition.** $$f(x,0)=x$$, $$f(x,n)=f(x,n-1)^2-\dfrac1n$$ (from a user-supplied image). There is a threshold $$x_2^*$$ with $$f(x,n)\to0$$ for $$\vert x\vert \lt x_2^*$$ and $$f(x,n)\to\infty$$ for $$\vert x\vert \gt x_2^*$$. Since $$f(x,1)=x^2-1$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_2^*$$).
+**Definition.** $$f(x,0)=x$$, $$f(x,n)=f(x,n-1)^2-\dfrac1n$$. There is a threshold $$x_2^*$$ with $$f(x,n)\to0$$ for $$\vert x\vert \lt x_2^*$$ and $$f(x,n)\to\infty$$ for $$\vert x\vert \gt x_2^*$$. Since $$f(x,1)=x^2-1$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_2^*$$).
 
 **Value.**
 

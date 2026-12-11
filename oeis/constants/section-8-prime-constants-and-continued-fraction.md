@@ -24,7 +24,7 @@ $$\mathcal C=1+\cfrac{1}{1+\cfrac{2}{1+\cfrac{4}{3+\cfrac{20}{13+\cfrac{340}{229
 
 The convergents are $$p_n/q_n$$: 1/1, 2/1, 4/3, 20/13, 340/229, 84660/56861, ... The partial numerators 1, 2, 4, 20, 340, ... are the earlier convergent numerators $$p_{n-1}$$ and the partial denominators 1, 1, 3, 13, 229, ... are the earlier convergent denominators $$q_{n-1}$$ (from a user-supplied image).
 
-**Recurrence.** $$p_n=p_{n-1}(q_{n-1}+p_{n-2})$$, $$q_n=q_{n-1}^2+p_{n-1}q_{n-2}$$, with $$p_{-1}=p_0=1$$, $$q_{-1}=0$$, $$q_0=1$$. Checked against all six convergents in the source image.
+**Recurrence.** $$p_n=p_{n-1}(q_{n-1}+p_{n-2})$$, $$q_n=q_{n-1}^2+p_{n-1}q_{n-2}$$, with $$p_{-1}=p_0=1$$, $$q_{-1}=0$$, $$q_0=1$$. Checked against the six convergents listed above.
 
 **Value.**
 
@@ -57,6 +57,6 @@ for _ in range(14):
 print(str(Decimal(p1)/Decimal(q1))[:101])
 ```
 
-**Confidence.** Digits numerical at 120-digit working precision; recurrence verified against the source image. No closed form known.
+**Confidence.** Digits numerical at 120-digit working precision; recurrence verified against the convergents listed above. No closed form known.
 
 **Date.** 2026-11-11.

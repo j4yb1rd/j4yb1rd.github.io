@@ -10,7 +10,7 @@ For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z
 
 ### 8.3.1 The prime generating function at $$z=1/b$$
 
-**Definition.** $$P(1/2)=\tfrac1{2^2}+\tfrac1{2^3}+\tfrac1{2^5}+\tfrac1{2^7}+\tfrac1{2^{11}}+\cdots$$ and $$P(1/10)=\tfrac1{10^2}+\tfrac1{10^3}+\tfrac1{10^5}+\cdots$$ (from a user-supplied image). The definition extends to every real $$z\in(0,1)$$ by $$P(z)=\sum_p z^p$$.
+**Definition.** $$P(1/2)=\tfrac1{2^2}+\tfrac1{2^3}+\tfrac1{2^5}+\tfrac1{2^7}+\tfrac1{2^{11}}+\cdots$$ and $$P(1/10)=\tfrac1{10^2}+\tfrac1{10^3}+\tfrac1{10^5}+\cdots$$. The definition extends to every real $$z\in(0,1)$$ by $$P(z)=\sum_p z^p$$.
 
 **Values.**
 
