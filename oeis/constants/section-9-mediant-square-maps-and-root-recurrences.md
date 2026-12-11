@@ -21,7 +21,7 @@ Each term is $$A_k/A_{k+1}$$ with $$A_{k+1}=A_k^2+1$$, which is the recurrence b
 | Fate | Starts |
 |------|--------|
 | fixed | $$1/1$$ |
-| $$\to0$$ | $$0/1,\ 1/2,\ 1/3,\ 2/3$$ (the last two merge into the $$1/2$$ orbit via $$1/5\to\ldots$$ and $$5/10=1/2$$) |
+| $$\to0$$ | $$0/1,\ 1/2,\ 1/3,\ 2/3$$ |
 | $$\to\infty$$ | $$2/1,\ 3/1,\ 3/2,\ 5/2,\ 4/3,\ 5/3,\ 7/3,\ 8/3$$ |
 
 Merging happens through reduction, for example $$2/3\to5/10=1/2$$ and $$3/2\to10/5=2/1$$. The orbit of $$1/3$$ is $$1/5,1/13,1/85,1/3613,\dots$$, i.e. $$1/m$$ with $$m\to(m^2+1)/2$$.

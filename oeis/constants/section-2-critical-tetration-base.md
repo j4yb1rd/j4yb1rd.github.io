@@ -95,6 +95,4 @@ This is stronger than the asymptotics alone force: at $$n=0$$ the bases visibly 
 
 **Near miss, not real.** $$\kappa_7/\kappa_1=2.640182$$ has $$\ln=0.9708$$, close to 1, but $$a^{(7)}(n+1)=a^{(1)}(n)$$ breaks at $$n=5$$.
 
-**Consequences.** Increasing $$n$$ by 2 multiplies any $$a^{(i)}(n)$$ by $$e$$; consecutive terms grow by $$\sqrt e$$.
-
 **Status.** Closed forms exact; asymptotic law confirmed numerically; the $$(2,4)$$ offset verified to $$n=29$$.
