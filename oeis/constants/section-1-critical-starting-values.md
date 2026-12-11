@@ -44,8 +44,6 @@ Eighty digits: 1.521890386864231504980418735699256193743363382857716106243119000
 - Sensitivity: offsets $$10^{-3},10^{-6},10^{-12},10^{-25},10^{-40}$$ above $$x_2^*$$ escape at $$n=14,23,42,85,134$$; the same offsets below collapse at $$n=9,19,38,80,130$$.
 - Orbit samples at the critical value: $$f_1=1.31615$$, $$f_2=1.23225$$, $$f_5=1.13284$$, $$f_{10}=1.07883$$, $$f_{50}=1.01890$$, $$f_{100}=1.00971$$, $$f_{200}=1.00493$$.
 
-**OEIS.** Not searched. Search manually at oeis.org/search for the digits `1,5,2,1,8,9,0,3,8,6,8,6,4,2,3,1`.
-
 **Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run):
 
 ```
@@ -99,8 +97,6 @@ First 100 digits: 1.829024679563571864389572357364885849100767633372114116730644
 - The boundary orbit tracks the repelling curve $$f_{n-1}=(n\,f_n)^{1/n}\approx1+\dfrac{\ln n}{n}$$ (heuristic, from inverting the step). It tends to 1, so unlike 1.1 the critical orbit does not diverge. Check: $$n(f_n-1)/\ln n=1.17,\,1.10,\,1.045,\,1.026$$ at $$n=10,\,20,\,50,\,100$$, decreasing toward 1.
 - Sensitivity: offsets $$10^{-3},10^{-6},10^{-12},10^{-25},10^{-40}$$ above $$x_3^*$$ escape at $$n=9,12,17,27,37$$; the same offsets below collapse at the same $$n$$.
 - Orbit samples at the critical value: $$f_1=1.82902$$, $$f_2=1.67267$$, $$f_5=1.42185$$, $$f_{10}=1.26925$$, $$f_{50}=1.08179$$, $$f_{100}=1.04723$$. Beyond about $$n=150$$ the computed orbit leaves the critical curve through loss of precision (the boundary is repelling), so no samples are quoted there.
-
-**OEIS.** Not searched. Search manually at oeis.org/search for the digits `1,8,2,9,0,2,4,6,7,9,5,6,3,5,7,1`.
 
 **Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run):
 
@@ -187,8 +183,6 @@ Heuristic reason: the step map $$y\mapsto y^{c}/c$$ with $$c=n^\alpha$$ has the 
 Samples: $$\alpha=1/2$$: $$f_1=2.09433$$, $$f_{10}=1.66884$$, $$f_{50}=1.37682$$, $$f_{100}=1.29032$$; $$\alpha=2$$: $$f_1=1.51082$$, $$f_2=1.30254$$, $$f_5=1.10715$$, $$f_{10}=1.04073$$, $$f_{20}=1.01393$$. For $$\alpha=2$$ the computed orbit leaves the critical curve before $$n=50$$ through loss of precision (repelling boundary), so no later samples are quoted.
 
 **Sensitivity.** Offsets $$10^{-3},10^{-6},10^{-12},10^{-25},10^{-40}$$ from $$x^*(\alpha)$$ escape (above) or collapse (below) at the same $$n$$: $$14,19,28,44,62$$ for $$\alpha=1/2$$ and $$6,8,11,17,22$$ for $$\alpha=2$$.
-
-**OEIS.** Not searched. Search manually at oeis.org/search for the digits of $$x^*(1/2)$$: `2,0,9,4,3,2,9,9,4,6,1,2,5,4,0,4` and of $$x^*(2)$$: `1,5,1,0,8,1,8,7,6,1,3,0,2,4,4,9`.
 
 **Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run):
 

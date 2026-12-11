@@ -22,7 +22,7 @@ Eighty digits: 1.728755218358345774717517536171269501999203557815348691948121471
 
 **Exact levels.** $$T_0=1$$, $$T_1=\tfrac53$$, $$T_2=\tfrac{131}{76}$$, $$T_3=\tfrac{235829}{136445}$$, $$T_4=\tfrac{229579261091}{132802213416}$$, $$T_5=\tfrac{156019048499854356604965087}{90249433071310210948276895}$$. Check of $$T_2$$: $$2+\tfrac34=\tfrac{11}{4}$$ and $$3+\tfrac45=\tfrac{19}{5}$$, so $$T_2=1+\tfrac{11/4}{19/5}=1+\tfrac{55}{76}=\tfrac{131}{76}$$.
 
-**Numerators and denominators ($$k=0,\dots,5$$).** Numerators 1, 5, 131, 235829, 229579261091, 156019048499854356604965087. Denominators 1, 3, 76, 136445, 132802213416, 90249433071310210948276895. Digit counts of the numerators for $$k=0,\dots,11$$: 1, 1, 3, 6, 12, 27, 61, 131, 271, 554, 1171, 2432, and of the denominators 1, 1, 2, 6, 12, 26, 61, 131, 270, 554, 1171, 2432, so both sequences roughly double in digit count at each level (doubly exponential growth, observed only).
+**Digit counts.** The digit counts of the numerators for $$k=0,\dots,11$$: 1, 1, 3, 6, 12, 27, 61, 131, 271, 554, 1171, 2432, and of the denominators 1, 1, 2, 6, 12, 26, 61, 131, 270, 554, 1171, 2432, so both sequences roughly double in digit count at each level (doubly exponential growth, observed only).
 
 **How obtained.** Evaluated the recursion with memoisation at 150 digits of working precision, depths up to 100. Depths 60, 80 and 100 agree to at least 100 digits, and the 80 digits above are from depth 100. Exact levels from Fraction arithmetic.
 
@@ -31,7 +31,7 @@ Eighty digits: 1.728755218358345774717517536171269501999203557815348691948121471
 - All levels $$T_k$$ lie below $$\mathcal T$$ (checked for $$k=0,\dots,9$$), increasing with $$k$$; this differs from 7.2, where the levels alternate around the limit.
 - Convergence is faster than geometric. Errors $$\mathcal T-T_k$$: $$6.2\times10^{-2}$$ ($$k=1$$), $$5.1\times10^{-3}$$ ($$k=2$$), $$3.7\times10^{-4}$$ ($$k=3$$), $$2.5\times10^{-5}$$ ($$k=4$$), $$1.4\times10^{-6}$$ ($$k=5$$), $$7.6\times10^{-8}$$ ($$k=6$$), $$3.6\times10^{-9}$$ ($$k=7$$), $$1.6\times10^{-10}$$ ($$k=8$$), $$2.4\times10^{-13}$$ ($$k=10$$), $$2.8\times10^{-16}$$ ($$k=12$$), $$1.7\times10^{-22}$$ ($$k=16$$), $$4.9\times10^{-29}$$ ($$k=20$$). The ratio of consecutive errors falls from 0.08 to about 0.04 over $$k=1,\dots,8$$.
 
-**Closed form and OEIS.** No closed form found; no PSLQ run. The OEIS has not been searched. Search manually at oeis.org/search for the digits `1,7,2,8,7,5,5,2,1,8,3,5,8,3,4,5`, the numerator terms `1, 5, 131, 235829, 229579261091` and the denominator terms `1, 3, 76, 136445, 132802213416`. No A-numbers are assigned.
+**Closed form.** No closed form found; no PSLQ run.
 
 **Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run):
 
@@ -85,8 +85,6 @@ $$\mathcal S = 2.296418682479249148856745\ldots$$
 
 Sixty digits: 2.2964186824792491488567452850529901321274673546037170475861.
 
-**Exact levels.** $$S_0=1$$, $$S_1=\tfrac52$$, $$S_2=\tfrac{91}{40}$$, $$S_3=\tfrac{98249}{42744}$$, $$S_4=\tfrac{134164682343}{58428089600}$$. The denominators grow quickly (11 digits at depth 4), so deep levels are computed in floating point.
-
 **How obtained.** Evaluated the recursion with memoisation in mpmath at 150 digits of working precision, depths up to 60. The number of distinct pairs $$(n,k)$$ is small, so this is instant. Depth 50 and depth 60 agree to about 82 digits, and the 60 digits above are from depth 60.
 
 **Structure.**
@@ -97,7 +95,7 @@ Sixty digits: 2.2964186824792491488567452850529901321274673546037170475861.
 - Successive corrections $$S_{k+1}-S_k$$ alternate in sign with decreasing size for $$k=0,\dots,23$$, so even levels up to 24 lie below $$\mathcal S$$ and odd levels above it. The ratio $$(S_{k+1}-S_k)/(S_k-S_{k-1})$$ is $$-0.0746$$ at $$k=5$$, $$-0.0441$$ at $$k=10$$ and $$-0.0208$$ at $$k=23$$, roughly $$-1/(2k)$$ (observed only).
 - Bracket from the document alone: $$S_8\lt \mathcal S\lt S_7$$, that is $$2.29641867960\lt \mathcal S\lt 2.29641873640$$.
 
-**Closed form and OEIS.** No closed form found: PSLQ at 40 digits against $$\{1,e,\pi\}$$ and $$\{1,e,1/e\}$$ (coefficients up to 1000) found no relation, which is weak evidence only. A web search on the leading digits found nothing. The OEIS has not been searched directly (its search page cannot be fetched); search manually at oeis.org/search with the terms `2,2,9,6,4,1,8,6,8,2,4,7,9,2,4,9`.
+**Closed form.** No closed form found: PSLQ at 40 digits against $$\{1,e,\pi\}$$ and $$\{1,e,1/e\}$$ (coefficients up to 1000) found no relation, which is weak evidence only. A web search on the leading digits found nothing.
 
 **Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run):
 
@@ -134,8 +132,6 @@ Denominators $$q_k$$: 1, 2, 40, 42744, 58428089600, 16837867115695862626496, 199
 **Checks.** $$p_3/q_3=98249/42744$$ matches the document, whose displayed step $$1+\tfrac{55505}{42744}$$ gives $$42744+55505=98249$$. The values $$p_k/q_k$$ equal the decimals of $$\mathcal S$$ above for $$k\le8$$.
 
 **Growth.** The denominators have 1, 1, 2, 5, 11, 23, 52, 113, 247, 526, 1095, 2221 digits for $$k=0,\dots,11$$, so the digit count roughly doubles with each level (consecutive ratios 2.0 to 2.3 from $$k=4$$ on). The numerators have the same digit count for $$k\le8$$ (checked). Both sequences therefore grow doubly exponentially, and $$p_k/q_k\to\mathcal S$$ is a rational approximation of very high height. Beyond $$k=6$$ the terms are too long to list; the code below generates them.
-
-**OEIS.** Not searched (the search page cannot be fetched). Search manually at oeis.org/search for the numerator terms `1, 5, 91, 98249, 134164682343` and the denominator terms `1, 2, 40, 42744, 58428089600`. Starting at $$k=1$$ would drop the leading $$1$$ from each list; keep offset 0 so that $$k$$ matches the depth.
 
 **Code (numerators and denominators).** Mathematica (single line, not run in Mathematica from this session; the Python below was run):
 
@@ -177,7 +173,7 @@ Eighty digits: 0.619954081771053013016237010244317203515542896164443189809508530
 
 **Exact levels.** $$R_0=\tfrac12$$, $$R_1=\tfrac{20}{33}$$, $$R_2=\tfrac{18995}{30704}$$, $$R_3=\tfrac{108370028712}{174832572745}$$, $$R_4=\tfrac{640236016370958688680725}{1032727108661299455883056}$$. Check of $$R_1$$: $$(1+\tfrac23)/(2+\tfrac34)=\tfrac53/\tfrac{11}4=\tfrac{20}{33}$$. Decimals: $$R_0=0.5$$, $$R_1=0.60606\ldots$$, $$R_2=0.618649\ldots$$, $$R_3=0.619850\ldots$$, $$R_4=0.619946\ldots$$.
 
-**Numerators and denominators ($$k=0,\dots,4$$).** Numerators 1, 20, 18995, 108370028712, 640236016370958688680725. Denominators 2, 33, 30704, 174832572745, 1032727108661299455883056. Digit counts for $$k=0,\dots,9$$: numerators 1, 2, 5, 12, 24, 56, 125, 266, 544, 1127 and denominators 1, 2, 5, 12, 25, 56, 125, 266, 544, 1128, so both roughly double in digit count at each level (observed only).
+**Digit counts.** The digit counts for $$k=0,\dots,9$$: numerators 1, 2, 5, 12, 24, 56, 125, 266, 544, 1127 and denominators 1, 2, 5, 12, 25, 56, 125, 266, 544, 1128, so both roughly double in digit count at each level (observed only).
 
 **How obtained.** Evaluated the recursion for $$g$$ with memoisation at 150 digits of working precision, depths up to 100, and divided $$g(1,k)$$ by $$g(2,k)$$. Depths 80 and 100 agree to at least 100 digits, and the 80 digits above are from depth 100. Exact levels from Fraction arithmetic.
 
@@ -185,7 +181,7 @@ Eighty digits: 0.619954081771053013016237010244317203515542896164443189809508530
 - All levels $$R_k$$ lie below $$\mathcal R$$ (checked for $$k=0,\dots,9$$) and increase with $$k$$, as for $$T_k$$ in 7.1.
 - Convergence is faster than geometric. Errors $$\mathcal R-R_k$$: $$1.4\times10^{-2}$$ ($$k=1$$), $$1.3\times10^{-3}$$ ($$k=2$$), $$1.0\times10^{-4}$$ ($$k=3$$), $$7.1\times10^{-6}$$ ($$k=4$$), $$4.3\times10^{-7}$$ ($$k=5$$), $$2.3\times10^{-8}$$ ($$k=6$$), $$1.1\times10^{-9}$$ ($$k=7$$), $$5.1\times10^{-11}$$ ($$k=8$$), $$7.9\times10^{-14}$$ ($$k=10$$), $$9.1\times10^{-17}$$ ($$k=12$$), $$5.8\times10^{-23}$$ ($$k=16$$), $$1.7\times10^{-29}$$ ($$k=20$$).
 
-**Closed form and OEIS.** No closed form found; no PSLQ run. The OEIS has not been searched. Search manually at oeis.org/search for the digits `6,1,9,9,5,4,0,8,1,7,7,1,0,5,3,0`, the numerator terms `1, 20, 18995, 108370028712` and the denominator terms `2, 33, 30704, 174832572745`. No A-numbers are assigned.
+**Closed form.** No closed form found; no PSLQ run.
 
 **Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run):
 

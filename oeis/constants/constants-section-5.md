@@ -1,8 +1,6 @@
 # Constants, section 5: compositions f(g(1)) and f(g(0)) of the 24 functions
 
-Section 5b and 5c are in `constants-section-5-part-2`. Section 6 (repeated application) is in `constants-section-6` (6.1 to 6.7) and `compositions-and-iterations-table-1` to `-table-5` (6.8); see the index `compositions-and-iterations`.
-
-Companion to `constants/index`, where the summary rows for entries 5a, 5b, 5c and 6 stay. Section 5a lists the values $$f(g(1))$$ of all 576 two-function compositions, and Section 5b the values $$f(g(0))$$ (with the 24 base values $$f(0)$$); Section 6 lists the limits of the infinite nests $$f(f(f(\cdots)))$$ and $$f(g(f(g(\cdots))))$$ and the real solutions of $$x=f(g(x))$$. Section numbers match the numbering in `constants/index`. Section 5c compares the real values of 5a and 5b. All decimal numbers are truncated to their first 25 significant digits to save space; the originals were computed at 110 to 140 digits and can be recomputed with the code in 5a.9, 5b.7 and 6.7.
+Compositions of the 24 functions. Section 5a lists the values $$f(g(1))$$ of all 576 two-function compositions; 5b and 5c are in `constants-section-5-part-2`, and the repeated applications of section 6 are in `constants-section-6`. All decimal numbers are truncated to their first 25 significant digits to save space; the originals were computed at 110 to 140 digits and can be recomputed with the code in 5a.9, 5b.7 and 6.7.
 
 ## 5a. Compositions $$f(g(1))$$ of the 24 elementary trigonometric and hyperbolic functions
 
@@ -19,31 +17,20 @@ For every ordered pair $$(f,g)$$, including $$f=g$$, write `f∘g` for the numbe
 
 ### 5a.1 What was done
 
-1. Read this doc (entries 1 to 4) to place the new entry; no overlap with earlier entries.
-2. Fixed the conventions above and the list of 24 functions, then computed all 576 values $$f(g(1))$$ with mpmath 1.3.0 at 80 and at 120 digits of working precision, catching exceptions as poles.
-3. Compared the two precisions. Four values disagreed: `tan∘asin`, `sec∘asin`, `tan∘acsc`, `sec∘acsc`. These are $$\tan(\pi/2)$$ and $$\sec(\pi/2)$$, where mpmath returns a huge precision-dependent number because $$\pi/2$$ is rounded. Reclassified as poles.
-4. Found that mpmath returns $$+\infty$$ for `atanh(1)` and `acoth(1)` and then evaluates $$f(+\infty)$$ anyway. All 48 compositions with inner function `atanh` or `acoth` were reclassified as undefined.
-5. Found four values of size about $$5\times10^{-81}$$ (`cos∘asin`, `cot∘asin`, `cos∘acsc`, `cot∘acsc`). These are rounding noise on an exact 0, so every value below $$10^{-60}$$ in absolute value was set to 0.
-6. Separated non-real results (imaginary part above $$10^{-75}$$): 80 compositions, 36 distinct values. Real and imaginary parts are recorded; the sign of the imaginary part depends on the branch-cut convention, so it is shown as $$\pm$$.
-7. Cross-checked every one of the 412 real compositions symbolically with sympy 1.14.0 (automatic evaluation plus `simplify`): the symbolic form evaluated at 60 digits agrees with the mpmath value to $$10^{-50}$$ in 412 of 412 cases.
-8. Grouped equal values at 50 digits: 221 distinct values. Smallest gap between two distinct values: $$1.2\times10^{-6}$$.
-9. Ran an integer-relation test (`mp.findpoly`, degree at most 4, coefficients at most 60, tolerance $$10^{-40}$$) on the 210 values outside the eleven named ones. No relation found.
-10. Recognized the six-fold coincidence classes as the Gudermannian function $$\mathrm{gd}(x)=2\arctan\tanh(x/2)$$ and its inverse $$\mathrm{gd}^{-1}(y)=\operatorname{arsinh}\tan y$$, and confirmed each class value against these formulas at 50 digits.
-11. Counted reciprocal symmetry: for 99 of the 221 distinct values, the reciprocal is also in the set.
-12. Wrote the catalog (5a.5), the large classes (5a.6), the non-real values (5a.7), and the undefined cases (5a.8) below.
-13. Recomputed every value at 110-digit accuracy: ran all compositions at 140 and at 180 digits of working precision (mpmath); the two runs agree to within $$10^{-137}$$, and their printed digits are identical. Re-ran the sympy cross-check on all 412 real compositions at 135 digits: all 412 agree with the mpmath values to $$10^{-120}$$. Classification (real, non-real, pole, diverges) is unchanged. Everywhere in 5a.3, 5a.5 and 5a.7 the numbers were printed as the first 105 significant digits of the 110-digit value, truncated rather than rounded; they have since been cut to the first 25 significant digits to save space (see the note at the top). Exact integers (0 and 1) are printed as such.
-
-No OEIS A-numbers are assigned here. An OEIS lookup of these constants was not done in this pass.
+1. Fixed the conventions above and the list of 24 functions, then computed all 576 values $$f(g(1))$$ with mpmath 1.3.0 at 80 and at 120 digits of working precision, catching exceptions as poles.
+2. Compared the two precisions. Four values disagreed: `tan∘asin`, `sec∘asin`, `tan∘acsc`, `sec∘acsc`. These are $$\tan(\pi/2)$$ and $$\sec(\pi/2)$$, where mpmath returns a huge precision-dependent number because $$\pi/2$$ is rounded. Reclassified as poles.
+3. Found that mpmath returns $$+\infty$$ for `atanh(1)` and `acoth(1)` and then evaluates $$f(+\infty)$$ anyway. All 48 compositions with inner function `atanh` or `acoth` were reclassified as undefined.
+4. Found four values of size about $$5\times10^{-81}$$ (`cos∘asin`, `cot∘asin`, `cos∘acsc`, `cot∘acsc`). These are rounding noise on an exact 0, so every value below $$10^{-60}$$ in absolute value was set to 0.
+5. Separated non-real results (imaginary part above $$10^{-75}$$): 80 compositions, 36 distinct values. Real and imaginary parts are recorded; the sign of the imaginary part depends on the branch-cut convention, so it is shown as $$\pm$$.
+6. Cross-checked every one of the 412 real compositions symbolically with sympy 1.14.0 (automatic evaluation plus `simplify`): the symbolic form evaluated at 60 digits agrees with the mpmath value to $$10^{-50}$$ in 412 of 412 cases.
+7. Grouped equal values at 50 digits: 221 distinct values. Smallest gap between two distinct values: $$1.2\times10^{-6}$$.
+8. Ran an integer-relation test (`mp.findpoly`, degree at most 4, coefficients at most 60, tolerance $$10^{-40}$$) on the 210 values outside the eleven named ones. No relation found.
+9. Recognized the six-fold coincidence classes as the Gudermannian function $$\mathrm{gd}(x)=2\arctan\tanh(x/2)$$ and its inverse $$\mathrm{gd}^{-1}(y)=\operatorname{arsinh}\tan y$$, and confirmed each class value against these formulas at 50 digits.
+10. Counted reciprocal symmetry: for 99 of the 221 distinct values, the reciprocal is also in the set.
+11. Wrote the catalog (5a.5), the large classes (5a.6), the non-real values (5a.7), and the undefined cases (5a.8) below.
+12. Recomputed every value at 110-digit accuracy: ran all compositions at 140 and at 180 digits of working precision (mpmath); the two runs agree to within $$10^{-137}$$, and their printed digits are identical. Re-ran the sympy cross-check on all 412 real compositions at 135 digits: all 412 agree with the mpmath values to $$10^{-120}$$. Classification (real, non-real, pole, diverges) is unchanged. Everywhere in 5a.3, 5a.5 and 5a.7 the numbers were printed as the first 105 significant digits of the 110-digit value, truncated rather than rounded; they have since been cut to the first 25 significant digits to save space (see the note at the top). Exact integers (0 and 1) are printed as such.
 
 ### 5a.2 Outcome of the 576 compositions
-
-| Outcome | Count |
-|---------|-------|
-| Real and finite | 412 |
-| Non-real (principal value) | 80 |
-| Exactly on a pole | 36 |
-| Inner function diverges at 1 (`atanh`, `acoth`) | 48 |
-| Total | 576 |
 
 Distinct values: 221 real (including $$0$$ and $$1$$) and 36 non-real. Multiplicities of the real values: 144 values occur once, 66 occur twice, six occur 6 times, three occur 8 times, one occurs 36 times (the value $$0$$), one occurs 40 times (the value $$1$$).
 

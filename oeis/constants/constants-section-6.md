@@ -1,6 +1,6 @@
 # Constants, section 6: repeated application of the 24 functions (6.1 to 6.7)
 
-Section 5 is in `constants-section-5` and `constants-section-5-part-2`. Section 6.8 (the complete list of the 576 nests, with limits and attracting, neutral and repelling real solutions in one column) is in `compositions-and-iterations-table-2` to `-table-5`; the C-label definitions are the plain-text file `compositions-and-iterations-table-1`. Section numbers match `constants/index`.
+Section 5 is in `constants-section-5` and `constants-section-5-part-2`. The complete list of the 576 nests (6.8) is kept outside this folder.
 
 ## 6. Repeated application of the 24 functions: $$f(f(f(\cdots)))$$ and $$f(g(f(g(\cdots))))$$
 
@@ -31,10 +31,6 @@ Write $$h = f\circ g$$. Then $$P_{2k}=h^{k}(x_0)$$ and $$P_{2k+1}=h^{k}(f(x_0))$
 9. Detected the sixteen identity maps (for example `sinh∘asinh`, `sin∘asin`), the idempotent maps and the maps with $$h^{q}=\mathrm{id}$$ for $$q=2,3,4$$ (for example `acos∘cos`), where each real start settles into its own cycle at once. These are reported as start-dependent with a worked example from $$x_0=1$$ (or $$2$$) rather than a single limit, because there is a continuum of limits.
 10. Sampled 60 complex starts with $$\vert z\vert \lt 4$$ per map and counted how many land on a limit already found for real starts, how many on a new attracting limit, how many diverge, and how many are aperiodic or unresolved.
 11. Fixed errors found during review: the first pass reported a spurious 5-cycle for `csc∘cos` (it is a bounded aperiodic orbit with two bands, one in $$[2.74,3.28]$$ and one in $$[-1.26,-1.19]$$); a grid start of $$-0.01$$ for `sinh` was misfiled as $$+\infty$$ (slow escape, now $$-\infty$$); and the 8 unpolishable limits at $$0$$ were reclassified as exact (below).
-
-12. Added the real solutions of $$x=h(x)$$ for every nest (step list in 6.5), as the **primary contents** of each loop.
-
-No OEIS A-numbers are assigned here, and no OEIS lookup of these constants was done in this pass.
 
 ### 6.2 Outcomes of the 576 maps
 
@@ -77,14 +73,10 @@ Two numbers occur twice among the singles: $$0.8603335890\ldots$$ is the real li
 
 ### 6.4 Structure found
 
-- **Neutral zeros.** $$0$$ is a neutral fixed point of $$\sin$$, $$\arcsin$$, $$\arctan$$, $$\tanh$$, $$\operatorname{arsinh}$$ and $$\operatorname{artanh}$$, each with multiplier $$1$$, so each of these converges like $$1/\sqrt n$$ (for example $$\sin^{n}x_0\sim\sqrt{3/n}$$).
 - **Superattracting zeros.** Compositions such as `sech∘cot`, `csch∘cot`, `sech∘csc`, `sech∘csch` and `csch∘coth` send the orbit to $$0$$ faster than exponentially. $$h$$ itself is undefined at $$0$$ (because the inner function has a pole), so $$0$$ is a limit and not a fixed point.
-- **Sign-symmetric attractors.** `csc`, `acot`, `coth` and `acsch` are odd functions with a pair of attracting fixed points $$\pm L$$; the sign of $$x_0$$ decides which one. `acoth` and `acsc` instead give a 2-cycle $$\{iy,-iy\}$$ for every real start.
-- **Alternation between $$0$$ and $$\infty$$.** For `csch`, $$\vert x_n\vert $$ alternates between astronomically small and astronomically large values, so the two subsequence limits are $$0$$ and $$\pm\infty$$.
 - **Bounded chaos.** `tan`, `cot`, `sec`, `csc∘cos` and 49 further maps have bounded orbits with no cycle and no limit.
 - **Identity-like maps.** Sixteen maps are the identity on their domain (`sin∘asin`, `sinh∘asinh`, ...), so the nest with outermost $$f$$ has even-indexed terms $$x_0$$ and odd-indexed terms $$f(x_0)$$: every point is a limit.
 - **Other finite-order maps.** Some maps have $$h^{q}=\mathrm{id}$$ on the set the orbit enters after at most 4 steps, with $$q=2,3$$ or $$4$$ (for example `acsc∘cos` with $$q=3$$); each starting point then gives its own exact cycle of length $$q$$.
-- **Divergence is rare.** Only eleven maps diverge for every real start: `cosh`, `sinh∘cosh`, `cosh∘sinh`, `cot∘sech`, `csc∘sech`, `coth∘sech`, `csch∘sech`, and four slow ones found by analysis, `cosh∘asinh` ($$x_k=\sqrt{x_0^2+k}$$), `sinh∘acosh` (to $$+i\infty$$, like $$i\sqrt k$$), and `asinh∘cosh`, `acsch∘sech` (like $$\tfrac12\ln k$$).
 - **Not determined.** `tan∘csch`, `cot∘sinh`, `sec∘sinh` and `sec∘cosh` apply a trigonometric function to numbers above $$10^{35}$$ at some step, so the orbit cannot be continued at any finite precision we used.
 
 ### 6.5 Real solutions of $$x=f(g(x))$$
