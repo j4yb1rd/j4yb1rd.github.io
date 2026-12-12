@@ -1,6 +1,6 @@
 ## 8. An alternating prime sum and a self-referential continued fraction
 
-Derived 2026-11-11. The OEIS numbers below were given by the user or confirmed by web search as noted. Decimal constants are truncated (not rounded). On 2026-12-09 the former 8.2 (the prime constant in base $$b$$) and the former 8.4 (sums over a set) were moved to their own file, `section-8-3-prime-constant-and-sums-over-a-set`, as section 8.3, and the continued fraction, formerly 8.3, became 8.2 here.
+Derived 2026-11-11. The OEIS numbers below were given by the user or confirmed by web search as noted. Decimal constants are truncated (not rounded).
 
 ### 8.1 Alternating sum of prime reciprocals (OEIS A078437)
 
@@ -22,9 +22,9 @@ Derived 2026-11-11. The OEIS numbers below were given by the user or confirmed b
 
 $$\mathcal C=1+\cfrac{1}{1+\cfrac{2}{1+\cfrac{4}{3+\cfrac{20}{13+\cfrac{340}{229+\cdots}}}}}$$
 
-The convergents are $$p_n/q_n$$: 1/1, 2/1, 4/3, 20/13, 340/229, 84660/56861, ... The partial numerators 1, 2, 4, 20, 340, ... are the earlier convergent numerators $$p_{n-1}$$ and the partial denominators 1, 1, 3, 13, 229, ... are the earlier convergent denominators $$q_{n-1}$$ (from a user-supplied image).
+The convergents are $$p_n/q_n$$: 1/1, 2/1, 4/3, 20/13, 340/229, 84660/56861, ... The partial numerators 1, 2, 4, 20, 340, ... are the earlier convergent numerators $$p_{n-1}$$ and the partial denominators 1, 1, 3, 13, 229, ... are the earlier convergent denominators $$q_{n-1}$$.
 
-**Recurrence.** $$p_n=p_{n-1}(q_{n-1}+p_{n-2})$$, $$q_n=q_{n-1}^2+p_{n-1}q_{n-2}$$, with $$p_{-1}=p_0=1$$, $$q_{-1}=0$$, $$q_0=1$$. Checked against all six convergents in the source image.
+**Recurrence.** $$p_n=p_{n-1}(q_{n-1}+p_{n-2})$$, $$q_n=q_{n-1}^2+p_{n-1}q_{n-2}$$, with $$p_{-1}=p_0=1$$, $$q_{-1}=0$$, $$q_0=1$$. Checked against the six convergents listed above.
 
 **Value.**
 
@@ -57,25 +57,6 @@ for _ in range(14):
 print(str(Decimal(p1)/Decimal(q1))[:101])
 ```
 
-Earlier variants of the same code, kept from the first write-up of this entry: Mathematica (juxtaposition for multiplication, one line)
-
-```
-Block[{P={1,1},Q={0,1},pn,qn},Do[pn=Q[[-1]]P[[-1]]+P[[-1]]P[[-2]];qn=Q[[-1]]^2+P[[-1]]Q[[-2]];AppendTo[P,pn];AppendTo[Q,qn],{14}];RealDigits[N[P[[-1]]/Q[[-1]],100]][[1]]]
-```
-
-and Python printing the first 100 digits without the decimal point:
-
-```python
-from decimal import Decimal, getcontext
-getcontext().prec = 120
-p0, p1, q0, q1 = 1, 1, 0, 1
-for _ in range(14):
-    p0, p1, q0, q1 = p1, q1*p1 + p1*p0, q1, q1*q1 + p1*q0
-print(str(Decimal(p1)/Decimal(q1)).replace('.', '')[:100])
-```
-
-**Earlier OEIS note.** Before the numbers were assigned: draft saved as `oeis-draft-self-referential-cf.txt` (no A-numbers). Companion sequences: numerators 1, 2, 4, 20, 340, 84660; denominators 1, 1, 3, 13, 229, 56861.
-
-**Confidence.** Digits numerical at 120-digit working precision; recurrence verified against the source image. No closed form known.
+**Confidence.** Digits numerical at 120-digit working precision; recurrence verified against the convergents listed above. No closed form known.
 
 **Date.** 2026-11-11.

@@ -18,20 +18,9 @@ Continuation of `constants-section-5` (which holds the introduction and 5a). Def
 6. Grouped equal values at 60 digits (real) and by (real part, modulus of imaginary part) at 50 digits (non-real), giving the coincidence classes in 5b.5.
 7. Kept the first 25 significant digits (truncated), consistent with the rest of this doc.
 
-No OEIS A-numbers are assigned here, and no OEIS lookup of these constants was done.
-
 ### 5b.2 Outcome of the 576 compositions
 
-| Outcome | Count |
-|---------|-------|
-| Closed form (real) | 164 |
-| Other real | 80 |
-| Non-real | 60 |
-| Undefined, inner function undefined at 0 | 192 |
-| Undefined, outer function pole or infinite at the inner value | 80 |
-| Total | 576 |
-
-Of the 80 outer undefined ones, 72 are poles or undefined values, including the divergent $$\operatorname{arsech}(0)$$ and $$\operatorname{arcsch}(0)$$ (8 outer functions with a pole or undefined at $$0$$, times the 8 inner functions with $$g(0)=0$$ gives 64; plus $$\tan,\sec$$ at $$\pi/2$$ times 2 inner functions gives 4; plus $$\tanh,\operatorname{sech}$$ at $$i\pi/2$$ times 2 gives 4) and 8 are divergent ($$\operatorname{arctanh}$$ and $$\operatorname{arcoth}$$ at the inner value $$1$$, which occurs for 4 inner functions).
+The counts are those of the statement above; the undefined cases are itemised in 5b.6.
 
 ### 5b.3 The inner values $$g(0)$$
 
@@ -113,20 +102,6 @@ Every composition $$f(g(0))$$ with $$g\notin U$$ equals a number $$f(a)$$ with $
 ### 5b.5 Structure found
 
 **Few inputs, many coincidences.** The 576 compositions are the 96 values $$f(a)$$, repeated according to how many inner functions $$g$$ have $$g(0)=a$$: $$8$$ times for $$a=0$$, $$4$$ for $$a=1$$, $$2$$ for $$a=\pi/2$$ and $$2$$ for $$a=i\pi/2$$. For example the value $$0$$ occurs as $$\sin(0)$$, $$\tan(0)$$, and so on, and also as $$\arccos(1)$$, $$\cos(\pi/2)$$ and $$\cosh(i\pi/2)$$.
-
-**Coincidence classes.** Values that agree across different $$(f,a)$$:
-
-| Value | Pairs $$(f,a)$$ | Compositions | Which |
-|-------|---------------|--------------|-------|
-| 0 | 16 | 88 | `sin(0)`, `tan(0)`, `asin(0)`, `atan(0)`, `sinh(0)`, `tanh(0)`, `asinh(0)`, `atanh(0)`, `acos(1)`, `asec(1)`, `acosh(1)`, `asech(1)`, `cos(π/2)`, `cot(π/2)`, `cosh(iπ/2)`, `coth(iπ/2)` |
-| 1 | 6 | 36 | `cos(0)`, `sec(0)`, `cosh(0)`, `sech(0)`, `sin(π/2)`, `csc(π/2)` |
-| π/2 | 4 | 24 | `acos(0)`, `acot(0)`, `asin(1)`, `acsc(1)` |
-| π/4 | 2 | 8 | `atan(1)`, `acot(1)` |
-| ln(1+√2) | 2 | 8 | `asinh(1)`, `acsch(1)` |
-| sech(π/2) | 2 | 4 | `sech(π/2)`, `sec(iπ/2)` |
-| cosh(π/2) | 2 | 4 | `cosh(π/2)`, `cos(iπ/2)` |
-| iπ/2 | 2 | 16 | `acosh(0)`, `acoth(0)` |
-| −i  vs  i  (equal modulus 1) | 2 | 4 | `sinh(iπ/2)`, `csch(iπ/2)` |
 
 The coincidences come from $$\arccos 1=\operatorname{arcosh}1=\operatorname{arsech}1=\operatorname{arcsec}1=0$$, $$\arcsin 1=\operatorname{arccsc}1=\pi/2$$, $$\arctan 1=\operatorname{arccot}1=\pi/4$$, $$\operatorname{arsinh}1=\operatorname{arcsch}1=\ln(1+\sqrt2)$$, the evenness of $$\cosh,\operatorname{sech}$$ and the rotation identities $$\cos(iy)=\cosh y$$, $$\sec(iy)=\operatorname{sech}y$$, $$\sinh(iy)=i\sin y$$, $$\operatorname{csch}(iy)=-i\csc y$$, $$\cosh(iy)=\cos y$$, $$\operatorname{coth}(iy)=-i\cot y$$ at $$y=\pi/2$$.
 

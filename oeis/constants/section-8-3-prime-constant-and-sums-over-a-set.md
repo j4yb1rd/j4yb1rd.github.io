@@ -1,16 +1,16 @@
 ## 8.3 The prime generating function and generating functions over a set
 
-Moved here on 2026-12-09 from section 8 (formerly 8.2 and 8.4), renumbered, and on the same day rewritten in generating function notation. The former 8.2 is now 8.3.1 (with 8.3.1.1), and the former 8.4 is now 8.3.2 (with 8.3.2.1 and 8.3.2.1.1). The self-referential continued fraction, formerly 8.3, is now 8.2 in `section-8-prime-constants-and-continued-fraction`. Decimal constants are truncated (not rounded).
+Decimal constants are truncated (not rounded).
 
 **Notation.** For a set $$S$$ of positive integers (or a sequence $$(s_k)$$ with repeats, counted with multiplicity) the generating function of its indicator (or counting) sequence is
 
 $$G_S(z)=\sum_{s\in S}z^{s},\qquad 0\lt z\lt 1.$$
 
-For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z^3+z^5+z^7+z^{11}+\cdots$$, the generating function of OEIS A010051. The earlier drafts of this section used the variable $$x=1/z$$ and the symbol $$\mathcal{Ж}_S(x)=\sum_{s\in S}x^{-s}$$; the two are related by $$\mathcal{Ж}_S(x)=G_S(1/x)$$, so every value below is the same number as before, now indexed by $$z$$.
+For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z^3+z^5+z^7+z^{11}+\cdots$$, the generating function of OEIS A010051.
 
 ### 8.3.1 The prime generating function at $$z=1/b$$
 
-**Definition.** $$P(1/2)=\tfrac1{2^2}+\tfrac1{2^3}+\tfrac1{2^5}+\tfrac1{2^7}+\tfrac1{2^{11}}+\cdots$$ and $$P(1/10)=\tfrac1{10^2}+\tfrac1{10^3}+\tfrac1{10^5}+\cdots$$ (from a user-supplied image). The definition extends to every real $$z\in(0,1)$$ by $$P(z)=\sum_p z^p$$.
+**Definition.** $$P(1/2)=\tfrac1{2^2}+\tfrac1{2^3}+\tfrac1{2^5}+\tfrac1{2^7}+\tfrac1{2^{11}}+\cdots$$ and $$P(1/10)=\tfrac1{10^2}+\tfrac1{10^3}+\tfrac1{10^5}+\cdots$$. The definition extends to every real $$z\in(0,1)$$ by $$P(z)=\sum_p z^p$$.
 
 **Values.**
 
@@ -48,30 +48,30 @@ Sixty digits of $$P(1/2)$$: 0.41468250985111166024810962215430770836577423813791
 
 **Setting.** On $$(0,1)$$ the function $$P(z)=\sum_p z^p$$ is strictly increasing and continuous, with $$P(z)\to0$$ as $$z\to0^+$$ (indeed $$P(z)\sim z^2$$) and $$P(z)\to\infty$$ as $$z\to1^-$$ (since $$\sum 1/p$$ diverges, so there are infinitely many terms). So $$P$$ is a bijection from $$(0,1)$$ onto $$(0,\infty)$$, and the inverse $$P^{-1}:(0,\infty)\to(0,1)$$ is defined for every $$y\gt 0$$. It is strictly increasing, with $$P^{-1}(y)\to1$$ as $$y\to\infty$$ and $$P^{-1}(y)\sim\sqrt y$$ as $$y\to0^+$$.
 
-**Fixed point.** The earlier fixed-point problem $$\mathcal{Ж}(x)=x$$ reads $$P(1/x)=x$$, that is $$zP(z)=1$$ for $$z=1/x$$. The function $$zP(z)$$ is increasing, so there is a unique solution:
+**Fixed point.** The equation $$zP(z)=1$$, that is $$P(z)=1/z$$. The function $$zP(z)$$ is increasing, so there is a unique solution:
 
-$$z^*=0.7386489950969010697935785\ldots,\qquad 1/z^*=1.353823002045529220263318\ldots$$
+$$z^*=0.7386489950969010697935785\ldots,\qquad P(z^*)=1/z^*=1.353823002045529220263318\ldots$$
 
-Equivalently $$P(z^*)=1/z^*$$, or $$P^{-1}(1/z^*)=z^*$$. This is a different equation from the plain fixed point $$P(z)=z$$ of the generating function, whose solutions are the constants of OEIS A120219 and A120220 (see the related sources in 8.3.2).
+Equivalently $$P^{-1}(1/z^*)=z^*$$. This is a different equation from the plain fixed point $$P(z)=z$$ of the generating function, whose solutions are the constants of OEIS A120219 and A120220 (see the related sources in 8.3.2).
 
-**Values of $$P^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_p z^p=y$$. The last column gives $$1/z$$, which is the $$x$$-value of the earlier tables.
+**Values of $$P^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_p z^p=y$$.
 
-| $$y$$ | $$P^{-1}(y)$$ | $$1/P^{-1}(y)$$ |
-|-----|-------------|----------------|
-| 1 | 0.6774017761306604279763063 | 1.476228783620896965792943 |
-| 2 | 0.8111730840925220012535158 | 1.232782521524025930325668 |
-| $$\sqrt2$$ | 0.7472067057825188800214022 | 1.338317753656588360373301 |
-| $$\varphi$$ | 0.7729840172567032657965951 | 1.293687809418064739107198 |
-| $$e$$ | 0.8598574443348593624081982 | 1.162983476608204015887669 |
-| 3 | 0.8736067184518358702422700 | 1.144679841487657364457951 |
-| $$\pi$$ | 0.8797040352471153033333907 | 1.136745950834581177687230 |
-| 4 | 0.9081521742494457310843358 | 1.101137043278526650551567 |
-| 5 | 0.9293669646165895478749290 | 1.076001233175476728182331 |
-| 6 | 0.9433920283300476065011307 | 1.060004716989348971133935 |
-| 7 | 0.9532009619361636881339957 | 1.049096717200932142173855 |
-| 8 | 0.9603732489532869631725859 | 1.041261823035889769860151 |
-| 9 | 0.9658080722580752654462040 | 1.035402404187804561748987 |
-| 10 | 0.9700471327280856414564276 | 1.030877744247000893474902 |
+| $$y$$ | $$P^{-1}(y)$$ |
+|-----|-------------|
+| 1 | 0.6774017761306604279763063 |
+| 2 | 0.8111730840925220012535158 |
+| $$\sqrt2$$ | 0.7472067057825188800214022 |
+| $$\varphi$$ | 0.7729840172567032657965951 |
+| $$e$$ | 0.8598574443348593624081982 |
+| 3 | 0.8736067184518358702422700 |
+| $$\pi$$ | 0.8797040352471153033333907 |
+| 4 | 0.9081521742494457310843358 |
+| 5 | 0.9293669646165895478749290 |
+| 6 | 0.9433920283300476065011307 |
+| 7 | 0.9532009619361636881339957 |
+| 8 | 0.9603732489532869631725859 |
+| 9 | 0.9658080722580752654462040 |
+| 10 | 0.9700471327280856414564276 |
 
 The rows for $$y=1$$ and $$y=2$$ solve $$P(z)=1$$ and $$P(z)=2$$. Since $$P^{-1}$$ is increasing and $$P(z^*)=1/z^*=1.3538\ldots$$, only the row $$y=1$$ lies below $$z^*$$; every row with $$y\gt 1.3538\ldots$$ (that is, all the others, starting with $$y=\sqrt2$$) lies above it.
 
@@ -181,7 +181,7 @@ The Fibonacci binary number is transcendental (A084119 comment, with reference t
 
 **Digits.** For an integer base $$b\ge3$$ the digit of $$G_F(1/b)$$ in place $$n$$ is the coefficient of $$z^n$$ in $$G_F$$, namely $$a(n)+[n=1]$$, where $$a$$ is A010056: it is 2 in place 1 and the characteristic function of the Fibonacci numbers elsewhere, so the digits are 2, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, ... (the digit 1 in places 2, 3, 5, 8, 13). For $$b=2$$ the digit 2 in place 1 carries and $$G_F(1/2)=1.0110100100001\ldots_2$$.
 
-**Setting.** The sequence is infinite, so by 8.3.2 $$G_F$$ is a strictly increasing bijection from $$(0,1)$$ onto $$(0,\infty)$$ and $$G_F^{-1}$$ exists on all of $$(0,\infty)$$. Because the Fibonacci numbers grow exponentially, only about $$\log_\varphi\!\big(1/(1-z)\big)$$ terms are not yet negligible near $$z=1$$, so $$G_F(z)$$ grows only logarithmically in $$1/(1-z)$$ as $$z\to1^-$$. Heuristically this makes $$1-G_F^{-1}(y)$$ shrink geometrically in $$y$$. This is visible in the table below: the ratios $$(1-G_F^{-1}(y))/(1-G_F^{-1}(y+1))$$ for $$y=4,\dots,9$$ are 1.6170, 1.6173, 1.6175, 1.6177, 1.6178, 1.6179, approaching $$\varphi\approx1.6180$$ from below. This is a numerical observation, not proved. (In the earlier variable $$x=1/z$$ the ratios of $$x-1$$ approached $$\varphi$$ from above, more slowly.)
+**Setting.** The sequence is infinite, so by 8.3.2 $$G_F$$ is a strictly increasing bijection from $$(0,1)$$ onto $$(0,\infty)$$ and $$G_F^{-1}$$ exists on all of $$(0,\infty)$$. Because the Fibonacci numbers grow exponentially, only about $$\log_\varphi\!\big(1/(1-z)\big)$$ terms are not yet negligible near $$z=1$$, so $$G_F(z)$$ grows only logarithmically in $$1/(1-z)$$ as $$z\to1^-$$. Heuristically this makes $$1-G_F^{-1}(y)$$ shrink geometrically in $$y$$. This is visible in the table below: the ratios $$(1-G_F^{-1}(y))/(1-G_F^{-1}(y+1))$$ for $$y=4,\dots,9$$ are 1.6170, 1.6173, 1.6175, 1.6177, 1.6178, 1.6179, approaching $$\varphi\approx1.6180$$ from below. This is a numerical observation, not proved.
 
 **Values $$G_F(z)$$** (25 significant digits, truncated):
 
@@ -203,30 +203,30 @@ The Fibonacci binary number is transcendental (A084119 comment, with reference t
 
 **Reciprocal fixed point.** The unique $$z_F^*$$ with $$z_F^*\,G_F(z_F^*)=1$$:
 
-$$z_F^*=0.5740921806145681463572828\ldots,\qquad 1/z_F^*=1.741880544217647595834427\ldots$$
+$$z_F^*=0.5740921806145681463572828\ldots,\qquad G_F(z_F^*)=1/z_F^*=1.741880544217647595834427\ldots$$
 
 For comparison, the value for the primes is $$z^*=0.7386\ldots$$ (8.3.1.1).
 
-**Values $$G_F^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_{k\ge1}z^{F_k}=y$$; the last column is $$1/z$$.
+**Values $$G_F^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_{k\ge1}z^{F_k}=y$$.
 
-| $$y$$ | $$G_F^{-1}(y)$$ | $$1/G_F^{-1}(y)$$ |
-|-----|---------------|------------------|
-| 1 | 0.3897080988389548972338269 | 2.566023141369831937986700 |
-| 2 | 0.6239700747283154535125301 | 1.602640960682950672891469 |
-| $$\sqrt2$$ | 0.5009522151222566994218721 | 1.996198379432160759563332 |
-| $$\varphi$$ | 0.5478263097126549049976647 | 1.825396083157303290036811 |
-| $$e$$ | 0.7339092816670350894643834 | 1.362566225799126412291456 |
-| 3 | 0.7676208345663748285987359 | 1.302726495907181831609247 |
-| $$\pi$$ | 0.7829119128193299358016933 | 1.277282901979250868673383 |
-| 4 | 0.8562947431722794309453598 | 1.167822187364296662645181 |
-| 5 | 0.9111298269363411275270125 | 1.097538430239391184989504 |
-| 6 | 0.9450487655382322229709153 | 1.058146453882167109014961 |
-| 7 | 0.9660269116970205832737588 | 1.035167848733425918286437 |
-| 8 | 0.9789988398775056842700328 | 1.021451670080755175744410 |
-| 9 | 0.9870187271633591655902409 | 1.013152002570354811762376 |
-| 10 | 0.9919764117488255639585000 | 1.008088486939955641996729 |
+| $$y$$ | $$G_F^{-1}(y)$$ |
+|-----|---------------|
+| 1 | 0.3897080988389548972338269 |
+| 2 | 0.6239700747283154535125301 |
+| $$\sqrt2$$ | 0.5009522151222566994218721 |
+| $$\varphi$$ | 0.5478263097126549049976647 |
+| $$e$$ | 0.7339092816670350894643834 |
+| 3 | 0.7676208345663748285987359 |
+| $$\pi$$ | 0.7829119128193299358016933 |
+| 4 | 0.8562947431722794309453598 |
+| 5 | 0.9111298269363411275270125 |
+| 6 | 0.9450487655382322229709153 |
+| 7 | 0.9660269116970205832737588 |
+| 8 | 0.9789988398775056842700328 |
+| 9 | 0.9870187271633591655902409 |
+| 10 | 0.9919764117488255639585000 |
 
-The rows for $$y=1$$ and $$y=2$$ solve $$G_F(z)=1$$ and $$G_F(z)=2$$. Since $$G_F^{-1}$$ is increasing and $$G_F(z_F^*)=1/z_F^*=1.7418\ldots$$, the rows for $$y=1$$, $$y=\sqrt2$$ and $$y=\varphi$$ lie below $$z_F^*$$ (that is, above it in the $$1/z$$ column), and the rows for $$y=2$$ and all larger $$y$$ lie above it.
+The rows for $$y=1$$ and $$y=2$$ solve $$G_F(z)=1$$ and $$G_F(z)=2$$. Since $$G_F^{-1}$$ is increasing and $$G_F(z_F^*)=1/z_F^*=1.7418\ldots$$, the rows for $$y=1$$, $$y=\sqrt2$$ and $$y=\varphi$$ lie below $$z_F^*$$, and the rows for $$y=2$$ and all larger $$y$$ lie above it.
 
 **Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run; `Fibonacci[Range[1,300]]` gives $$1,1,2,3,5,\dots$$ with 1 twice and 300 terms are far more than enough; bisection on $$(0,1)$$ as in 8.3.1.1):
 
