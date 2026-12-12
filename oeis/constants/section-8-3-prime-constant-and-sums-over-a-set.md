@@ -270,3 +270,221 @@ for n, y in [('1', 1), ('2', 2), ('sqrt2', sqrt(2)), ('phi', phi), ('e', e), ('3
 **Confidence.** Numerical at 70 to 90-digit working precision with the tail neglected below $$10^{-85}$$; the residual $$\vert G_F(z)-y\vert $$ at each root is below $$10^{-69}$$; uniqueness by monotonicity. $$G_F(1/2)=1.41027879720786589179404302\ldots$$ agrees with the example line of A124091 minus 1 to 25 digits. The other values were not looked up in the OEIS.
 
 **Date.** 2026-12-09.
+
+#### 8.3.2.1.2 The factorial numbers
+
+**Definition.** Take the set $$S=\{k!:k\ge1\}=\{1,2,6,24,120,\dots\}$$ (OEIS A000142 from $$k=1$$, so the value 1 is counted once). Then
+
+$$G_S(z)=\sum_{k\ge1}z^{k!}=z+z^2+z^6+z^{24}+z^{120}+\cdots.$$
+
+**OEIS, bases $$b=2,\dots,10$$.** In base $$b$$ the digit of $$G_S(1/b)$$ in place $$n$$ is 1 when $$n$$ is a factorial and 0 otherwise, for every base $$b\ge2$$. The digit string is therefore the characteristic function A012245 (offset 1), read as a base-$$b$$ number: $$0.1100010\ldots_b$$. The decimal values and the entries found:
+
+| Base $$b$$ | $$G_S(1/b)$$ | OEIS |
+|---|---|---|
+| 2 | 0.7656250596046447753906250 | A092874 (the "binary" Liouville number, this exact value); A076187 is the variant $$\sum_{k\ge0}2^{-k!}=G_S(1/2)+\tfrac12=1.2656250596\ldots$$ |
+| 3 | 0.4458161865604680038295105 | none found |
+| 4 | 0.3127441406250035527136788 | none found |
+| 5 | 0.2400640000000000167772160 | none found |
+| 6 | 0.1944658779149519892371056 | none found |
+| 7 | 0.1632738059822012936838740 | none found |
+| 8 | 0.1406288146972656250002117 | none found |
+| 9 | 0.1234586717998799490442149 | none found |
+| 10 | 0.1100010000000000000000010 | A012245 (Liouville's number, $$\sum_{k\ge1}10^{-k!}$$); A058304 (its continued fraction) |
+
+The searches covered the leading digits of $$G_S(1/b)$$ and of the variant $$\sum_{k\ge0}b^{-k!}=G_S(1/b)+1/b$$ (1 counted twice) in the OEIS data, using a local copy of the oeisdata repository, on 2026-12-12. No entry was found for $$b=3,\dots,9$$ or for the variants at $$b\ge3$$. The denominators $$b^{k!}$$ are listed for some bases: A050923 ($$2^{k!}$$), A100731 ($$3^{k!}$$), A101407 ($$4^{k!}$$), A220078 ($$5^{k!}$$), A220079 ($$7^{k!}$$).
+
+**Values $$G_S(z)$$** (25 significant digits, truncated; the rows $$z=1/b$$ repeat the table above):
+
+| $$z$$ | $$G_S(z)$$ |
+|-----|----------|
+| $$1/2$$ | 0.7656250596046447753906250 |
+| $$1/3$$ | 0.4458161865604680038295105 |
+| $$1/4$$ | 0.3127441406250035527136788 |
+| $$1/5$$ | 0.2400640000000000167772160 |
+| $$1/6$$ | 0.1944658779149519892371056 |
+| $$1/7$$ | 0.1632738059822012936838740 |
+| $$1/8$$ | 0.1406288146972656250002117 |
+| $$1/9$$ | 0.1234586717998799490442149 |
+| $$1/10$$ | 0.1100010000000000000000010 |
+| $$1/e$$ | 0.5056934766224727173553594 |
+| $$1/\pi$$ | 0.4206712313005948805489516 |
+| $$1/\sqrt2$$ | 1.332350921811547525268206 |
+| $$1/\varphi$$ | 1.055737734876519664080969 |
+
+**Reciprocal fixed point.** The unique $$z^*$$ with $$z^*G_S(z^*)=1$$:
+
+$$z^*=0.7219464731346936242441774\ldots,\qquad G_S(z^*)=1/z^*=1.385144241591758426665315\ldots$$
+
+No OEIS entry was found for either number.
+
+**Values $$G_S^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_{k\ge1}z^{k!}=y$$.
+
+| $$y$$ | $$G_S^{-1}(y)$$ |
+|-----|---------------|
+| 1 | 0.5974953925664336238747139 |
+| 2 | 0.8550042746039144424652853 |
+| $$\sqrt2$$ | 0.7298534604324043525253300 |
+| $$\varphi$$ | 0.7804257153708170122180239 |
+| $$e$$ | 0.9382849481023419323215639 |
+| 3 | 0.9573256541768495688263852 |
+| $$\pi$$ | 0.9649337263109159120668274 |
+| 4 | 0.9900408544384582116344365 |
+| 5 | 0.9981361562120904806479156 |
+| 6 | 0.9997102073998816022825825 |
+| 7 | 0.9999613406610309976275761 |
+| 8 | 0.9999954720765409077061795 |
+| 9 | 0.9999995266971969317556998 |
+| 10 | 0.9999999552972751917501290 |
+
+The row $$y=1$$ is OEIS A079459, the constant $$C$$ with $$\sum_{k\ge1}C^{k!}=1$$. The related A363290 is the number $$x=1/z$$ with $$\sum_{k\ge0}z^{k!}=1$$ (1 counted twice), which is a different equation. Since $$z^*=0.7219\ldots$$, the rows $$y=1$$, $$y=\sqrt2$$ and $$y=\varphi$$ lie below $$z^*$$ and all others lie above it. The factorials grow so fast that $$G_S$$ increases extremely slowly near $$z=1$$: $$G_S^{-1}(10)=1-4.47\ldots\times10^{-8}$$.
+
+**Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run; 60 factorials are far more than enough; bisection on $$(0,1)$$ as in 8.3.1.1):
+
+```
+G[z_]:=Total[z^Factorial[Range[1,60]]]; inv[y_]:=Module[{lo=0`90,hi=1`90,mid},Do[mid=(lo+hi)/2; If[G[mid]>y,hi=mid,lo=mid],{340}]; (lo+hi)/2]; fix:=Module[{lo=0`90,hi=1`90,mid},Do[mid=(lo+hi)/2; If[mid G[mid]>1,hi=mid,lo=mid],{340}]; (lo+hi)/2]; {fix,1/fix,G/@(N[1/{2,3,4,5,6,7,8,9,10,E,Pi,Sqrt[2],GoldenRatio},90]),inv/@{1,2,Sqrt[2],GoldenRatio,E,3,Pi,4,5,6,7,8,9,10}}
+```
+
+Python:
+
+```python
+from mpmath import mp, mpf, e, pi, sqrt, nstr, log, exp
+mp.dps = 100
+S = []; f = 1
+for n in range(1, 80):
+    f *= n; S.append(f)
+def G(z):
+    z = mpf(z); lz = log(z); s = mpf(0)
+    for f in S:
+        t = exp(f * lz)
+        s += t
+        if t < mpf(10) ** -88: break
+    return s
+def bis(g, lo, hi, it=340):
+    lo, hi = mpf(lo), mpf(hi)
+    for _ in range(it):
+        m = (lo + hi) / 2
+        lo, hi = (lo, m) if g(m) > 0 else (m, hi)
+    return (lo + hi) / 2
+phi = (1 + sqrt(5)) / 2
+for n, x in [(2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), ('e', e), ('pi', pi), ('sqrt2', sqrt(2)), ('phi', phi)]:
+    print('G(1/%s)' % n, nstr(G(1 / mpf(x)), 30))
+zf = bis(lambda z: z * G(z) - 1, '1e-9', '0.9999999999999')
+print('fixed z', nstr(zf, 30), 'x', nstr(1 / zf, 30))
+for n, y in [('1', 1), ('2', 2), ('sqrt2', sqrt(2)), ('phi', phi), ('e', e), ('3', 3), ('pi', pi)] + [(str(k), k) for k in range(4, 11)]:
+    print(n, nstr(bis(lambda t, y=y: G(t) - y, '1e-9', '0.99999999999999'), 30))
+```
+
+**References.** OEIS A092874, A076187, A012245, A058304, A079459, A363290, A000142, checked in the oeisdata repository on 2026-12-12.
+
+**Confidence.** Numerical at 100-digit working precision with the tail neglected below $$10^{-88}$$ and bisection brackets of width below $$10^{-100}$$; uniqueness by monotonicity. $$G_S(1/2)$$, $$G_S(1/10)$$ and $$G_S^{-1}(1)$$ agree with A092874, A012245 and A079459 to 25 digits. The other values were not found in the OEIS.
+
+**Date.** 2026-12-12.
+
+#### 8.3.2.1.3 The triangular numbers
+
+**Definition.** Take the set $$S=\{T_k=k(k+1)/2:k\ge1\}=\{1,3,6,10,15,\dots\}$$ (OEIS A000217 from $$k=1$$). Then
+
+$$G_S(z)=\sum_{k\ge1}z^{k(k+1)/2}=z+z^3+z^6+z^{10}+z^{15}+\cdots.$$
+
+This is a theta function: with $$\psi(q)=\sum_{k\ge0}q^{k(k+1)/2}$$ (Ramanujan's $$\psi$$, A010054) one has $$G_S=\psi-1$$.
+
+**OEIS, bases $$b=2,\dots,10$$.** In base $$b$$ the digit of $$G_S(1/b)$$ in place $$n$$ is 1 when $$n$$ is triangular and 0 otherwise, for every base $$b\ge2$$. The digit string is therefore the characteristic function A010054 from place 1 (equivalently A023531, offset 0), read as a base-$$b$$ number: $$0.101001\ldots_b$$. The decimal values and the entries found:
+
+| Base $$b$$ | $$G_S(1/b)$$ | OEIS |
+|---|---|---|
+| 2 | 0.6416325606551538662938427 | A190405 (this exact value); A299998 is the variant $$\sum_{k\ge0}2^{-k(k+1)/2}=1+G_S(1/2)=1.6416325606\ldots$$ |
+| 3 | 0.3717591173580238155812956 | none found |
+| 4 | 0.2658700952308663684189213 | A319016 is the variant $$\sum_{k\ge0}4^{-k(k+1)/2}=1+G_S(1/4)=1.2658700952\ldots$$ (the same sum written as $$\sum_{k\ge0}1/2^{k(k+1)}$$); no entry for $$G_S(1/4)$$ itself |
+| 5 | 0.2080641024327700971788436 | none found |
+| 6 | 0.1713177463071023968741972 | none found |
+| 7 | 0.1457810981522827138883241 | none found |
+| 8 | 0.1269569406286166214333291 | none found |
+| 9 | 0.1124847351868191792795836 | none found |
+| 10 | 0.1010010001000010000010000 | digits are A023531 read from place 1 (offset 0), and A010054 from place 1; no separate decimal-expansion entry found |
+
+The searches covered the leading digits of $$G_S(1/b)$$ and of the variant $$1+G_S(1/b)=\sum_{k\ge0}b^{-k(k+1)/2}$$ in the OEIS data, using a local copy of the oeisdata repository, on 2026-12-12. No entry was found for $$b=3,5,6,7,8,9$$.
+
+**Values $$G_S(z)$$** (25 significant digits, truncated; the rows $$z=1/b$$ repeat the table above):
+
+| $$z$$ | $$G_S(z)$$ |
+|-----|----------|
+| $$1/2$$ | 0.6416325606551538662938427 |
+| $$1/3$$ | 0.3717591173580238155812956 |
+| $$1/4$$ | 0.2658700952308663684189213 |
+| $$1/5$$ | 0.2080641024327700971788436 |
+| $$1/6$$ | 0.1713177463071023968741972 |
+| $$1/7$$ | 0.1457810981522827138883241 |
+| $$1/8$$ | 0.1269569406286166214333291 |
+| $$1/9$$ | 0.1124847351868191792795836 |
+| $$1/10$$ | 0.1010010001000010000010000 |
+| $$1/e$$ | 0.4201909683070033244580295 |
+| $$1/\pi$$ | 0.3516122952999130117336068 |
+| $$1/\sqrt2$$ | 1.223190001301363975684283 |
+| $$1/\varphi$$ | 0.9187361063101656252650164 |
+
+**Reciprocal fixed point.** The unique $$z^*$$ with $$z^*G_S(z^*)=1$$:
+
+$$z^*=0.7369796007912243382224116\ldots,\qquad G_S(z^*)=1/z^*=1.356889660075252933278105\ldots$$
+
+No OEIS entry was found for either number.
+
+**Values $$G_S^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_{k\ge1}z^{k(k+1)/2}=y$$.
+
+| $$y$$ | $$G_S^{-1}(y)$$ |
+|-----|---------------|
+| 1 | 0.6452227032360209791342516 |
+| 2 | 0.8330271225884514408720942 |
+| $$\sqrt2$$ | 0.7484483590623572664394665 |
+| $$\varphi$$ | 0.7838289144841444834915551 |
+| $$e$$ | 0.8895969141831844240385799 |
+| 3 | 0.9042249439933254511063259 |
+| $$\pi$$ | 0.9105118478599997825707928 |
+| 4 | 0.9381525234772326643847350 |
+| 5 | 0.9568418680848226332727457 |
+| 6 | 0.9681995028427980822006604 |
+| 7 | 0.9756067515953744059532139 |
+| 8 | 0.9807013945092200463274321 |
+| 9 | 0.9843536813867699578173537 |
+| 10 | 0.9870603210896499915152333 |
+
+The row $$y=1$$ is OEIS A106332, the constant $$x$$ with $$1=\sum_{n\ge1}x^{n(n+1)/2}$$. Since $$z^*=0.7369\ldots$$, the rows $$y=1$$, $$y=\sqrt2$$ and $$y=\varphi$$ lie below $$z^*$$ and all others lie above it.
+
+**Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run; `Binomial[Range[2,3000],2]` gives $$1,3,6,10,\dots$$ and 3000 terms are far more than enough; bisection on $$(0,1)$$ as in 8.3.1.1):
+
+```
+G[z_]:=Total[z^Binomial[Range[2,3000],2]]; inv[y_]:=Module[{lo=0`90,hi=1`90,mid},Do[mid=(lo+hi)/2; If[G[mid]>y,hi=mid,lo=mid],{340}]; (lo+hi)/2]; fix:=Module[{lo=0`90,hi=1`90,mid},Do[mid=(lo+hi)/2; If[mid G[mid]>1,hi=mid,lo=mid],{340}]; (lo+hi)/2]; {fix,1/fix,G/@(N[1/{2,3,4,5,6,7,8,9,10,E,Pi,Sqrt[2],GoldenRatio},90]),inv/@{1,2,Sqrt[2],GoldenRatio,E,3,Pi,4,5,6,7,8,9,10}}
+```
+
+Python:
+
+```python
+from mpmath import mp, mpf, e, pi, sqrt, nstr, log, exp
+mp.dps = 100
+S = [n * (n + 1) // 2 for n in range(1, 5000)]
+def G(z):
+    z = mpf(z); lz = log(z); s = mpf(0)
+    for f in S:
+        t = exp(f * lz)
+        s += t
+        if t < mpf(10) ** -88: break
+    return s
+def bis(g, lo, hi, it=340):
+    lo, hi = mpf(lo), mpf(hi)
+    for _ in range(it):
+        m = (lo + hi) / 2
+        lo, hi = (lo, m) if g(m) > 0 else (m, hi)
+    return (lo + hi) / 2
+phi = (1 + sqrt(5)) / 2
+for n, x in [(2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), ('e', e), ('pi', pi), ('sqrt2', sqrt(2)), ('phi', phi)]:
+    print('G(1/%s)' % n, nstr(G(1 / mpf(x)), 30))
+zf = bis(lambda z: z * G(z) - 1, '1e-9', '0.9999999999999')
+print('fixed z', nstr(zf, 30), 'x', nstr(1 / zf, 30))
+for n, y in [('1', 1), ('2', 2), ('sqrt2', sqrt(2)), ('phi', phi), ('e', e), ('3', 3), ('pi', pi)] + [(str(k), k) for k in range(4, 11)]:
+    print(n, nstr(bis(lambda t, y=y: G(t) - y, '1e-9', '0.99999999999999'), 30))
+```
+
+**References.** OEIS A190405, A299998, A319016, A010054, A023531, A106332, A000217, checked in the oeisdata repository on 2026-12-12.
+
+**Confidence.** Numerical at 100-digit working precision with the tail neglected below $$10^{-88}$$ and bisection brackets of width below $$10^{-100}$$; uniqueness by monotonicity. $$G_S(1/2)$$, $$1+G_S(1/4)$$ and $$G_S^{-1}(1)$$ agree with A190405, A319016 and A106332 to 25 digits. The other values were not found in the OEIS.
+
+**Date.** 2026-12-12.
