@@ -109,7 +109,7 @@ There is a threshold $$x^*(\alpha)$$: above it the orbit escapes to infinity, be
 | $$5$$ | 1.159305170285051736657917 |
 | $$10$$ | 1.074082835753613268505022 |
 
-**Inverse.** The $$\alpha$$ with $$x^*(\alpha)=y$$ (truncated to 25 significant digits, except $$y=100$$):
+**Inverse.** The $$\alpha$$ with $$x^*(\alpha)=y$$ (truncated to 25 significant digits):
 
 | $$y$$ | $$\alpha$$ with $$x^*(\alpha)=y$$ |
 |---|---|
@@ -121,9 +121,8 @@ There is a threshold $$x^*(\alpha)$$: above it the orbit escapes to infinity, be
 | $$\pi$$ | 1.088646116506489189534470 |
 | $$5$$ | 1.012260792473274667817362 |
 | $$10$$ | 1.000080752749262643455773 |
-| $$100$$ | $$1+6.615717\times10^{-44}$$ |
 
-**Behaviour as $$\alpha\to1^+$$.** Numerically $$x^*(\alpha)=\ln\dfrac1{\alpha-1}+\gamma+K+o(1)$$ with $$K\approx-0.001512$$, where $$\gamma$$ is Euler's constant. Here $$K=\lim_{t\to0^+}(F(t)+\ln t)$$ for the solution of $$F'(t)=F\ln F-1/t$$ with $$F(t)\to1$$ as $$t\to\infty$$. This is a heuristic matching argument, not a proof. The $$y=100$$ entry comes from this formula, not from iterating the recursion.
+**Behaviour as $$\alpha\to1^+$$.** Numerically $$x^*(\alpha)=\ln\dfrac1{\alpha-1}+\gamma+K+o(1)$$ with $$K\approx-0.001512$$, where $$\gamma$$ is Euler's constant. Here $$K=\lim_{t\to0^+}(F(t)+\ln t)$$ for the solution of $$F'(t)=F\ln F-1/t$$ with $$F(t)\to1$$ as $$t\to\infty$$. This is a heuristic matching argument, not a proof.
 
 **How obtained.** Backward iteration $$f_{n-1}=(f_n+1/n)^{1/\alpha}$$ from far out on the critical orbit down to $$f_0=x^*$$, which is a contraction. The inverse values were found by the secant method on $$\ln(\alpha-1)$$.
 

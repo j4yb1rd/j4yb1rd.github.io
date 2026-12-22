@@ -16,7 +16,7 @@ For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z
 
 $$P(1/2)=0.4146825098511116602481096\ldots,\qquad P(1/10)=0.011010100010100010100010000010\ldots$$
 
-Sixty digits of $$P(1/2)$$: 0.414682509851111660248109622154307708365774238137916977868244.
+Sixty digits of $$P(1/2)$$: 0.414682509851111660248109622154307708365774238137916977868245.
 
 **Table of values** (25 significant digits, truncated; primes below 40000 summed at 70-digit precision, neglected tail below $$z^{40000}$$):
 
