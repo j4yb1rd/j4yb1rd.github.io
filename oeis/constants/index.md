@@ -8,7 +8,7 @@ Each section is its own file in this folder:
 
 | Section | File | Contents |
 |---------|------|----------|
-| 1 | [`section-1-critical-starting-values`](section-1-critical-starting-values.md) | Critical starting values of recursions: 1.1 $$(1+1/n)$$ tower, 1.2 squaring recursion, 1.3 power-and-divide recursion, 1.3.1 the family with $$n^\alpha$$ |
+| 1 | [`section-1-critical-starting-values`](section-1-critical-starting-values.md) | Critical starting values of recursions: 1.1 $$(1+1/n)$$ tower, 1.2 squaring recursion, 1.2.1 the family with power $$\alpha$$, 1.3 power-and-divide recursion, 1.3.1 the family with $$n^\alpha$$ |
 | 5 | [`constants-section-5`](constants-section-5.md), [`constants-section-5-part-2`](constants-section-5-part-2.md) | Compositions $$f(g(1))$$ and $$f(g(0))$$ of the 24 trigonometric and hyperbolic functions (5a to 5c) |
 | 6 | [`constants-section-6`](constants-section-6.md) | Limits of repeated application of the 24 functions (6.1 to 6.7) |
 | 7 | [`section-7-stacking-constants`](section-7-stacking-constants.md) | Stacking constants 7.1 to 7.3 |
@@ -22,6 +22,7 @@ Each section is its own file in this folder:
 |---|----------|-------|--------|------------|
 | 1.1 | $$x^*$$, critical start of the $$(1+1/n)$$ tower | 2.424115971558602711993885... | numerical, 25 digits shown | [section-1 file](section-1-critical-starting-values.md) |
 | 1.2 | $$x_2^*$$, critical start of the recursion $$f(x,n)=f(x,n-1)^2-1/n$$ | 1.521890386864231504980418... | numerical, 25 digits shown (about 65 reliable) | [section-1 file](section-1-critical-starting-values.md) |
+| 1.2.1 | $$x^*(\alpha)$$, critical start of $$f(x,n)=f(x,n-1)^{\alpha}-1/n$$ (1.2 is $$\alpha=2$$), and its inverse | $$\alpha=\tfrac32$$: 1.858864596749265066298026...; $$\alpha=3$$: 1.295905919571804297866037... | numerical, 25 digits shown | [section-1 file](section-1-critical-starting-values.md) |
 | 1.3 | $$x_3^*$$, critical start of the recursion $$f(x,n)=f(x,n-1)^n/n$$ | 1.829024679563571864389572... | numerical, 25 digits shown (about 200 reliable) | [section-1 file](section-1-critical-starting-values.md) |
 | 1.3.1 | $$x^*(\alpha)$$, critical start of $$f(x,n)=f(x,n-1)^{n^\alpha}/n^\alpha$$ (1.3 is $$\alpha=1$$) | $$\alpha=\tfrac12$$: 2.094329946125404505905751...; $$\alpha=2$$: 1.510818761302449143124759...; $$x^*\to1$$ as $$\alpha\to\infty$$, $$\to e$$ as $$\alpha\to0^+$$ | numerical, 25 digits shown (about 57 reliable) | [section-1 file](section-1-critical-starting-values.md) |
 | 5a | Values $$f(g(1))$$ for $$f,g$$ among the 24 trigonometric, inverse trigonometric, hyperbolic and inverse hyperbolic functions | 221 distinct real values, 36 distinct non-real values, 84 undefined | numerical (first 25 digits kept), closed forms exact | [constants-section-5](constants-section-5.md) |
