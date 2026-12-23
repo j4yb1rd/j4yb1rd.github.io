@@ -61,10 +61,6 @@ Websites:
 
 **Definition.** $$P(1/2)=\tfrac1{2^2}+\tfrac1{2^3}+\tfrac1{2^5}+\tfrac1{2^7}+\tfrac1{2^{11}}+\cdots$$ and $$P(1/10)=\tfrac1{10^2}+\tfrac1{10^3}+\tfrac1{10^5}+\cdots$$. The definition extends to every real $$z\in(0,1)$$ by $$P(z)=\sum_p z^p$$.
 
-**Values.**
-
-$$P(1/2)=0.4146825098511116602481096\ldots,\qquad P(1/10)=0.011010100010100010100010000010\ldots$$
-
 Sixty digits of $$P(1/2)$$: 0.414682509851111660248109622154307708365774238137916977868245.
 
 **Table of values** (25 significant digits, truncated; primes below 40000 summed at 70-digit precision, neglected tail below $$z^{40000}$$):

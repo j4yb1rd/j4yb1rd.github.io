@@ -29,11 +29,11 @@ No closed form found.
 
 **Definition.** $$f(x,0)=x$$, $$f(x,n)=f(x,n-1)^2-\dfrac1n$$. There is a threshold $$x_2^*$$ with $$f(x,n)\to0$$ for $$\vert x\vert \lt x_2^*$$ and $$f(x,n)\to\infty$$ for $$\vert x\vert \gt x_2^*$$. Since $$f(x,1)=x^2-1$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_2^*$$).
 
-**Value.**
+**Value** (80 digits).
 
-$$x_2^* = 1.521890386864231504980418\ldots$$
+$$x_2^*$$ = 1.52189038686423150498041873569925619374336338285771610624311900028803213
 
-Eighty digits: 1.52189038686423150498041873569925619374336338285771610624311900028803213. About 65 decimals are reliable (two runs agree that far; the digits beyond are not trusted). No closed form found.
+About 65 decimals are reliable (two runs agree that far; the digits beyond are not trusted). No closed form found.
 
 **How obtained.** Bisection on $$x$$ with mpmath at 300 and 500 digits of working precision, classifying an orbit as escaping (exceeds $$10^{30}$$) or collapsing (goes negative and tends to $$-1/n$$). The two runs agree through the first 65 decimals.
 
@@ -163,11 +163,11 @@ print(nstr(alpha_of(mpf(2), mpf("0.4")), 25))
 
 **Definition.** $$f(x,0)=x$$, $$f(x,n)=\dfrac{f(x,n-1)^n}{n}$$ (from the user). There is a threshold $$x_3^*$$ with $$f(x,n)\to0$$ for $$\vert x\vert \lt x_3^*$$ and $$f(x,n)\to\infty$$ for $$\vert x\vert \gt x_3^*$$. Since $$f(x,1)=x$$ and $$f(x,2)=x^2/2$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_3^*$$).
 
-**Value.**
+**Value** (100 digits).
 
-$$x_3^* = 1.829024679563571864389572\ldots$$
+$$x_3^*$$ = 1.829024679563571864389572357364885849100767633372114116730644124619701825310128603497497255946807475
 
-First 100 digits: 1.829024679563571864389572357364885849100767633372114116730644124619701825310128603497497255946807475. Two bisection runs agree to about 210 digits; the 100 digits shown are well inside that. No closed form found.
+Two bisection runs agree to about 210 digits; the 100 digits shown are well inside that. No closed form found.
 
 **How obtained.** Bisection on $$x$$ with mpmath at 250 and 400 digits of working precision, classifying an orbit as escaping (exceeds $$10^{30}$$) or collapsing (drops below $$10^{-30}$$ after $$n\gt 3$$). A grid of $$x=0,0.01,\dots,5$$ and of the negatives $$-x$$ was classified at 60 digits, and every point agrees with the threshold (all $$\vert x\vert $$ below it collapse, all above it escape).
 
