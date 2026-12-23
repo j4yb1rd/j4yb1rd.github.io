@@ -1,4 +1,4 @@
-## 8.3 The prime generating function and generating functions over a set
+## 8.3 Generating functions over a set: $$G_S(z)=\sum_{s\in S}z^{s}$$
 
 Decimal constants are truncated (not rounded).
 
@@ -7,6 +7,55 @@ Decimal constants are truncated (not rounded).
 $$G_S(z)=\sum_{s\in S}z^{s},\qquad 0\lt z\lt 1.$$
 
 For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z^3+z^5+z^7+z^{11}+\cdots$$, the generating function of OEIS A010051.
+
+**Definition.** For a set $$S$$ of positive integers and real $$0\lt z\lt 1$$, $$G_S(z)=\sum_{s\in S}z^s$$. The series converges for every $$z\in(0,1)$$, since it is dominated by the geometric series. This is the ordinary generating function of the indicator sequence $$\chi_S(n)$$. The prime case is $$P=G_{\text{primes}}$$ of 8.3.1, and the plain geometric series is $$S=\mathbb N=\{1,2,3,\dots\}$$. Repeated elements are allowed and are counted with multiplicity, so $$G_S(z)=\sum_k z^{s_k}$$ over a sequence $$(s_k)$$ of positive integers, and the coefficient of $$z^n$$ is then the multiplicity of $$n$$; this is used in 8.3.2, where the value 1 occurs twice. All facts below hold for sequences with repetition as well.
+
+**Examples.**
+
+| $$S$$ | $$G_S(z)$$ | Note |
+|-----|----------|------|
+| $$\mathbb N$$ (all positive integers) | $$\dfrac{z}{1-z}$$ | geometric series |
+| even numbers | $$\dfrac{z^2}{1-z^2}$$ | |
+| odd numbers | $$\dfrac{z}{1-z^2}$$ | |
+| multiples of $$m$$ | $$\dfrac{z^m}{1-z^m}$$ | |
+| squares | $$\tfrac12\big(\vartheta_3(z)-1\big)$$ | $$\vartheta_3(q)=\sum_{n\in\mathbb Z}q^{n^2}$$, no elementary closed form |
+| powers of 2 ($$2^k$$, $$k\ge0$$) | $$\sum_{k\ge0}z^{2^k}$$ | no elementary closed form; at $$z=1/2$$ the value is $$0.81642150902189\ldots$$ (Kempner's number) |
+| primes | $$P(z)$$ | 8.3.1 |
+| Fibonacci numbers (1 counted twice) | $$G_F(z)$$ | 8.3.2 |
+| factorials | $$\sum_{k\ge1}z^{k!}$$ | 8.3.3 |
+| triangular numbers | $$\psi(z)-1$$ | 8.3.4 |
+
+**General facts.**
+
+- **Digits.** In an integer base $$b\ge2$$ put $$z=1/b$$. The base-$$b$$ digit of $$G_S(1/b)$$ in place $$n$$ is the coefficient of $$z^n$$, which is 1 if $$n\in S$$ and 0 otherwise (for a sequence with repetition it is the multiplicity, which may exceed 1 and then carries). So the digits are the characteristic function of $$S$$ (for the primes, OEIS A010051), and $$G_S(1/b)$$ is rational exactly when $$\chi_S$$ is eventually periodic, that is, exactly when $$G_S$$ is a rational function.
+- **Monotonicity.** $$G_S$$ is strictly increasing on $$(0,1)$$ for $$S$$ nonempty. If $$S\subseteq T$$ then $$G_S\le G_T$$.
+- **Limits.** $$G_S(z)\to\vert S\vert $$ as $$z\to1^-$$ (infinite for infinite $$S$$), and $$G_S(z)\sim z^{\min S}$$ as $$z\to0^+$$.
+- **Inverse and reciprocal fixed point.** For infinite $$S$$, $$G_S$$ is a bijection from $$(0,1)$$ onto $$(0,\infty)$$, so the inverse $$G_S^{-1}$$ exists on $$(0,\infty)$$. The solution of $$zG_S(z)=1$$ (the fixed point of $$x\mapsto G_S(1/x)$$ studied in 8.3.1.1 for the primes) exists and is unique for every infinite $$S$$ by the same argument, since $$zG_S(z)$$ is increasing from 0 to $$\infty$$.
+
+**References and related sources** (checked on their arXiv, AMS, OEIS, MathWorld or Wikipedia pages on 2026-12-09; no source found that treats the inverse of $$G_S$$ on $$(0,1)$$ or the equation $$zG_S(z)=1$$). The sources below state their results as sums at $$1/b$$ or $$t^{-n}$$; in the notation of this section they are values $$G_S(1/b)$$ or $$G_S(1/t)$$.
+
+Papers:
+
+- A. J. Kempner, *On transcendental numbers*, Trans. Amer. Math. Soc. 17 (1916), 476–482, doi:10.1090/S0002-9947-1916-1501054-4. The first proof that $$\sum 2^{-2^n}$$ is transcendental.
+- B. Adamczewski, *The many faces of the Kempner number*, arXiv:1303.1685 (2013); survey of five proofs, also cited as J. Integer Sequences 16 (2013), article 13.2.15.
+- K. Mahler, transcendence of $$\sum\alpha^{k^n}$$ for algebraic $$0\lt \vert \alpha\vert \lt 1$$ (as described in RIMS Kôkyûroku 1806; the original paper was not checked).
+- G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*; the source cited by Wikipedia for the irrationality of the prime constant (not checked directly). Whether the prime constant is transcendental: no source found.
+- P. Erdős, *On arithmetical properties of Lambert series*, J. Indian Math. Soc. (N.S.) 12 (1948), 63–66; irrationality of $$\sum d(n)/t^n$$ for integer $$\vert t\vert \gt 1$$ (the Erdős–Borwein constant for $$t=2$$).
+- K. Pratt, *The irrationality of a prime factor series under a prime tuples conjecture*, arXiv:2409.15185 (2024); $$\sum\omega(n)/2^n$$, which equals $$\sum_p 1/(2^p-1)$$ (OEIS A262153). Conditional on a prime $$k$$-tuples conjecture.
+- H. Wang, *Sparse polynomial-weighted expansions*, arXiv:2606.24972 (June 2026, v4, preprint without journal reference); rationality of $$\sum_{n\in S}p(n)b^{-n}$$ forces positive lower density on $$S$$.
+
+Websites:
+
+- MathWorld, *Prime Constant* (https://mathworld.wolfram.com/PrimeConstant.html): gives the constant as $$\sum 1/2^{p_k}=0.4146825098511116602481\ldots=P(1/2)$$ and cites OEIS A010051, A051006 and a Numberphile video, *The Prime Constant*, Oct. 6, 2024. MathWorld, *Erdős–Borwein Constant*, covers the sum $$\sum 1/(2^n-1)$$ and its irrationality results.
+- OEIS: A051006 (prime constant, also cites a Michael Penn video, *What is the prime constant and is it irrational?*, 2022), A010051 (characteristic function of the primes), A262153 ($$\sum_p 1/(2^p-1)$$), and A120219 and A120220 (the negative fixed point $$-0.8267323144\ldots$$ and the positive fixed point $$0.55785865376795666\ldots$$ of $$P(z)=z$$, that is $$\sum_p z^p=z$$). This is the plain fixed-point equation of the generating function, related to but different from the equation $$zP(z)=1$$ of 8.3.1.1.
+- Wikipedia, *Prime constant* and *Kempner number*.
+- An informal PhysicsForums thread, *Series of exponential prime reciprocals*, computes $$\sum_p e^{-p}\approx0.19279118970439518=P(1/e)$$, which agrees with the table in 8.3.1 to 16 digits.
+
+**Confidence.** The closed forms and the general facts are standard and exact; the digits of Kempner's number were summed by hand through $$2^{-32}$$ and agree with the known value.
+
+**Date.** 2026-12-09.
+
+**Subsections.** 8.3.1 the primes, 8.3.2 the Fibonacci numbers, 8.3.3 the factorials, 8.3.4 the triangular numbers. Each set is treated with the same items: the values $$G_S(z)$$, the solution of $$zG_S(z)=1$$ and the inverse values $$G_S^{-1}(y)$$.
 
 ### 8.3.1 The prime generating function at $$z=1/b$$
 
@@ -44,7 +93,7 @@ Sixty digits of $$P(1/2)$$: 0.41468250985111166024810962215430770836577423813791
 
 **Date.** 2026-11-11; table 2026-12-09.
 
-### 8.3.1.1 The reciprocal fixed point and the inverse function $$P^{-1}$$
+#### 8.3.1.1 The reciprocal fixed point and the inverse function $$P^{-1}$$
 
 **Setting.** On $$(0,1)$$ the function $$P(z)=\sum_p z^p$$ is strictly increasing and continuous, with $$P(z)\to0$$ as $$z\to0^+$$ (indeed $$P(z)\sim z^2$$) and $$P(z)\to\infty$$ as $$z\to1^-$$ (since $$\sum 1/p$$ diverges, so there are infinitely many terms). So $$P$$ is a bijection from $$(0,1)$$ onto $$(0,\infty)$$, and the inverse $$P^{-1}:(0,\infty)\to(0,1)$$ is defined for every $$y\gt 0$$. It is strictly increasing, with $$P^{-1}(y)\to1$$ as $$y\to\infty$$ and $$P^{-1}(y)\sim\sqrt y$$ as $$y\to0^+$$.
 
@@ -116,57 +165,7 @@ for y in [mpf(1), mpf(2), sqrt(2), (1 + sqrt(5)) / 2, e, mpf(3), pi] + [mpf(k) f
 
 **Date.** 2026-12-09.
 
-### 8.3.2 Generating functions over a set: $$G_S(z)=\sum_{s\in S}z^{s}$$ (introduction)
-
-**Definition.** For a set $$S$$ of positive integers and real $$0\lt z\lt 1$$, $$G_S(z)=\sum_{s\in S}z^s$$. The series converges for every $$z\in(0,1)$$, since it is dominated by the geometric series. This is the ordinary generating function of the indicator sequence $$\chi_S(n)$$. The prime case is $$P=G_{\text{primes}}$$ of 8.3.1, and the plain geometric series is $$S=\mathbb N=\{1,2,3,\dots\}$$. Repeated elements are allowed and are counted with multiplicity, so $$G_S(z)=\sum_k z^{s_k}$$ over a sequence $$(s_k)$$ of positive integers, and the coefficient of $$z^n$$ is then the multiplicity of $$n$$; this is used in 8.3.2.1.1, where the value 1 occurs twice. All facts below hold for sequences with repetition as well.
-
-**Examples.**
-
-| $$S$$ | $$G_S(z)$$ | Note |
-|-----|----------|------|
-| $$\mathbb N$$ (all positive integers) | $$\dfrac{z}{1-z}$$ | geometric series |
-| even numbers | $$\dfrac{z^2}{1-z^2}$$ | |
-| odd numbers | $$\dfrac{z}{1-z^2}$$ | |
-| multiples of $$m$$ | $$\dfrac{z^m}{1-z^m}$$ | |
-| squares | $$\tfrac12\big(\vartheta_3(z)-1\big)$$ | $$\vartheta_3(q)=\sum_{n\in\mathbb Z}q^{n^2}$$, no elementary closed form |
-| powers of 2 ($$2^k$$, $$k\ge0$$) | $$\sum_{k\ge0}z^{2^k}$$ | no elementary closed form; at $$z=1/2$$ the value is $$0.81642150902189\ldots$$ (Kempner's number) |
-| primes | $$P(z)$$ | 8.3.1 |
-
-**General facts.**
-
-- **Digits.** In an integer base $$b\ge2$$ put $$z=1/b$$. The base-$$b$$ digit of $$G_S(1/b)$$ in place $$n$$ is the coefficient of $$z^n$$, which is 1 if $$n\in S$$ and 0 otherwise (for a sequence with repetition it is the multiplicity, which may exceed 1 and then carries). So the digits are the characteristic function of $$S$$ (for the primes, OEIS A010051), and $$G_S(1/b)$$ is rational exactly when $$\chi_S$$ is eventually periodic, that is, exactly when $$G_S$$ is a rational function.
-- **Monotonicity.** $$G_S$$ is strictly increasing on $$(0,1)$$ for $$S$$ nonempty. If $$S\subseteq T$$ then $$G_S\le G_T$$.
-- **Limits.** $$G_S(z)\to\vert S\vert $$ as $$z\to1^-$$ (infinite for infinite $$S$$), and $$G_S(z)\sim z^{\min S}$$ as $$z\to0^+$$.
-- **Inverse and reciprocal fixed point.** For infinite $$S$$, $$G_S$$ is a bijection from $$(0,1)$$ onto $$(0,\infty)$$, so the inverse $$G_S^{-1}$$ exists on $$(0,\infty)$$. The solution of $$zG_S(z)=1$$ (the fixed point of $$x\mapsto G_S(1/x)$$ studied in 8.3.1.1 for the primes) exists and is unique for every infinite $$S$$ by the same argument, since $$zG_S(z)$$ is increasing from 0 to $$\infty$$.
-
-**References and related sources** (checked on their arXiv, AMS, OEIS, MathWorld or Wikipedia pages on 2026-12-09; no source found that treats the inverse of $$G_S$$ on $$(0,1)$$ or the equation $$zG_S(z)=1$$). The sources below state their results as sums at $$1/b$$ or $$t^{-n}$$; in the notation of this section they are values $$G_S(1/b)$$ or $$G_S(1/t)$$.
-
-Papers:
-
-- A. J. Kempner, *On transcendental numbers*, Trans. Amer. Math. Soc. 17 (1916), 476–482, doi:10.1090/S0002-9947-1916-1501054-4. The first proof that $$\sum 2^{-2^n}$$ is transcendental.
-- B. Adamczewski, *The many faces of the Kempner number*, arXiv:1303.1685 (2013); survey of five proofs, also cited as J. Integer Sequences 16 (2013), article 13.2.15.
-- K. Mahler, transcendence of $$\sum\alpha^{k^n}$$ for algebraic $$0\lt \vert \alpha\vert \lt 1$$ (as described in RIMS Kôkyûroku 1806; the original paper was not checked).
-- G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*; the source cited by Wikipedia for the irrationality of the prime constant (not checked directly). Whether the prime constant is transcendental: no source found.
-- P. Erdős, *On arithmetical properties of Lambert series*, J. Indian Math. Soc. (N.S.) 12 (1948), 63–66; irrationality of $$\sum d(n)/t^n$$ for integer $$\vert t\vert \gt 1$$ (the Erdős–Borwein constant for $$t=2$$).
-- K. Pratt, *The irrationality of a prime factor series under a prime tuples conjecture*, arXiv:2409.15185 (2024); $$\sum\omega(n)/2^n$$, which equals $$\sum_p 1/(2^p-1)$$ (OEIS A262153). Conditional on a prime $$k$$-tuples conjecture.
-- H. Wang, *Sparse polynomial-weighted expansions*, arXiv:2606.24972 (June 2026, v4, preprint without journal reference); rationality of $$\sum_{n\in S}p(n)b^{-n}$$ forces positive lower density on $$S$$.
-
-Websites:
-
-- MathWorld, *Prime Constant* (https://mathworld.wolfram.com/PrimeConstant.html): gives the constant as $$\sum 1/2^{p_k}=0.4146825098511116602481\ldots=P(1/2)$$ and cites OEIS A010051, A051006 and a Numberphile video, *The Prime Constant*, Oct. 6, 2024. MathWorld, *Erdős–Borwein Constant*, covers the sum $$\sum 1/(2^n-1)$$ and its irrationality results.
-- OEIS: A051006 (prime constant, also cites a Michael Penn video, *What is the prime constant and is it irrational?*, 2022), A010051 (characteristic function of the primes), A262153 ($$\sum_p 1/(2^p-1)$$), and A120219 and A120220 (the negative fixed point $$-0.8267323144\ldots$$ and the positive fixed point $$0.55785865376795666\ldots$$ of $$P(z)=z$$, that is $$\sum_p z^p=z$$). This is the plain fixed-point equation of the generating function, related to but different from the equation $$zP(z)=1$$ of 8.3.1.1.
-- Wikipedia, *Prime constant* and *Kempner number*.
-- An informal PhysicsForums thread, *Series of exponential prime reciprocals*, computes $$\sum_p e^{-p}\approx0.19279118970439518=P(1/e)$$, which agrees with the table in 8.3.1 to 16 digits.
-
-**Confidence.** The closed forms and the general facts are standard and exact; the digits of Kempner's number were summed by hand through $$2^{-32}$$ and agree with the known value.
-
-**Date.** 2026-12-09.
-
-### 8.3.2.1 Examples
-
-Worked cases of 8.3.2. For each set $$S$$ the same items are given as for the primes in 8.3.1 and 8.3.1.1: the values $$G_S(z)$$ at $$z=1/2,\dots,1/10,1/e,1/\pi,1/\sqrt2,1/\varphi$$, the solution of $$zG_S(z)=1$$, and the inverse values $$G_S^{-1}(y)$$ at $$y=1,2,\sqrt2,\varphi,e,3,\pi,4,\dots,10$$.
-
-#### 8.3.2.1.1 The Fibonacci numbers
+### 8.3.2 The Fibonacci numbers
 
 **Definition.** Take the Fibonacci sequence $$F_1=F_2=1$$, $$F_{k+1}=F_k+F_{k-1}$$, that is $$1,1,2,3,5,8,13,21,\dots$$, with the value 1 counted twice (once for $$F_1$$, once for $$F_2$$). Write $$G_F=G_{(F_k)}$$, so
 
@@ -181,7 +180,7 @@ The Fibonacci binary number is transcendental (A084119 comment, with reference t
 
 **Digits.** For an integer base $$b\ge3$$ the digit of $$G_F(1/b)$$ in place $$n$$ is the coefficient of $$z^n$$ in $$G_F$$, namely $$a(n)+[n=1]$$, where $$a$$ is A010056: it is 2 in place 1 and the characteristic function of the Fibonacci numbers elsewhere, so the digits are 2, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, ... (the digit 1 in places 2, 3, 5, 8, 13). For $$b=2$$ the digit 2 in place 1 carries and $$G_F(1/2)=1.0110100100001\ldots_2$$.
 
-**Setting.** The sequence is infinite, so by 8.3.2 $$G_F$$ is a strictly increasing bijection from $$(0,1)$$ onto $$(0,\infty)$$ and $$G_F^{-1}$$ exists on all of $$(0,\infty)$$. Because the Fibonacci numbers grow exponentially, only about $$\log_\varphi\!\big(1/(1-z)\big)$$ terms are not yet negligible near $$z=1$$, so $$G_F(z)$$ grows only logarithmically in $$1/(1-z)$$ as $$z\to1^-$$. Heuristically this makes $$1-G_F^{-1}(y)$$ shrink geometrically in $$y$$. This is visible in the table below: the ratios $$(1-G_F^{-1}(y))/(1-G_F^{-1}(y+1))$$ for $$y=4,\dots,9$$ are 1.6170, 1.6173, 1.6175, 1.6177, 1.6178, 1.6179, approaching $$\varphi\approx1.6180$$ from below. This is a numerical observation, not proved.
+**Setting.** The sequence is infinite, so by 8.3 $$G_F$$ is a strictly increasing bijection from $$(0,1)$$ onto $$(0,\infty)$$ and $$G_F^{-1}$$ exists on all of $$(0,\infty)$$. Because the Fibonacci numbers grow exponentially, only about $$\log_\varphi\!\big(1/(1-z)\big)$$ terms are not yet negligible near $$z=1$$, so $$G_F(z)$$ grows only logarithmically in $$1/(1-z)$$ as $$z\to1^-$$. Heuristically this makes $$1-G_F^{-1}(y)$$ shrink geometrically in $$y$$. This is visible in the table below: the ratios $$(1-G_F^{-1}(y))/(1-G_F^{-1}(y+1))$$ for $$y=4,\dots,9$$ are 1.6170, 1.6173, 1.6175, 1.6177, 1.6178, 1.6179, approaching $$\varphi\approx1.6180$$ from below. This is a numerical observation, not proved.
 
 **Values $$G_F(z)$$** (25 significant digits, truncated):
 
@@ -271,7 +270,7 @@ for n, y in [('1', 1), ('2', 2), ('sqrt2', sqrt(2)), ('phi', phi), ('e', e), ('3
 
 **Date.** 2026-12-09.
 
-#### 8.3.2.1.2 The factorial numbers
+### 8.3.3 The factorial numbers
 
 **Definition.** Take the set $$S=\{k!:k\ge1\}=\{1,2,6,24,120,\dots\}$$ (OEIS A000142 from $$k=1$$, so the value 1 is counted once). Then
 
@@ -366,7 +365,7 @@ for n, y in [('1', 1), ('2', 2), ('sqrt2', sqrt(2)), ('phi', phi), ('e', e), ('3
 
 **Date.** 2026-12-12.
 
-#### 8.3.2.1.3 The triangular numbers
+### 8.3.4 The triangular numbers
 
 **Definition.** Take the set $$S=\{T_k=k(k+1)/2:k\ge1\}=\{1,3,6,10,15,\dots\}$$ (OEIS A000217 from $$k=1$$). Then
 
