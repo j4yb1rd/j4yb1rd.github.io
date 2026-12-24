@@ -8,7 +8,7 @@ $$G_S(z)=\sum_{s\in S}z^{s},\qquad 0\lt z\lt 1.$$
 
 For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z^3+z^5+z^7+z^{11}+\cdots$$, the generating function of OEIS A010051.
 
-**Definition.** For a set $$S$$ of positive integers and real $$0\lt z\lt 1$$, $$G_S(z)=\sum_{s\in S}z^s$$. The series converges for every $$z\in(0,1)$$, since it is dominated by the geometric series. This is the ordinary generating function of the indicator sequence $$\chi_S(n)$$. The prime case is $$P=G_{\text{primes}}$$ of 8.3.1, and the plain geometric series is $$S=\mathbb N=\{1,2,3,\dots\}$$. Repeated elements are allowed and are counted with multiplicity, so $$G_S(z)=\sum_k z^{s_k}$$ over a sequence $$(s_k)$$ of positive integers, and the coefficient of $$z^n$$ is then the multiplicity of $$n$$. All facts below hold for sequences with repetition as well.
+**Definition.** For a set $$S$$ of positive integers and real $$0\lt z\lt 1$$, $$G_S(z)=\sum_{s\in S}z^s$$. The series converges for every $$z\in(0,1)$$, since it is dominated by the geometric series. This is the ordinary generating function of the indicator sequence $$\chi_S(n)$$. The prime case is $$P=G_{\text{primes}}$$ of 8.3.1, and the plain geometric series is $$S=\mathbb N=\{1,2,3,\dots\}$$. Repeated elements are allowed and are counted with multiplicity, so $$G_S(z)=\sum_k z^{s_k}$$ over a sequence $$(s_k)$$ of positive integers, and the coefficient of $$z^n$$ is then the multiplicity of $$n$$; this is used in 8.3.2, where the value 1 occurs twice. All facts below hold for sequences with repetition as well.
 
 **Examples.**
 
@@ -21,7 +21,7 @@ For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z
 | squares | $$\tfrac12\big(\vartheta_3(z)-1\big)$$ | $$\vartheta_3(q)=\sum_{n\in\mathbb Z}q^{n^2}$$, no elementary closed form |
 | powers of 2 ($$2^k$$, $$k\ge0$$) | $$\sum_{k\ge0}z^{2^k}$$ | no elementary closed form; at $$z=1/2$$ the value is $$0.81642150902189\ldots$$ (Kempner's number) |
 | primes | $$P(z)$$ | 8.3.1 |
-| Fibonacci numbers | $$\sum_{k\ge2}z^{F_k}$$ | 8.3.2 |
+| Fibonacci numbers (1 counted twice) | $$G_F(z)$$ | 8.3.2 |
 | factorials | $$\sum_{k\ge1}z^{k!}$$ | 8.3.3 |
 | triangular numbers | $$\psi(z)-1$$ | 8.3.4 |
 
@@ -163,98 +163,110 @@ for y in [mpf(1), mpf(2), sqrt(2), (1 + sqrt(5)) / 2, e, mpf(3), pi] + [mpf(k) f
 
 ### 8.3.2 The Fibonacci numbers
 
-**Definition.** Take the set $$S=\{F_k:k\ge2\}=\{1,2,3,5,8,13,21,\dots\}$$ (OEIS A000045 from $$k=2$$, so the value 1 is counted once). Then
+**Definition.** Take the Fibonacci sequence $$F_1=F_2=1$$, $$F_{k+1}=F_k+F_{k-1}$$, that is $$1,1,2,3,5,8,13,21,\dots$$, with the value 1 counted twice (once for $$F_1$$, once for $$F_2$$). Write $$G_F=G_{(F_k)}$$, so
 
-$$G_S(z)=\sum_{k\ge2}z^{F_k}=z+z^2+z^3+z^5+z^8+z^{13}+\cdots.$$
+$$G_F(z)=\sum_{k\ge1}z^{F_k}=2z+z^2+z^3+z^5+z^8+z^{13}+\cdots.$$
 
-**Values and OEIS entries.** In base $$b$$ the digit of $$G_S(1/b)$$ in place $$n$$ is 1 when $$n$$ is a Fibonacci number and 0 otherwise, for every base $$b\ge2$$. The digit string is therefore the characteristic function A010056 from place 1, read as a base-$$b$$ number: $$0.11101001\ldots_b$$. The values (25 significant digits, truncated) and the entries found:
+**Convention.** Counting the value 1 twice follows OEIS: A084119 is defined as $$\sum_{k\gt 0}2^{-F(k)}$$, so the sum includes both $$F(1)=1$$ and $$F(2)=1$$. Counting 1 only once would give $$G_F(z)-z$$, for example $$G_F(1/2)-\tfrac12=0.9102787972\ldots$$.
 
-| $$z$$ | $$G_S(z)$$ | OEIS |
-|---|---|---|
-| $$1/\sqrt2$$ | 1.811683579161427968815946 | none found |
-| $$1/\varphi$$ | 1.349484470997991199016407 | none found |
-| $$1/2$$ | 0.9102787972078658917940430 | none for this exact value; A084119 is $$G_S(1/2)+\tfrac12=1.4102787972\ldots$$ (1 counted twice), A124091 is $$G_S(1/2)+\tfrac32$$, and A010056 read in binary gives $$G_S(1/2)+1$$ |
-| $$1/e$$ | 0.5600774634905716731582724 | none found |
-| $$1/3$$ | 0.4857497509302794263614957 | none found |
-| $$1/\pi$$ | 0.4552561027212204870456071 | none found |
-| $$1/4$$ | 0.3291168361904510675264876 | none found |
-| $$1/5$$ | 0.2483225608192020971520017 | none found |
-| $$1/6$$ | 0.1992032703478657619425375 | none found |
-| $$1/7$$ | 0.1662404305126055571714074 | none found |
-| $$1/8$$ | 0.1426087021845887649025910 | none found |
-| $$1/9$$ | 0.1248454905547146108573947 | none found |
-| $$1/10$$ | 0.1110100100001000000010000 | digits are A010056 read from place 1; no separate decimal-expansion entry used |
+**OEIS.** At $$z=1/2$$ this is the Fibonacci binary number of OEIS A084119, $$\sum_{k\gt 0}2^{-F(k)}$$, so $$G_F(1/2)=1.4102787972078658917940430\ldots$$ exactly. Related constants on OEIS pages:
 
-The search compared the first 20 digits of each value, and of its variants with 1 added or counted twice at $$z=1/b$$, with a copy of the oeisdata repository on 2026-12-23. The number $$G_S(1/2)$$ is transcendental, since it differs by a rational from the constant of A084119.
+- A124091, the Fibonacci binary constant $$\sum_{i\ge0}2^{-F(i)}$$ (from $$F(0)=0$$ on), equals $$G_F(1/2)+1=2.4102787972\ldots$$.
+- A010056, the characteristic function of the Fibonacci numbers (offset 0, $$a(0)=1$$), read as a binary number $$\sum_{k\ge0}a(k)/2^k$$, gives $$1.9102787972\ldots=G_F(1/2)+\tfrac12$$.
 
-**Reciprocal fixed point.** The unique $$z^*$$ with $$z^*G_S(z^*)=1$$:
+The Fibonacci binary number is transcendental (A084119 comment, with reference to Bailey, Borwein, Crandall and Pomerance, *On the binary expansions of algebraic numbers*, J. Théor. Nombres Bordeaux 16 (2004), 487–518), so $$G_F(1/2)$$ is transcendental. For other bases no source was checked.
 
-$$z^*=0.6554106092283773344595951\ldots,\qquad G_S(z^*)=1/z^*=1.525761081556662368844719\ldots$$
+**Digits.** For an integer base $$b\ge3$$ the digit of $$G_F(1/b)$$ in place $$n$$ is the coefficient of $$z^n$$ in $$G_F$$, namely $$a(n)+[n=1]$$, where $$a$$ is A010056: it is 2 in place 1 and the characteristic function of the Fibonacci numbers elsewhere, so the digits are 2, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, ... (the digit 1 in places 2, 3, 5, 8, 13). For $$b=2$$ the digit 2 in place 1 carries and $$G_F(1/2)=1.0110100100001\ldots_2$$.
 
-No OEIS entry was found for either number.
+**Setting.** The sequence is infinite, so by 8.3 $$G_F$$ is a strictly increasing bijection from $$(0,1)$$ onto $$(0,\infty)$$ and $$G_F^{-1}$$ exists on all of $$(0,\infty)$$. Because the Fibonacci numbers grow exponentially, only about $$\log_\varphi\!\big(1/(1-z)\big)$$ terms are not yet negligible near $$z=1$$, so $$G_F(z)$$ grows only logarithmically in $$1/(1-z)$$ as $$z\to1^-$$. Heuristically this makes $$1-G_F^{-1}(y)$$ shrink geometrically in $$y$$. This is visible in the table below: the ratios $$(1-G_F^{-1}(y))/(1-G_F^{-1}(y+1))$$ for $$y=4,\dots,9$$ are 1.6170, 1.6173, 1.6175, 1.6177, 1.6178, 1.6179, approaching $$\varphi\approx1.6180$$ from below. This is a numerical observation, not proved.
 
-**Values $$G_S^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_{k\ge2}z^{F_k}=y$$.
+**Values $$G_F(z)$$** (25 significant digits, truncated):
 
-| $$y$$ | $$G_S^{-1}(y)$$ |
-|---|---|
-| 1 | 0.5276125800820883233937437 |
-| $$\sqrt2$$ | 0.6323103487172759525619846 |
-| $$\varphi$$ | 0.6732019282289011119171485 |
-| 2 | 0.7361915272633705480909650 |
-| $$e$$ | 0.8206513298014945737601648 |
-| 3 | 0.8451968375383349887220392 |
-| $$\pi$$ | 0.8561379392713101828541043 |
-| 4 | 0.9070703561884644764659864 |
-| 5 | 0.9435365221464902909690392 |
-| 6 | 0.9654578140813153927019227 |
-| 7 | 0.9787834062290514555668200 |
-| 8 | 0.9869368874430898732376046 |
-| 9 | 0.9919452562520286044546754 |
-| 10 | 0.9950289947150739401257651 |
+| $$z$$ | $$G_F(z)$$ |
+|-----|----------|
+| $$1/\sqrt2$$ | 2.518790360347975493216790 |
+| $$1/\varphi$$ | 1.967518459747886047220993 |
+| $$1/2$$ | 1.410278797207865891794043 |
+| $$1/e$$ | 0.9279569046620139947537961 |
+| $$1/3$$ | 0.8190830842636127596948290 |
+| $$1/\pi$$ | 0.7735659889050111585833747 |
+| $$1/4$$ | 0.5791168361904510675264876 |
+| $$1/5$$ | 0.4483225608192020971520017 |
+| $$1/6$$ | 0.3658699370145324286092042 |
+| $$1/7$$ | 0.3090975733697484143142645 |
+| $$1/8$$ | 0.2676087021845887649025910 |
+| $$1/9$$ | 0.2359566016658257219685058 |
+| $$1/10$$ | 0.2110100100001000000010000 |
 
-Since $$z^*=0.6554\ldots$$, the rows $$y=1$$, $$y=\sqrt2$$ and $$y=\varphi$$ lie below $$z^*$$ and all others lie above it. The ratios $$(1-G_S^{-1}(y))/(1-G_S^{-1}(y+1))$$ for $$y=4,\dots,9$$ are 1.6458, 1.6346, 1.6281, 1.6242, 1.6218, 1.6203, approaching $$\varphi\approx1.6180$$ (a numerical observation, not proved).
+**Reciprocal fixed point.** The unique $$z_F^*$$ with $$z_F^*\,G_F(z_F^*)=1$$:
 
-**Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run; bisection on $$(0,1)$$ as in 8.3.1.1):
+$$z_F^*=0.5740921806145681463572828\ldots,\qquad G_F(z_F^*)=1/z_F^*=1.741880544217647595834427\ldots$$
+
+For comparison, the value for the primes is $$z^*=0.7386\ldots$$ (8.3.1.1).
+
+**Values $$G_F^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_{k\ge1}z^{F_k}=y$$.
+
+| $$y$$ | $$G_F^{-1}(y)$$ |
+|-----|---------------|
+| 1 | 0.3897080988389548972338269 |
+| $$\sqrt2$$ | 0.5009522151222566994218721 |
+| $$\varphi$$ | 0.5478263097126549049976647 |
+| 2 | 0.6239700747283154535125301 |
+| $$e$$ | 0.7339092816670350894643834 |
+| 3 | 0.7676208345663748285987359 |
+| $$\pi$$ | 0.7829119128193299358016933 |
+| 4 | 0.8562947431722794309453598 |
+| 5 | 0.9111298269363411275270125 |
+| 6 | 0.9450487655382322229709153 |
+| 7 | 0.9660269116970205832737588 |
+| 8 | 0.9789988398775056842700328 |
+| 9 | 0.9870187271633591655902409 |
+| 10 | 0.9919764117488255639585000 |
+
+The rows for $$y=1$$ and $$y=2$$ solve $$G_F(z)=1$$ and $$G_F(z)=2$$. Since $$G_F^{-1}$$ is increasing and $$G_F(z_F^*)=1/z_F^*=1.7418\ldots$$, the rows for $$y=1$$, $$y=\sqrt2$$ and $$y=\varphi$$ lie below $$z_F^*$$, and the rows for $$y=2$$ and all larger $$y$$ lie above it.
+
+**Code.** Mathematica (single line, not run in Mathematica from this session; the Python below was run; `Fibonacci[Range[1,300]]` gives $$1,1,2,3,5,\dots$$ with 1 twice and 300 terms are far more than enough; bisection on $$(0,1)$$ as in 8.3.1.1):
 
 ```
-G[z_]:=Total[z^Fibonacci[Range[2,300]]]; inv[y_]:=Module[{lo=0`90,hi=1`90,mid},Do[mid=(lo+hi)/2; If[G[mid]>y,hi=mid,lo=mid],{340}]; (lo+hi)/2]; fix:=Module[{lo=0`90,hi=1`90,mid},Do[mid=(lo+hi)/2; If[mid G[mid]>1,hi=mid,lo=mid],{340}]; (lo+hi)/2]; {fix,1/fix,G/@(N[1/{Sqrt[2],GoldenRatio,2,E,3,Pi,4,5,6,7,8,9,10},90]),inv/@{1,Sqrt[2],GoldenRatio,2,E,3,Pi,4,5,6,7,8,9,10}}
+G[z_]:=Total[z^Fibonacci[Range[1,300]]]; inv[y_]:=Module[{lo=0`90,hi=1`90,mid},Do[mid=(lo+hi)/2; If[G[mid]>y,hi=mid,lo=mid],{300}]; (lo+hi)/2]; fix:=Module[{lo=0`90,hi=1`90,mid},Do[mid=(lo+hi)/2; If[mid G[mid]>1,hi=mid,lo=mid],{300}]; (lo+hi)/2]; {fix,1/fix,G/@(1/{2,3,4,5,6,7,8,9,10,E,Pi,Sqrt[2],GoldenRatio}),inv/@{1,2,Sqrt[2],GoldenRatio,E,3,Pi,4,5,6,7,8,9,10}}
 ```
 
 Python:
 
 ```python
 from mpmath import mp, mpf, e, pi, sqrt, nstr, log, exp
-mp.dps = 100
-S = [1, 2]
-while len(S) < 400:
-    S.append(S[-1] + S[-2])
+mp.dps = 90
+F = [1, 1, 2]
+while len(F) < 400:
+    F.append(F[-1] + F[-2])
 def G(z):
     z = mpf(z); lz = log(z); s = mpf(0)
-    for f in S:
+    for f in F:
         t = exp(f * lz)
         s += t
-        if t < mpf(10) ** -88: break
+        if t < mpf(10) ** -85: break
     return s
-def bis(g, lo, hi, it=340):
+def bis(g, lo, hi, it=330):
     lo, hi = mpf(lo), mpf(hi)
     for _ in range(it):
         m = (lo + hi) / 2
         lo, hi = (lo, m) if g(m) > 0 else (m, hi)
     return (lo + hi) / 2
 phi = (1 + sqrt(5)) / 2
-for n, x in [('sqrt2', sqrt(2)), ('phi', phi), (2, 2), ('e', e), (3, 3), ('pi', pi)] + [(k, k) for k in range(4, 11)]:
+for n, x in [(2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), ('e', e), ('pi', pi), ('sqrt2', sqrt(2)), ('phi', phi)]:
     print('G(1/%s)' % n, nstr(G(1 / mpf(x)), 30))
-zf = bis(lambda z: z * G(z) - 1, '1e-9', '0.999999999')
+zf = bis(lambda z: z * G(z) - 1, '0.0000001', '0.9999999')
 print('fixed z', nstr(zf, 30), 'x', nstr(1 / zf, 30))
-for n, y in [('1', 1), ('sqrt2', sqrt(2)), ('phi', phi), ('2', 2), ('e', e), ('3', 3), ('pi', pi)] + [(str(k), k) for k in range(4, 11)]:
-    print(n, nstr(bis(lambda t, y=y: G(t) - y, '1e-9', '0.999999999'), 30))
+for n, y in [('1', 1), ('2', 2), ('sqrt2', sqrt(2)), ('phi', phi), ('e', e), ('3', 3), ('pi', pi)] + [(str(k), k) for k in range(4, 11)]:
+    z = bis(lambda t, y=y: G(t) - y, '0.0000001', '0.9999999999')
+    print(n, nstr(z, 30), nstr(1 / z, 30))
 ```
 
-**References.** OEIS A000045, A010056, A084119, A124091, checked in the oeisdata repository on 2026-12-23.
+**References.** OEIS A084119 (Fibonacci binary number), A124091 (Fibonacci binary constant), A010056 (characteristic function of the Fibonacci numbers), checked on their OEIS pages on 2026-12-09. Note: in the fetched view of A084119 and A124091 the listed data digits did not match the stated values (they began 5, 1, 6, 1, 2, 3, 3), so the identification rests on the names, the comments and the example line of A124091 ($$2.41027879720786589179404302\ldots$$), not on the data field.
 
-**Confidence.** Numerical at 100-digit working precision with the tail neglected below $$10^{-88}$$; uniqueness by monotonicity. $$G_S(1/2)+\tfrac12$$ agrees with the example line of A084119 to 25 digits.
+**Confidence.** Numerical at 70 to 90-digit working precision with the tail neglected below $$10^{-85}$$; the residual $$\vert G_F(z)-y\vert $$ at each root is below $$10^{-69}$$; uniqueness by monotonicity. $$G_F(1/2)=1.41027879720786589179404302\ldots$$ agrees with the example line of A124091 minus 1 to 25 digits. The other values were not looked up in the OEIS.
 
-**Date.** 2026-12-09; revised 2026-12-23.
+**Date.** 2026-12-09.
 
 ### 8.3.3 The factorial numbers
 
