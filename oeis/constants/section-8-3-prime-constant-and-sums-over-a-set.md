@@ -30,6 +30,7 @@ For the primes write $$P(z)=G_{\text{primes}}(z)=\sum_{p\ \text{prime}}z^p=z^2+z
 - **Digits.** In an integer base $$b\ge2$$ put $$z=1/b$$. The base-$$b$$ digit of $$G_S(1/b)$$ in place $$n$$ is the coefficient of $$z^n$$, which is 1 if $$n\in S$$ and 0 otherwise (for a sequence with repetition it is the multiplicity, which may exceed 1 and then carries). So the digits are the characteristic function of $$S$$ (for the primes, OEIS A010051), and $$G_S(1/b)$$ is rational exactly when $$\chi_S$$ is eventually periodic, that is, exactly when $$G_S$$ is a rational function.
 - **Monotonicity.** $$G_S$$ is strictly increasing on $$(0,1)$$ for $$S$$ nonempty. If $$S\subseteq T$$ then $$G_S\le G_T$$.
 - **Limits.** $$G_S(z)\to\vert S\vert $$ as $$z\to1^-$$ (infinite for infinite $$S$$), and $$G_S(z)\sim z^{\min S}$$ as $$z\to0^+$$.
+- **Plain fixed points.** $$G_S(z)=z$$ holds at $$z=0$$ when $$0\notin S$$. If $$1\in S$$ and $$S$$ has another element (or 1 is counted twice), then $$G_S(z)-z\gt 0$$ on $$(0,1)$$, so there is no other fixed point there. Among the four sets below, only the primes have one in $$(0,1)$$.
 - **Inverse and reciprocal fixed point.** For infinite $$S$$, $$G_S$$ is a bijection from $$(0,1)$$ onto $$(0,\infty)$$, so the inverse $$G_S^{-1}$$ exists on $$(0,\infty)$$. The solution of $$zG_S(z)=1$$ (the fixed point of $$x\mapsto G_S(1/x)$$ studied in 8.3.1.1 for the primes) exists and is unique for every infinite $$S$$ by the same argument, since $$zG_S(z)$$ is increasing from 0 to $$\infty$$.
 
 **References and related sources** (checked on their arXiv, AMS, OEIS, MathWorld or Wikipedia pages on 2026-12-09; no source found that treats the inverse of $$G_S$$ on $$(0,1)$$ or the equation $$zG_S(z)=1$$). The sources below state their results as sums at $$1/b$$ or $$t^{-n}$$; in the notation of this section they are values $$G_S(1/b)$$ or $$G_S(1/t)$$.
@@ -98,6 +99,8 @@ Sixty digits of $$P(1/2)$$: 0.41468250985111166024810962215430770836577423813791
 $$z^*=0.7386489950969010697935785\ldots,\qquad P(z^*)=1/z^*=1.353823002045529220263318\ldots$$
 
 Equivalently $$P^{-1}(1/z^*)=z^*$$. This is a different equation from the plain fixed point $$P(z)=z$$ of the generating function, whose solutions are the constants of OEIS A120219 and A120220 (see the related sources in 8.3.2).
+
+**Plain fixed point.** $$P(z)=z$$ has exactly one solution in $$(0,1)$$, since $$P(z)/z$$ is increasing from 0 to $$\infty$$: $$z=0.5578586537679566635772596\ldots$$ (OEIS A120220).
 
 **Values of $$P^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_p z^p=y$$.
 
@@ -202,6 +205,8 @@ The Fibonacci binary number is transcendental (A084119 comment, with reference t
 
 $$z_F^*=0.5740921806145681463572828\ldots,\qquad G_F(z_F^*)=1/z_F^*=1.741880544217647595834427\ldots$$
 
+**Plain fixed point.** $$G_F(z)=z$$ has no solution in $$(0,1)$$, since $$G_F(z)-z$$ is a sum of positive terms.
+
 For comparison, the value for the primes is $$z^*=0.7386\ldots$$ (8.3.1.1).
 
 **Values $$G_F^{-1}(y)$$** (25 significant digits, truncated), the unique $$z\in(0,1)$$ with $$\sum_{k\ge1}z^{F_k}=y$$.
@@ -297,6 +302,8 @@ The searches covered the leading digits of $$G_S(1/b)$$ and of the variant $$\su
 **Reciprocal fixed point.** The unique $$z^*$$ with $$z^*G_S(z^*)=1$$:
 
 $$z^*=0.7219464731346936242441774\ldots,\qquad G_S(z^*)=1/z^*=1.385144241591758426665315\ldots$$
+
+**Plain fixed point.** $$G_S(z)=z$$ has no solution in $$(0,1)$$, since $$G_S(z)-z$$ is a sum of positive terms.
 
 No OEIS entry was found for either number.
 
@@ -394,6 +401,8 @@ The searches covered the leading digits of $$G_S(1/b)$$ and of the variant $$1+G
 **Reciprocal fixed point.** The unique $$z^*$$ with $$z^*G_S(z^*)=1$$:
 
 $$z^*=0.7369796007912243382224116\ldots,\qquad G_S(z^*)=1/z^*=1.356889660075252933278105\ldots$$
+
+**Plain fixed point.** $$G_S(z)=z$$ has no solution in $$(0,1)$$, since $$G_S(z)-z$$ is a sum of positive terms.
 
 No OEIS entry was found for either number.
 
