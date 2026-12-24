@@ -29,11 +29,11 @@ No closed form found.
 
 **Definition.** $$f(x,0)=x$$, $$f(x,n)=f(x,n-1)^2-\dfrac1n$$. There is a threshold $$x_2^*$$ with $$f(x,n)\to0$$ for $$\vert x\vert \lt x_2^*$$ and $$f(x,n)\to\infty$$ for $$\vert x\vert \gt x_2^*$$. Since $$f(x,1)=x^2-1$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_2^*$$).
 
-**Value.**
+**Value** (80 digits).
 
-$$x_2^* = 1.521890386864231504980418\ldots$$
+$$x_2^*$$ = 1.52189038686423150498041873569925619374336338285771610624311900028803213
 
-Eighty digits: 1.52189038686423150498041873569925619374336338285771610624311900028803213. About 65 decimals are reliable (two runs agree that far; the digits beyond are not trusted). No closed form found.
+About 65 decimals are reliable (two runs agree that far; the digits beyond are not trusted). No closed form found.
 
 **How obtained.** Bisection on $$x$$ with mpmath at 300 and 500 digits of working precision, classifying an orbit as escaping (exceeds $$10^{30}$$) or collapsing (goes negative and tends to $$-1/n$$). The two runs agree through the first 65 decimals.
 
@@ -80,15 +80,94 @@ print(nstr(lo, 60))
 
 **Date.** 2026-11-19.
 
+#### 1.2.1 The family $$f(x,n)=f(x,n-1)^{\alpha}-1/n$$
+
+**Definition.** Replace the square in 1.2 by a power $$\alpha\gt 1$$:
+
+$$f(x,0)=x,\qquad f(x,n)=f(x,n-1)^{\alpha}-\frac1n,\qquad x\gt 0.$$
+
+There is a threshold $$x^*(\alpha)$$: above it the orbit escapes to infinity, below it the orbit drops under 1 (for non-integer $$\alpha$$ it may later turn negative and stop being real). The case $$\alpha=2$$ is 1.2, so $$x^*(2)=x_2^*$$. For $$0\lt \alpha\le1$$ there is no escape threshold; at $$\alpha=1$$, $$f(x,n)=x-H_n$$ with $$H_n$$ the harmonic numbers.
+
+**Values** (truncated to 25 significant digits; $$\varphi=(1+\sqrt5)/2$$):
+
+| $$\alpha$$ | $$x^*(\alpha)$$ |
+|---|---|
+| $$1.001$$ | 7.485521656530086439089062 |
+| $$1.01$$ | 5.199783172578355220115636 |
+| $$1.1$$ | 3.037133401305139039779123 |
+| $$1.25$$ | 2.307620961752113199712632 |
+| $$1.33$$ | 2.115392302758708806536575 |
+| $$\sqrt2$$ | 1.970211409891101779499671 |
+| $$1.5$$ | 1.858864596749265066298026 |
+| $$\varphi$$ | 1.743523812382675815966954 |
+| $$2$$ | 1.521890386864231504980418 |
+| $$2.5$$ | 1.377262706809826100095028 |
+| $$e$$ | 1.336781226290295928053024 |
+| $$3$$ | 1.295905919571804297866037 |
+| $$\pi$$ | 1.278918463098098789018853 |
+| $$4$$ | 1.207029040443942803077156 |
+| $$5$$ | 1.159305170285051736657917 |
+| $$10$$ | 1.074082835753613268505022 |
+
+**Inverse.** The $$\alpha$$ with $$x^*(\alpha)=y$$ (truncated to 25 significant digits):
+
+| $$y$$ | $$\alpha$$ with $$x^*(\alpha)=y$$ |
+|---|---|
+| $$1.001$$ | 693.7862965924989614273202 |
+| $$1.01$$ | 69.95438538811436266587578 |
+| $$1.1$$ | 7.576701771276025427314288 |
+| $$\sqrt2$$ | 2.338440454307441223736265 |
+| $$\varphi$$ | 1.799455782229540390291957 |
+| $$2$$ | 1.394745732272326629787077 |
+| $$e$$ | 1.146407989779467503344053 |
+| $$3$$ | 1.104425145582544237875633 |
+| $$\pi$$ | 1.088646116506489189534470 |
+| $$5$$ | 1.012260792473274667817362 |
+| $$10$$ | 1.000080752749262643455773 |
+
+**Behaviour as $$\alpha\to1^+$$.** Numerically $$x^*(\alpha)=\ln\dfrac1{\alpha-1}+\gamma+K+o(1)$$ with $$K\approx-0.001512$$, where $$\gamma$$ is Euler's constant. Here $$K=\lim_{t\to0^+}(F(t)+\ln t)$$ for the solution of $$F'(t)=F\ln F-1/t$$ with $$F(t)\to1$$ as $$t\to\infty$$. This is a heuristic matching argument, not a proof.
+
+**How obtained.** Backward iteration $$f_{n-1}=(f_n+1/n)^{1/\alpha}$$ from far out on the critical orbit down to $$f_0=x^*$$, which is a contraction. The inverse values were found by the secant method on $$\ln(\alpha-1)$$.
+
+**Code.** Mathematica (not run in Mathematica from this session):
+
+```
+xs[a_,dig_:75]:=Module[{f=1`50,n=Ceiling[dig/Log[a]]+200,b=1/a}, While[n>0, f=(f+1/n)^b; n--]; f]; inv[y_,g_]:=1+Exp[u/.FindRoot[xs[1+Exp[u]]==y,{u,Log[g]},WorkingPrecision->40]]; xs[N[13/10,50]]
+```
+
+Python:
+
+```python
+from mpmath import mp, mpf, log, exp, findroot, nstr
+mp.dps = 40
+
+def x_star(a):
+    f, b = mpf(1), 1 / a
+    for n in range(int(75 / log(a)) + 200, 0, -1):
+        f = (f + mpf(1) / n) ** b
+    return f
+
+def alpha_of(y, guess):
+    u = findroot(lambda u: x_star(1 + exp(u)) - y, log(guess), tol=mpf(10) ** -30, verify=False)
+    return 1 + exp(u)
+
+print(nstr(x_star(mpf("1.33")), 25))
+print(nstr(alpha_of(mpf(2), mpf("0.4")), 25))
+```
+
+**Confidence.** Numerical. The thresholds agree for two different starting points and depths of the backward iteration. The values were not looked up in the OEIS.
+
+**Date.** 2026-12-21.
+
 ### 1.3 $$x_3^*$$: the power-and-divide recursion $$f(x,n)=f(x,n-1)^n/n$$
 
 **Definition.** $$f(x,0)=x$$, $$f(x,n)=\dfrac{f(x,n-1)^n}{n}$$ (from the user). There is a threshold $$x_3^*$$ with $$f(x,n)\to0$$ for $$\vert x\vert \lt x_3^*$$ and $$f(x,n)\to\infty$$ for $$\vert x\vert \gt x_3^*$$. Since $$f(x,1)=x$$ and $$f(x,2)=x^2/2$$, the sign of $$x$$ does not matter, so the threshold is symmetric ($$\pm x_3^*$$).
 
-**Value.**
+**Value** (100 digits).
 
-$$x_3^* = 1.829024679563571864389572\ldots$$
+$$x_3^*$$ = 1.829024679563571864389572357364885849100767633372114116730644124619701825310128603497497255946807475
 
-First 100 digits: 1.829024679563571864389572357364885849100767633372114116730644124619701825310128603497497255946807475. Two bisection runs agree to about 210 digits; the 100 digits shown are well inside that. No closed form found.
+Two bisection runs agree to about 210 digits; the 100 digits shown are well inside that. No closed form found.
 
 **How obtained.** Bisection on $$x$$ with mpmath at 250 and 400 digits of working precision, classifying an orbit as escaping (exceeds $$10^{30}$$) or collapsing (drops below $$10^{-30}$$ after $$n\gt 3$$). A grid of $$x=0,0.01,\dots,5$$ and of the negatives $$-x$$ was classified at 60 digits, and every point agrees with the threshold (all $$\vert x\vert $$ below it collapse, all above it escape).
 
